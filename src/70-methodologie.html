@@ -1,0 +1,80 @@
+
+<section class="view wrap" id="v10" hidden>
+  <div class="sechead"><div class="rule"></div>
+    <h2 class="sec">Note méthodologique</h2>
+    <p class="lead">Le texte ci-dessous est destiné à l’annexe du rapport. Il déclare l’usage d’un outil
+      d’intelligence artificielle, délimite ce qui a été produit par l’outil et ce que l’équipe a établi
+      et vérifié elle-même, et recense les énoncés qui ont dû être corrigés après retour aux sources.</p></div>
+
+  <div class="block prose" style="padding:22px 24px">
+    <h3 style="font-family:var(--f-serif);font-size:1.05rem;margin:0 0 14px">Note méthodologique sur l’usage d’un outil d’intelligence artificielle</h3>
+    <p>Ce dossier a été réalisé avec l’assistance d’un outil d’intelligence artificielle générative,
+      employé comme instrument de calcul, de rédaction et de recherche documentaire. Nous en précisons
+      l’usage par honnêteté intellectuelle et pour permettre au lecteur d’apprécier la part de notre
+      propre travail.</p>
+    <p><b>Ce que l’outil a produit&nbsp;:</b> l’architecture du modèle financier — 2 525 formules réparties
+      sur seize feuilles — et les scripts de calcul du profil horaire de production&nbsp;; la mise en forme
+      du présent site de restitution et des supports de soutenance&nbsp;; une première rédaction des
+      chapitres analytiques.</p>
+    <p><b>Ce que nous avons établi et contrôlé nous-mêmes&nbsp;:</b> le choix du périmètre et des trois
+      montages comparés&nbsp;; la collecte des tarifs réseau et leur conversion hors taxe, ces tarifs étant
+      publiés toutes taxes comprises&nbsp;; la vérification du cadre juridique applicable — loi 82-21,
+      décret n°&nbsp;2-25-100 publié au Bulletin officiel n°&nbsp;7489 et entré en vigueur le 9 juin 2026,
+      décisions de l’autorité de régulation — et du régime fiscal 2026&nbsp;; le recalcul manuel des
+      indicateurs sur trois exercices témoins&nbsp;; l’interprétation économique des résultats et la
+      recommandation finale, qui n’engagent que nous.</p>
+    <p><b>Trois énoncés de l’outil ont été corrigés après retour aux sources</b>&nbsp;: le taux de retenue
+      à la source sur les dividendes, le taux de TVA applicable aux contrats clés en main, et la nature
+      des tarifs du distributeur. Nous les signalons parce qu’ils illustrent la limite de l’outil&nbsp;:
+      il énonce avec assurance des données qu’il faut systématiquement recouper.</p>
+    <p>Les hypothèses retenues sont tracées une à une, avec leur source et leur statut de vérification,
+      dans la section «&nbsp;Hypothèses et sources&nbsp;» du présent site.</p>
+  </div>
+
+  <h3 style="margin:30px 0 14px;font-size:1rem">Journal des corrections</h3>
+  <div class="tscroll"><table class="txt">
+    <thead><tr><th>Énoncé initial de l’outil</th><th>Valeur retenue après vérification</th><th>Conséquence sur le modèle</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>Retenue à la source sur dividendes&nbsp;: 10 %</td>
+        <td><b>11,25 %</b> (CGI 2026)</td>
+        <td>Pénalise le montage en société de projet, dont la valeur APV passe sous celle du montage corporate.</td>
+      </tr>
+      <tr>
+        <td>TVA sur contrat photovoltaïque clés en main&nbsp;: 10 %</td>
+        <td><b>20 %</b> (taux de droit commun)</td>
+        <td>3,36 M DH à préfinancer au lieu de 1,68&nbsp;: c’est l’origine de la troisième condition de la recommandation.</td>
+      </tr>
+      <tr>
+        <td>Tarifs du distributeur&nbsp;: montants hors taxe</td>
+        <td><b>Montants toutes taxes comprises</b>, à convertir</td>
+        <td>Le tarif évité tombe de 1,01 à 0,838 DH/kWh&nbsp;: c’est la correction la plus lourde de tout le modèle.</td>
+      </tr>
+    </tbody>
+  </table></div>
+  <p class="tnote" style="margin-top:12px">Ces trois corrections ont été établies en quatre séries de
+    vérifications documentaires successives. Elles ne sont pas des détails&nbsp;: la troisième change la
+    rentabilité affichée de près de vingt pour cent.</p>
+
+  <div class="two" style="margin-top:28px">
+    <div class="block">
+      <h3>Ce qui reste à confirmer avant remise</h3>
+      <ul class="plain">
+        <li><b>Le productible</b>&nbsp;: une simulation du site réel, et non une irradiation de zone.</li>
+        <li><b>Le CAPEX</b>&nbsp;: un devis d’installateur, et non un prix de marché moyen.</li>
+        <li><b>Les profils horaires</b>&nbsp;: les relevés de l’usine, et non un régime 2×8 reconstitué.</li>
+        <li><b>Les conditions de dette</b>&nbsp;: une indication de la banque partenaire, taux, maturité et covenant.</li>
+      </ul>
+      <p class="tnote">Chacune de ces quatre entrées est une cellule unique du modèle&nbsp;: la remplacer
+        met à jour tous les indicateurs sans retoucher une formule.</p>
+    </div>
+    <div class="block">
+      <h3>Comment défendre cette note si on vous interroge</h3>
+      <p class="tnote">La question « qu’avez-vous fait vous-mêmes&nbsp;? » est légitime et vous y avez une
+        réponse précise&nbsp;: le périmètre, les sources, les corrections, l’interprétation. Citez de
+        préférence la troisième correction&nbsp;: avoir découvert que les tarifs publiés sont toutes taxes
+        comprises, et en avoir tiré les conséquences sur toute la chaîne de calcul, est exactement le
+        travail qu’un outil ne fait pas à votre place.</p>
+    </div>
+  </div>
+</section>

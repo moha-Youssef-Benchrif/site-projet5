@@ -1,0 +1,66 @@
+
+<section class="view wrap" id="v7" hidden>
+  <div class="sechead"><span class="secnum">SECTION 04</span><div class="rule"></div>
+    <h2 class="sec">La cha&icirc;ne de calcul</h2>
+    <p class="lead">Comment le mod&egrave;le passe d&rsquo;un kWh produit &agrave; un dirham de valeur
+      actionnaire, &eacute;tape par &eacute;tape. C&rsquo;est ce que le jury vous demandera de
+      d&eacute;rouler, et c&rsquo;est l&agrave; que se jouent les 30&nbsp;points de mod&eacute;lisation
+      et d&rsquo;hypoth&egrave;ses.</p></div>
+
+  <ol class="chain" id="chain"></ol>
+
+  <h4 class="lbl" style="margin-top:34px">Les six erreurs qui co&ucirc;tent des points</h4>
+  <div class="cards six" style="margin-top:0">
+    <div class="card err"><h3>Valoriser au tarif moyen</h3>
+      <p>Multiplier toute la production par le prix moyen de la facture surestime les &eacute;conomies.
+        Le solaire produit en heures pleines&nbsp;; la pointe du soir lui &eacute;chappe. On valorise
+        poste par poste.</p></div>
+    <div class="card err"><h3>Compter les pertes deux fois</h3>
+      <p>Si PVGIS renvoie une production d&eacute;j&agrave; nette, appliquer en plus un performance
+        ratio de 82&nbsp;% ampute la production de 18&nbsp;% sans raison.</p></div>
+    <div class="card err"><h3>Calculer le DSCR sur l&rsquo;EBITDA</h3>
+      <p>Le num&eacute;rateur est le CFADS&nbsp;: EBITDA moins l&rsquo;imp&ocirc;t r&eacute;ellement
+        pay&eacute;, moins la variation du BFR. Un DSCR sur EBITDA flatte le montage.</p></div>
+    <div class="card err"><h3>Confondre &eacute;conomies et revenus</h3>
+      <p>En sc&eacute;nario corporate, le projet ne g&eacute;n&egrave;re aucun chiffre
+        d&rsquo;affaires&nbsp;: il r&eacute;duit une charge. L&rsquo;imp&ocirc;t se calcule en
+        diff&eacute;rentiel, pas sur un r&eacute;sultat autonome.</p></div>
+    <div class="card err"><h3>Traiter la TVA comme un co&ucirc;t</h3>
+      <p>La TVA sur l&rsquo;investissement est r&eacute;cup&eacute;rable (CGI art.&nbsp;103&nbsp;bis).
+        Elle est un d&eacute;calage de tr&eacute;sorerie &agrave; financer, pas une d&eacute;pense.</p></div>
+    <div class="card err"><h3>Comparer avec deux taux diff&eacute;rents</h3>
+      <p>Les trois sc&eacute;narios portent le m&ecirc;me actif&nbsp;: leur VAN de projet
+        s&rsquo;actualise au m&ecirc;me taux. Les flux actionnaires, eux, s&rsquo;actualisent au
+        co&ucirc;t des fonds propres.</p></div>
+  </div>
+
+  <h4 class="lbl" style="margin-top:34px">Les formules &agrave; savoir r&eacute;citer</h4>
+  <div class="two wide">
+    <div class="block"><h3>Production et &eacute;conomies</h3>
+      <div class="fx"><code>Prod<sub>t</sub> = P<sub>kWc</sub> &times; Productible &times; PR &times; (1 &minus; d)<sup>t&minus;1</sup></code></div>
+      <div class="fx"><code>&Eacute;co<sub>t</sub> = &Sigma;<sub>postes</sub> kWh<sup>auto</sup>&middot;Tarif<sup>&eacute;vit&eacute;</sup> + kWh<sup>inj</sup>&middot;Prix<sup>rachat</sup></code></div>
+      <p class="tnote">Le productible vient de PVGIS, la r&eacute;partition par poste de la matrice
+        12&nbsp;&times;&nbsp;24, le tarif de la grille ONEE convertie en hors taxes.</p>
+    </div>
+    <div class="block"><h3>Dette et couverture</h3>
+      <div class="fx"><code>CFADS<sub>t</sub> = EBITDA<sub>t</sub> &minus; IS<sub>t</sub> &minus; &Delta;BFR<sub>t</sub></code></div>
+      <div class="fx"><code>DSCR<sub>t</sub> = CFADS<sub>t</sub> &divide; (Principal<sub>t</sub> + Int&eacute;r&ecirc;ts<sub>t</sub>)</code></div>
+      <div class="fx"><code>Annuit&eacute; = Dette &times; k<sub>d</sub> &divide; [1 &minus; (1 + k<sub>d</sub>)<sup>&minus;n</sup>]</code></div>
+      <p class="tnote">Le DSCR minimum sur la dur&eacute;e du pr&ecirc;t est le chiffre que la banque
+        retient, pas la moyenne.</p>
+    </div>
+    <div class="block"><h3>Rentabilit&eacute;</h3>
+      <div class="fx"><code>VAN = &minus;I<sub>0</sub> + &Sigma; F<sub>t</sub> &divide; (1 + r)<sup>t</sup></code></div>
+      <div class="fx"><code>LCOE = &Sigma;[CAPEX + Co&ucirc;ts<sub>t</sub>]&middot;(1+r)<sup>&minus;t</sup> &divide; &Sigma; Prod<sub>t</sub>&middot;(1+r)<sup>&minus;t</sup></code></div>
+      <p class="tnote">Le LCOE se compare au tarif &eacute;vit&eacute;&nbsp;: c&rsquo;est le test de
+        comp&eacute;titivit&eacute;, ind&eacute;pendant du financement.</p>
+    </div>
+    <div class="block"><h3>Co&ucirc;t du capital et APV</h3>
+      <div class="fx"><code>K<sub>e</sub> = r<sub>f</sub> + &beta; &times; PRM</code></div>
+      <div class="fx"><code>WACC = (E/V) K<sub>e</sub> + (D/V) k<sub>d</sub> (1 &minus; IS)</code></div>
+      <div class="fx"><code>APV = VAN<sub>base</sub> + VA(bouclier) + VA(bonif.) &minus; Co&ucirc;ts</code></div>
+      <p class="tnote">L&rsquo;APV s&eacute;pare ce que vaut l&rsquo;actif de ce que vaut le montage.
+        C&rsquo;est la d&eacute;monstration attendue sur les 10&nbsp;points d&rsquo;optimisation.</p>
+    </div>
+  </div>
+</section>

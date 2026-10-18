@@ -1,0 +1,64 @@
+# Projet 5 — Financement d'une centrale photovoltaïque industrielle
+
+Site de restitution du projet de semestre du module *Montage financier II*
+(5e année Génie financier, EMSI Tanger). Onze sections : la problématique,
+le lexique, les hypothèses sourcées, la chaîne de calcul, un tableau de bord
+interactif, la comparaison des trois montages, les risques, la préparation de
+la soutenance, le guide de travail et la note méthodologique.
+
+## Lancer le site
+
+Aucune dépendance, aucun outil de compilation. Ouvrir `index.html` dans un
+navigateur suffit. Pour éviter toute restriction liée au protocole `file://` :
+
+```bash
+python3 -m http.server 8000
+# puis http://localhost:8000
+```
+
+## Structure
+
+```
+index.html              page assemblée, liant les feuilles ci-dessous
+assets/css/style.css    jetons de couleur (clair et sombre), typographie, mise en page
+assets/js/01-data.js    glossaire (55 notions) et tableau des 31 hypothèses
+assets/js/02-engine.js  le moteur de calcul : matrices horaires, scénarios, fonction engine()
+assets/js/03-ui.js      lecture des curseurs, graphiques SVG, tableaux
+assets/js/04-nav.js     navigation entre sections, sommaire, filtres
+assets/js/05-views.js   chaîne de calcul, tornade, risques, liens profonds, appel final à render()
+src/*.html              fragments de corps, un par bloc de sections
+build.py                assemble index.html et dist/site.html
+dist/site.html          le site en un seul fichier autonome (partage, remise)
+test.mjs                test de bout en bout (Playwright) : sections, liens, débordement, erreurs
+```
+
+## Reconstruire
+
+```bash
+python3 build.py     # régénère index.html et dist/site.html depuis src/ et assets/
+node test.mjs        # vérifie les onze sections, les liens profonds et la console
+```
+
+L'ordre des scripts est significatif : `05-views.js` appelle `render()` en
+dernier et dépend des données définies par les scripts précédents. Si vous
+ajoutez un script, ajoutez-le **avant** celui-là dans `SCRIPTS` (`build.py`).
+
+## Ajouter une section
+
+1. Créer `src/NN-nom.html` avec `<section class="view wrap" id="vNN" hidden>`.
+2. L'ajouter à `BODY` dans `build.py`.
+3. Ajouter `vNN` à `VIEWS` (`04-nav.js`) et une entrée à `TOC` (même fichier).
+4. Ajouter un bouton dans la barre de navigation (`src/10-intro.html`).
+5. Ajouter `vNN:"slug"` à `SLUG` (`05-views.js`) pour le lien profond.
+
+## D'où viennent les chiffres
+
+Le moteur JavaScript (`02-engine.js`) est le portage du modèle Excel
+`Modele_Projet5_PV.xlsx` ; les deux ont été réconciliés à moins de 2 DH près
+sur l'ensemble des indicateurs. Les quatre entrées à remplacer avant remise
+sont le productible, le CAPEX, les profils horaires et les conditions de
+dette : voir la section « Note méthodologique » du site.
+
+Le cadre réglementaire et fiscal a été vérifié au 14 octobre 2026 (loi 82-21,
+décret 2-25-100 publié au BO 7489, décisions de l'ANRE, CGI 2026). Le cas
+d'entreprise est fictif.

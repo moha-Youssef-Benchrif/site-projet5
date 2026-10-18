@@ -1,0 +1,197 @@
+
+<section class="view wrap" id="v4" hidden>
+  <div class="sechead"><span class="secnum">SECTION 05</span><div class="rule"></div>
+    <h2 class="sec">Tableau de bord</h2>
+    <p class="lead">Chaque curseur recalcule l&rsquo;ensemble du mod&egrave;le&nbsp;: production horaire,
+      dette, fiscalit&eacute;, flux et indicateurs. Moteur identique au classeur Excel, au dirham pr&egrave;s.</p></div>
+
+  <div class="tabs" role="tablist" aria-label="Montage">
+    <button role="tab" id="sc1" aria-selected="true">A &middot; Corporate</button>
+    <button role="tab" id="sc2" aria-selected="false">B &middot; SPV</button>
+    <button role="tab" id="sc3" aria-selected="false">C &middot; Pr&ecirc;t vert</button>
+  </div>
+
+  <div class="verdict" id="verdict"><strong id="vtitle">&nbsp;</strong><span id="vtext">&nbsp;</span></div>
+  <div class="kpis" id="kpis"></div>
+
+  <div class="cols">
+    <div>
+      <div class="panel">
+        <h4 class="lbl">Projet</h4>
+        <div class="ctl"><div class="row"><label for="kwc">Puissance install&eacute;e</label><output id="o_kwc"></output></div>
+          <input type="range" id="kwc" min="500" max="4000" step="100" value="2000"></div>
+        <div class="ctl"><div class="row"><label for="prodspec">Productible brut</label><output id="o_prodspec"></output></div>
+          <input type="range" id="prodspec" min="1500" max="2200" step="10" value="1950"></div>
+        <div class="ctl"><div class="row"><label for="pr">Performance ratio</label><output id="o_pr"></output></div>
+          <input type="range" id="pr" min="70" max="100" step="1" value="82"></div>
+        <div class="ctl"><div class="row"><label for="capex">CAPEX cl&eacute; en main</label><output id="o_capex"></output></div>
+          <input type="range" id="capex" min="5000" max="12000" step="100" value="8000"></div>
+        <div class="ctl"><div class="row"><label for="conso">Consommation de l&rsquo;usine</label><output id="o_conso"></output></div>
+          <input type="range" id="conso" min="3" max="20" step="0.5" value="8"></div>
+        <div class="ctl"><div class="row"><label for="tarif">Tarif &eacute;vit&eacute; heures pleines</label><output id="o_tarif"></output></div>
+          <input type="range" id="tarif" min="0.60" max="1.20" step="0.0001" value="0.8418"></div>
+        <p class="hint">Tarif ONEE moyenne tension&nbsp;: 1,0101&nbsp;DH TTC, soit 0,8418&nbsp;DH HT.
+          La production solaire tombe presque enti&egrave;rement en heures pleines.</p>
+      </div>
+
+      <div class="panel">
+        <h4 class="lbl">Financement</h4>
+        <div class="ctl"><div class="row"><label for="quotite">Quotit&eacute; de dette</label><output id="o_quotite"></output></div>
+          <input type="range" id="quotite" min="0" max="90" step="1" value="70"></div>
+        <div class="ctl"><div class="row"><label for="taux">Taux d&rsquo;int&eacute;r&ecirc;t</label><output id="o_taux"></output></div>
+          <input type="range" id="taux" min="200" max="800" step="5" value="465"></div>
+        <div class="ctl"><div class="row"><label for="maturite">Maturit&eacute;</label><output id="o_maturite"></output></div>
+          <input type="range" id="maturite" min="5" max="20" step="1" value="10"></div>
+        <div class="ctl"><div class="row"><label for="dscrc">DSCR cible de la banque</label><output id="o_dscrc"></output></div>
+          <input type="range" id="dscrc" min="100" max="180" step="5" value="120"></div>
+        <p class="hint">Cr&eacute;dits &agrave; l&rsquo;&eacute;quipement&nbsp;: 4,65&nbsp;% au T2-2026
+          (Bank Al-Maghrib). Green Invest de Tamwilcom&nbsp;: 2,5&nbsp;% HT sur sa part.</p>
+      </div>
+
+      <div class="panel stress">
+        <h4 class="lbl">Stress test</h4>
+        <div class="ctl"><div class="row"><label for="chocp">Baisse de production</label><output id="o_chocp"></output></div>
+          <input type="range" id="chocp" min="0" max="40" step="1" value="0"></div>
+        <div class="ctl"><div class="row"><label for="choct">Baisse du tarif</label><output id="o_choct"></output></div>
+          <input type="range" id="choct" min="0" max="40" step="1" value="0"></div>
+        <div class="ctl"><div class="row"><label for="chocc">Hausse du CAPEX</label><output id="o_chocc"></output></div>
+          <input type="range" id="chocc" min="0" max="40" step="1" value="0"></div>
+        <div class="ctl"><div class="row"><label for="choci">Hausse des taux</label><output id="o_choci"></output></div>
+          <input type="range" id="choci" min="0" max="400" step="25" value="0"></div>
+        <p class="hint">Choc de l&rsquo;&eacute;preuve finale. Le verdict en haut de section se recalcule
+          imm&eacute;diatement.</p>
+      </div>
+
+      <div class="panel">
+        <h4 class="lbl">Seuils de rupture</h4>
+        <p class="hint" style="margin:0 0 12px">Jusqu&rsquo;o&ugrave; chaque variable peut d&eacute;raper
+          avant que la VAN ne s&rsquo;annule.</p>
+        <dl class="seuils" id="seuils"></dl>
+      </div>
+    </div>
+
+    <div class="charts">
+      <div class="chart-card">
+        <h3>Matrice horaire 12 &times; 24</h3>
+        <p class="cap">Chaque case est une heure moyenne du mois. C&rsquo;est la donn&eacute;e brute dont
+          sort le taux d&rsquo;autoconsommation&nbsp;; survolez une case pour la lire.</p>
+        <div class="btnrow" style="margin-bottom:10px">
+          <button class="chip" data-heat="auto" aria-pressed="true">Autoconsomm&eacute;e</button>
+          <button class="chip" data-heat="prod" aria-pressed="false">Production</button>
+          <button class="chip" data-heat="cons" aria-pressed="false">Consommation</button>
+          <button class="chip" data-heat="exc" aria-pressed="false">Exc&eacute;dent</button>
+        </div>
+        <div class="heatwrap"><div class="heat" id="heat"></div></div>
+        <div class="scale"><span id="heatmin">0</span><span class="bar"></span><span id="heatmax"></span>
+          <span id="heatlab" style="margin-left:6px"></span></div>
+        <div class="tip" id="tipheat"></div>
+      </div>
+
+      <div class="chart-card">
+        <h3>Journ&eacute;e type de juin</h3>
+        <p class="cap">La zone pleine est l&rsquo;&eacute;nergie r&eacute;ellement autoconsomm&eacute;e&nbsp;:
+          le minimum, heure par heure, entre ce que la centrale produit et ce que l&rsquo;usine consomme.</p>
+        <div class="legend">
+          <span><i style="background:var(--prod)"></i>Production solaire</span>
+          <span><i style="background:var(--cons)"></i>Consommation de l&rsquo;usine</span>
+          <span><i style="background:var(--accent-soft);border:1px solid var(--prod)"></i>Autoconsommation</span>
+        </div>
+        <svg id="ch_day" viewBox="0 0 640 230" role="img" aria-labelledby="t_day"><title id="t_day">Profil horaire d&rsquo;une journ&eacute;e de juin</title></svg>
+      </div>
+
+      <div class="chart-card">
+        <h3>Couverture du service de la dette</h3>
+        <p class="cap">Tant que la courbe du service reste sous la zone des CFADS, la dette est couverte.</p>
+        <div class="legend">
+          <span><i style="background:var(--accent-soft);border:1px solid var(--prod)"></i>CFADS</span>
+          <span><i style="background:var(--cons)"></i>Service de la dette</span>
+        </div>
+        <svg id="ch_cfads" viewBox="0 0 640 230" role="img" aria-labelledby="t_cf"><title id="t_cf">CFADS et service de la dette sur 25 ans</title></svg>
+        <div class="tip" id="tipcf"></div>
+      </div>
+
+      <div class="chart-card">
+        <h3>DSCR ann&eacute;e par ann&eacute;e</h3>
+        <p class="cap">Chaque barre sous le trait du covenant est une ann&eacute;e en d&eacute;faut. Le creux
+          de l&rsquo;ann&eacute;e 13 est le remplacement des onduleurs.</p>
+        <svg id="ch_dscr" viewBox="0 0 640 210" role="img" aria-labelledby="t_ds"><title id="t_ds">DSCR par ann&eacute;e</title></svg>
+      </div>
+
+      <div class="chart-card">
+        <h3>Quelle puissance installer&nbsp;?</h3>
+        <p class="cap">La VAN passe par un maximum. Le trait plein marque l&rsquo;optimum, le rep&egrave;re
+          creux votre dimensionnement actuel.</p>
+        <svg id="ch_size" viewBox="0 0 640 230" role="img" aria-labelledby="t_sz"><title id="t_sz">VAN selon la puissance install&eacute;e</title></svg>
+      </div>
+
+      <div class="chart-card">
+        <h3>Le ciseau tarifaire</h3>
+        <p class="cap">Le co&ucirc;t du kWh solaire est fig&eacute; pour 25&nbsp;ans&nbsp;; le tarif du
+          r&eacute;seau s&rsquo;indexe. L&rsquo;&eacute;cart est la valeur du projet.</p>
+        <div class="legend">
+          <span><i style="background:var(--cons)"></i>Tarif r&eacute;seau index&eacute;</span>
+          <span><i style="background:var(--prod)"></i>LCOE du solaire</span>
+        </div>
+        <svg id="ch_scis" viewBox="0 0 640 220" role="img" aria-labelledby="t_sc"><title id="t_sc">LCOE compar&eacute; au tarif r&eacute;seau</title></svg>
+      </div>
+
+      <div class="chart-card">
+        <h3>Ce qui se perd en ao&ucirc;t</h3>
+        <p class="cap">La part fonc&eacute;e est autoconsomm&eacute;e&nbsp;; la part claire part au
+          r&eacute;seau &agrave; 0,18&nbsp;DH ou se perd.</p>
+        <svg id="ch_mois" viewBox="0 0 640 210" role="img" aria-labelledby="t_mo"><title id="t_mo">Production par mois</title></svg>
+      </div>
+
+      <div class="chart-card">
+        <h3>Sensibilit&eacute;s &mdash; diagramme en tornade</h3>
+        <p class="cap">Les cinq variables exig&eacute;es par l&rsquo;&eacute;nonc&eacute;, chacune test&eacute;e
+          &agrave; la baisse et &agrave; la hausse. La mesure est la <strong>VAN actionnaire</strong>&nbsp;:
+          la VAN de projet se calcule sans dette, le taux d&rsquo;int&eacute;r&ecirc;t n&rsquo;y
+          appara&icirc;trait pas. La barre la plus longue d&eacute;signe l&rsquo;hypoth&egrave;se
+          &agrave; documenter en priorit&eacute;.</p>
+        <div class="legend">
+          <span><i style="background:var(--bad)"></i>Cas d&eacute;favorable</span>
+          <span><i style="background:var(--ok)"></i>Cas favorable</span>
+        </div>
+        <svg id="ch_torn" viewBox="0 0 640 230" role="img" aria-labelledby="t_tn"><title id="t_tn">Impact de chaque variable sur la VAN</title></svg>
+        <p class="tnote" id="torntxt"></p>
+      </div>
+
+      <div class="chart-card">
+        <h3>Simulation Monte Carlo</h3>
+        <p class="cap">2&nbsp;000 tirages crois&eacute;s&nbsp;: production &plusmn;8&nbsp;%, tarif
+          &plusmn;15&nbsp;%, CAPEX &plusmn;12&nbsp;%, taux &plusmn;100&nbsp;pb.</p>
+        <button id="mcrun" class="btn">Lancer la simulation</button>
+        <div id="mcstats" class="mcstats"></div>
+        <svg id="ch_mc" viewBox="0 0 640 200" role="img" aria-labelledby="t_mc"><title id="t_mc">Distribution de la VAN</title></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="view wrap" id="v5" hidden>
+  <div class="sechead"><span class="secnum">SECTION 06</span><div class="rule"></div>
+    <h2 class="sec">Comparaison des trois montages</h2>
+    <p class="lead">La VAN de base est identique dans les trois colonnes&nbsp;: l&rsquo;actif est le
+      m&ecirc;me. Seuls le bouclier fiscal, la bonification de taux et les co&ucirc;ts de structuration
+      les s&eacute;parent. C&rsquo;est la d&eacute;monstration APV.</p></div>
+  <div class="tscroll">
+    <table id="apvtab">
+      <thead><tr><th>Composante de l&rsquo;APV</th><th>A &middot; Corporate</th><th>B &middot; SPV</th><th>C &middot; Pr&ecirc;t vert</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div class="tscroll" style="margin-top:22px">
+    <table id="cmptab">
+      <thead><tr><th>Indicateur</th><th>A &middot; Corporate</th><th>B &middot; SPV</th><th>C &middot; Pr&ecirc;t vert</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div class="btnrow" style="margin-top:18px">
+    <button class="btn" id="copy">Copier le tableau</button>
+    <span class="hint" id="copied" style="margin:0"></span>
+  </div>
+  <p class="hint" style="max-width:68ch">Les colonnes appliquent les conditions de financement propres
+    &agrave; chaque montage, avec les hypoth&egrave;ses projet et les chocs en cours dans le tableau de bord.</p>
+</section>
+

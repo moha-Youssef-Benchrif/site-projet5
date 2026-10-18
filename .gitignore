@@ -1,0 +1,5 @@
+# rien à ignorer pour l'instant : le site n'a aucune dépendance
+# dist/ est versionné volontairement, c'est le livrable partageable
+node_modules/
+__pycache__/
+.DS_Store

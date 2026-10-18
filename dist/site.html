@@ -1,0 +1,2042 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Montage PV Tanger — Projet 5</title>
+<meta name="description" content="Financement d'une centrale photovoltaique industrielle en autoconsommation, region Tanger-Tetouan-Al Hoceima : modele horaire 12x24, trois montages compares par la methode APV, tableau de bord interactif.">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@600&display=swap">
+<style>
+/* Layout : nav collante, puis sections empilees — problematique, lexique, hypotheses, tableau de bord */
+:root{
+  --bg:#F2F2F0; --surface:#FFFFFF; --surface-2:#FAFAF8; --line:#D8D8D4; --line-soft:#E8E8E5;
+  --ink:#1C1E1C; --ink-2:#56595A; --ink-3:#86898A;
+  --accent:#C2651C; --accent-soft:#F5E3D4;
+  --ok:#2F6B46; --warn:#9A6B00; --bad:#A32C25;
+  --ok-bg:#E3EFE7; --warn-bg:#F6ECD6; --bad-bg:#F6E0DE; --info-bg:#E2EAF1; --info:#2E5A7D;
+  --grid:#E0E0DC; --prod:#C2651C; --cons:#3B6B8F;
+  --f-sans:"IBM Plex Sans",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,monospace;
+  --f-serif:"IBM Plex Serif",Georgia,serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#121516; --surface:#1B1F20; --surface-2:#171B1C; --line:#333839; --line-soft:#272C2D;
+  --ink:#E6E8E7; --ink-2:#A8ACAC; --ink-3:#7C8081;
+  --accent:#E08A42; --accent-soft:#39271A;
+  --ok:#74C295; --warn:#D9A64A; --bad:#E58078;
+  --ok-bg:#1C2C23; --warn-bg:#2E2718; --bad-bg:#2E1E1C; --info-bg:#1A242C; --info:#8FB8D6;
+  --grid:#2A2F30; --prod:#E08A42; --cons:#6EA3C9;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121516; --surface:#1B1F20; --surface-2:#171B1C; --line:#333839; --line-soft:#272C2D;
+  --ink:#E6E8E7; --ink-2:#A8ACAC; --ink-3:#7C8081;
+  --accent:#E08A42; --accent-soft:#39271A;
+  --ok:#74C295; --warn:#D9A64A; --bad:#E58078;
+  --ok-bg:#1C2C23; --warn-bg:#2E2718; --bad-bg:#2E1E1C; --info-bg:#1A242C; --info:#8FB8D6;
+  --grid:#2A2F30; --prod:#E08A42; --cons:#6EA3C9;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-sans);line-height:1.55;margin:0}
+.wrap{max-width:1180px;margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-family:var(--f-serif);font-weight:600;font-size:clamp(1.55rem,3.6vw,2.2rem);margin:0;
+  letter-spacing:-.015em;text-wrap:balance}
+h2.sec{font-family:var(--f-serif);font-weight:600;font-size:clamp(1.3rem,2.8vw,1.75rem);
+  margin:0 0 8px;letter-spacing:-.015em;text-wrap:balance}
+h3{margin:0;font-size:.95rem;font-weight:600}
+.lead{color:var(--ink-2);font-size:.92rem;margin:0 0 20px;max-width:68ch}
+.eyebrow{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--accent);margin:0 0 8px}
+h4.lbl{font-size:.75rem;font-family:var(--f-mono);letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-3);margin:0 0 12px;font-weight:500}
+
+
+nav.tabsnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;
+  background:var(--surface);border-bottom:1px solid var(--line)}
+nav.tabsnav .wrap{display:flex;gap:2px;overflow-x:auto;padding-block:0}
+nav.tabsnav button{border:0;background:transparent;color:var(--ink-2);font-family:var(--f-sans);
+  font-size:.83rem;font-weight:500;padding:13px 14px;cursor:pointer;white-space:nowrap;
+  border-bottom:2px solid transparent;transition:color .15s,border-color .15s}
+nav.tabsnav button[aria-current="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+nav.tabsnav button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+section.view{padding-block:30px 60px}
+section.view[hidden]{display:none}
+
+.prose p{max-width:68ch;margin:0 0 14px}
+.prose p:last-child{margin-bottom:0}
+.quest{border-left:4px solid var(--accent);background:var(--surface);padding:18px 20px;
+  border-radius:0 8px 8px 0;margin:0 0 22px;font-size:1.02rem;max-width:72ch}
+.quest b{font-family:var(--f-serif)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:14px;margin:18px 0 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:15px 16px;min-width:0}
+.card .num{font-family:var(--f-mono);font-size:.7rem;color:var(--accent);letter-spacing:.08em}
+.card h3{margin:6px 0 6px;font-size:.92rem}
+.card p{margin:0;font-size:.84rem;color:var(--ink-2)}
+
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 16px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:999px;
+  padding:6px 13px;font-size:.78rem;cursor:pointer;font-family:var(--f-sans);transition:all .14s}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input[type=search]{width:100%;max-width:340px;border:1px solid var(--line);background:var(--surface);
+  color:var(--ink);border-radius:7px;padding:9px 12px;font-family:var(--f-sans);font-size:.85rem;
+  margin:0 0 14px}
+input[type=search]:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.glos{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:12px}
+.term{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:13px 15px;min-width:0}
+.term .t{font-weight:600;font-size:.88rem}
+.term .fam{font-family:var(--f-mono);font-size:.63rem;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:4px}
+.term .d{font-size:.82rem;color:var(--ink-2);margin-top:5px}
+.term .r{font-size:.76rem;color:var(--ink-3);margin-top:6px;border-top:1px solid var(--line-soft);padding-top:6px}
+.count{font-size:.78rem;color:var(--ink-3);margin:0 0 12px}
+.badge{display:inline-block;font-family:var(--f-mono);font-size:.64rem;letter-spacing:.06em;
+  text-transform:uppercase;padding:3px 7px;border-radius:4px;font-weight:500;white-space:nowrap}
+.b-reel{background:var(--ok-bg);color:var(--ok)}
+.b-hyp{background:var(--warn-bg);color:var(--warn)}
+.b-fic{background:var(--info-bg);color:var(--info)}
+.b-ver{background:var(--bad-bg);color:var(--bad)}
+
+.verdict{margin-top:16px;border:1px solid var(--line);border-left-width:5px;border-radius:8px;
+  background:var(--surface);padding:14px 16px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
+.verdict strong{font-size:1rem}
+.verdict span{color:var(--ink-2);font-size:.86rem}
+.verdict.ok{border-left-color:var(--ok);background:var(--ok-bg)}
+.verdict.warn{border-left-color:var(--warn);background:var(--warn-bg)}
+.verdict.bad{border-left-color:var(--bad);background:var(--bad-bg)}
+
+.tabs{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.tabs button{flex:1;min-width:0;border:0;background:transparent;color:var(--ink-2);
+  font-family:var(--f-sans);font-size:.82rem;font-weight:500;padding:11px 8px;cursor:pointer;
+  border-right:1px solid var(--line);transition:background .15s,color .15s}
+.tabs button:last-child{border-right:0}
+.tabs button[aria-selected="true"]{background:var(--accent);color:#fff}
+.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);
+  border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:16px}
+@media (min-width:620px){.kpis{grid-template-columns:repeat(4,1fr)}}
+.kpi{background:var(--surface);padding:13px 14px 15px;min-width:0}
+.kpi .k{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3)}
+.kpi .v{font-family:var(--f-mono);font-size:1.26rem;font-weight:500;margin-top:5px;
+  font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.kpi .n{font-size:.72rem;color:var(--ink-3);margin-top:3px}
+.v.pos{color:var(--ok)} .v.neg{color:var(--bad)} .v.mid{color:var(--warn)}
+
+.cols{display:grid;grid-template-columns:316px minmax(0,1fr);gap:20px;margin-top:22px;align-items:start}
+@media (max-width:880px){.cols{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px 16px 18px;min-width:0}
+.panel + .panel{margin-top:16px}
+.ctl{margin-bottom:15px}
+.ctl:last-child{margin-bottom:0}
+.ctl .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:5px}
+.ctl label{font-size:.8rem;color:var(--ink-2);min-width:0}
+.ctl output{font-family:var(--f-mono);font-size:.82rem;font-weight:500;
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--accent);height:20px;margin:0}
+input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.stress input[type=range]{accent-color:var(--bad)}
+.hint{font-size:.72rem;color:var(--ink-3);margin:10px 0 0}
+
+.charts{display:grid;gap:16px}
+.chart-card{background:var(--surface);border:1px solid var(--line);border-radius:8px;
+  padding:16px 14px 10px;min-width:0;position:relative}
+.chart-card p.cap{margin:4px 0 10px;font-size:.78rem;color:var(--ink-2);max-width:68ch}
+svg{display:block;width:100%;height:auto;overflow:visible}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0 6px;font-size:.74rem;color:var(--ink-2)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:.74rem;
+  font-family:var(--f-mono);padding:6px 9px;border-radius:5px;white-space:pre;opacity:0;
+  transition:opacity .12s;z-index:5;line-height:1.45}
+.tip.on{opacity:.96}
+
+dl.seuils{margin:0;display:grid;gap:11px}
+dl.seuils div{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+dl.seuils dt{font-size:.8rem;color:var(--ink-2);min-width:0}
+dl.seuils dd{margin:0;font-family:var(--f-mono);font-size:.84rem;font-weight:500;
+  font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ok)}
+dl.seuils dd small{display:block;font-size:.68rem;color:var(--ink-3);font-weight:400;text-align:right}
+.btn{font-family:var(--f-sans);font-size:.8rem;font-weight:500;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);border-radius:6px;padding:8px 14px;cursor:pointer;
+  transition:background .15s,border-color .15s}
+.btn:hover{background:var(--accent-soft);border-color:var(--accent)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn[disabled]{opacity:.6;cursor:default}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mcstats{display:flex;flex-wrap:wrap;gap:4px 22px;margin:11px 0 2px;font-size:.78rem;color:var(--ink-2)}
+.mcstats b{font-family:var(--f-mono);font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+
+table{border-collapse:collapse;width:100%;font-size:.8rem}
+.tscroll{overflow-x:auto}
+th,td{text-align:right;padding:7px 9px;border-bottom:1px solid var(--line-soft);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+thead th{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--ink-3);font-weight:500;position:sticky;top:0;background:var(--surface)}
+td{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+td:first-child{font-family:var(--f-sans)}
+#hyptab td:nth-child(2),#hyptab td:nth-child(4){font-family:var(--f-sans);white-space:normal}
+#hyptab td:nth-child(3){text-align:left}
+tr.best td{background:var(--accent-soft)}
+#apvtab tbody tr:last-child td{border-bottom:0;font-weight:600}
+
+.heat{display:grid;grid-template-columns:34px repeat(24,1fr);gap:1.5px;min-width:560px}
+.heat .hh{font-family:var(--f-mono);font-size:.58rem;color:var(--ink-3);text-align:center;align-self:end}
+.heat .hm{font-family:var(--f-mono);font-size:.62rem;color:var(--ink-3);padding-right:5px;
+  text-align:right;align-self:center}
+.heat .c{aspect-ratio:1;border-radius:1.5px;background:var(--accent);min-height:11px}
+.heatwrap{overflow-x:auto;padding-bottom:4px}
+.scale{display:flex;align-items:center;gap:7px;font-size:.72rem;color:var(--ink-3);margin-top:10px}
+.scale .bar{height:9px;width:132px;border-radius:2px;
+  background:linear-gradient(90deg,var(--surface-2),var(--accent));border:1px solid var(--line)}
+
+footer{border-top:1px solid var(--line);padding-block:18px 40px;font-size:.76rem;
+  color:var(--ink-3);max-width:76ch}
+footer b{color:var(--ink-2);font-weight:500}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:var(--surface)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(760px 240px at 88% -40%,var(--accent-soft),transparent 70%)}
+.hero .wrap{position:relative;z-index:1;padding-block:30px 24px}
+.heroflex{display:flex;gap:18px;align-items:flex-start}
+.sunmark{flex:none;width:40px;height:40px;margin-top:4px;opacity:.9}
+@media (max-width:560px){.sunmark{display:none}}
+.rule{height:2px;background:var(--accent);width:46px;border-radius:2px;margin:0 0 14px}
+
+.secnum{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.14em;color:var(--accent);
+  display:block;margin-bottom:7px}
+.sechead{margin-bottom:22px}
+
+.toc{display:grid;gap:10px;margin:0;padding:0;list-style:none;counter-reset:toc}
+.toc li{list-style:none}
+.toc button{width:100%;text-align:left;display:grid;grid-template-columns:48px 1fr auto;
+  gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);
+  border-radius:9px;padding:15px 17px;cursor:pointer;font-family:var(--f-sans);color:var(--ink);
+  transition:border-color .16s,transform .16s,background .16s}
+.toc button:hover{border-color:var(--accent);transform:translateX(3px)}
+.toc button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.toc .n{font-family:var(--f-mono);font-size:1.5rem;color:var(--accent);line-height:1;
+  font-variant-numeric:tabular-nums}
+.toc .t{font-weight:600;font-size:.98rem;margin:0 0 3px}
+.toc .d{font-size:.82rem;color:var(--ink-2);margin:0}
+.toc .go{font-family:var(--f-mono);font-size:1.1rem;color:var(--ink-3)}
+@media (max-width:520px){.toc button{grid-template-columns:34px 1fr;padding:13px 14px}
+  .toc .go{display:none}.toc .n{font-size:1.2rem}}
+
+.bignums{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);
+  border:1px solid var(--line);border-radius:9px;overflow:hidden;margin:0 0 26px}
+@media (min-width:620px){.bignums{grid-template-columns:repeat(4,1fr)}}
+.bignum{background:var(--surface);padding:17px 16px 18px}
+.bignum .v{font-family:var(--f-mono);font-size:1.5rem;font-weight:500;letter-spacing:-.025em;
+  font-variant-numeric:tabular-nums;color:var(--accent)}
+.bignum .k{font-size:.76rem;color:var(--ink-2);margin-top:5px}
+
+.card{transition:border-color .16s,transform .16s}
+.card:hover{border-color:var(--accent)}
+.steps{display:grid;gap:0;margin:0;padding:0;list-style:none;
+  border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--surface)}
+.steps li{display:grid;grid-template-columns:76px 1fr;gap:16px;padding:14px 17px;
+  border-bottom:1px solid var(--line-soft);align-items:start}
+.steps li:last-child{border-bottom:0}
+.steps .w{font-family:var(--f-mono);font-size:.72rem;color:var(--accent);letter-spacing:.05em;
+  padding-top:2px}
+.steps .h{font-weight:600;font-size:.88rem;margin:0 0 3px}
+.steps .p{font-size:.82rem;color:var(--ink-2);margin:0}
+@media (max-width:520px){.steps li{grid-template-columns:1fr;gap:4px}}
+
+ul.check{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+ul.check li{display:grid;grid-template-columns:20px 1fr;gap:10px;font-size:.85rem;
+  color:var(--ink-2);align-items:start}
+ul.check li::before{content:"";width:14px;height:14px;margin-top:4px;border:1.5px solid var(--accent);
+  border-radius:3px;display:block}
+ul.check li b{color:var(--ink);font-weight:600}
+
+ul.plain{margin:0;padding-left:20px;display:grid;gap:7px;font-size:.85rem;color:var(--ink-2)}
+ul.plain li::marker{color:var(--accent)}
+ul.plain b{color:var(--ink);font-weight:600}
+
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;align-items:start}
+.two.wide{grid-template-columns:repeat(auto-fit,minmax(470px,1fr))}
+.cards.six{grid-template-columns:repeat(auto-fit,minmax(310px,1fr))}
+@media (max-width:520px){.two.wide{grid-template-columns:1fr}}
+.block{background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:17px 18px;min-width:0}
+.block h3{margin:0 0 10px;font-size:.92rem}
+tbody tr:hover td{background:var(--surface-2)}
+.tnote{font-size:.76rem;color:var(--ink-3);margin:9px 0 0}
+.chain{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:ch}
+.chain li{display:grid;grid-template-columns:40px 1fr 190px;gap:16px;padding:15px 18px;
+  background:var(--surface);border:1px solid var(--line);border-bottom:0;align-items:start}
+.chain li:first-child{border-radius:9px 9px 0 0}
+.chain li:last-child{border-bottom:1px solid var(--line);border-radius:0 0 9px 9px}
+.chain li.key{background:var(--accent-soft)}
+.chain .s{font-family:var(--f-mono);font-size:1.05rem;color:var(--accent);line-height:1.3;
+  font-variant-numeric:tabular-nums}
+.chain .h{font-weight:600;font-size:.9rem;margin:0 0 3px}
+.chain .p{font-size:.82rem;color:var(--ink-2);margin:0}
+.chain .p code{font-family:var(--f-mono);font-size:.78rem;background:var(--surface-2);
+  padding:1px 5px;border-radius:3px;border:1px solid var(--line-soft)}
+.chain .val{font-family:var(--f-mono);font-size:.95rem;font-variant-numeric:tabular-nums;
+  text-align:right;color:var(--ink);font-weight:500}
+.chain .val small{display:block;font-size:.68rem;color:var(--ink-3);font-weight:400;
+  font-family:var(--f-sans);margin-top:2px;line-height:1.35}
+@media (max-width:720px){.chain li{grid-template-columns:32px 1fr;gap:12px}
+  .chain .val{grid-column:2;text-align:left;margin-top:6px}
+  .chain .val small{text-align:left}}
+
+.card.err{border-left:3px solid var(--bad)}
+.fx{background:var(--surface-2);border:1px solid var(--line-soft);border-radius:6px;
+  padding:9px 12px;margin:0 0 9px;overflow-x:auto}
+.fx code{font-family:var(--f-mono);font-size:.78rem;color:var(--ink);white-space:nowrap}
+
+.riskgrid{display:grid;grid-template-columns:76px repeat(3,1fr);gap:6px;min-width:520px}
+.riskgrid .ax{font-family:var(--f-mono);font-size:.64rem;color:var(--ink-3);
+  display:flex;align-items:center;justify-content:center;text-align:center;padding:4px}
+.riskgrid .cell{border:1px solid var(--line);border-radius:7px;padding:9px 10px;min-height:92px;
+  background:var(--surface);display:grid;gap:5px;align-content:start}
+.riskgrid .cell.hot{background:var(--bad-bg);border-color:var(--bad)}
+.riskgrid .cell.mid{background:var(--warn-bg);border-color:var(--warn)}
+.riskgrid .cell.cool{background:var(--ok-bg);border-color:var(--ok)}
+.riskgrid .r{font-size:.74rem;line-height:1.35;color:var(--ink)}
+.riskgrid .r b{font-weight:600}
+.riskwrap{overflow-x:auto;padding-bottom:4px}
+.risktab td:nth-child(2),.risktab td:nth-child(3){white-space:normal;text-align:left;
+  font-family:var(--f-sans)}
+.risktab th:nth-child(2),.risktab th:nth-child(3){text-align:left}
+table.txt td,table.txt th{text-align:left;white-space:normal;font-family:var(--f-sans)}
+table.txt td:first-child{font-weight:500;white-space:nowrap}
+table.txt th{font-family:var(--f-mono)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="heroflex">
+      <svg class="sunmark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="7.5" fill="var(--accent)"></circle>
+        <g stroke="var(--accent)" stroke-width="2" stroke-linecap="round">
+          <line x1="20" y1="2" x2="20" y2="8"></line><line x1="20" y1="32" x2="20" y2="38"></line>
+          <line x1="2" y1="20" x2="8" y2="20"></line><line x1="32" y1="20" x2="38" y2="20"></line>
+          <line x1="7.3" y1="7.3" x2="11.5" y2="11.5"></line><line x1="28.5" y1="28.5" x2="32.7" y2="32.7"></line>
+          <line x1="7.3" y1="32.7" x2="11.5" y2="28.5"></line><line x1="28.5" y1="11.5" x2="32.7" y2="7.3"></line>
+        </g>
+      </svg>
+      <div style="min-width:0">
+        <p class="eyebrow">Montage financier II &middot; Projet 5 &middot; 5<sup>e</sup> ann&eacute;e G&eacute;nie Financier</p>
+        <h1>Financement d&rsquo;une centrale photovolta&iuml;que industrielle</h1>
+        <p class="lead" style="margin:10px 0 0">Usine de 8&nbsp;GWh/an raccord&eacute;e en moyenne tension,
+          r&eacute;gion Tanger-T&eacute;touan-Al Hoceima. Mod&egrave;le horaire 12&nbsp;&times;&nbsp;24,
+          trois montages compar&eacute;s par la m&eacute;thode APV, cadre r&eacute;glementaire
+          v&eacute;rifi&eacute; au 14&nbsp;octobre 2026.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabsnav" aria-label="Sections">
+  <div class="wrap">
+    <button data-view="v0" aria-current="true">Sommaire</button>
+    <button data-view="v1" aria-current="false">Probl&eacute;matique</button>
+    <button data-view="v2" aria-current="false">Mots-cl&eacute;s</button>
+    <button data-view="v3" aria-current="false">Hypoth&egrave;ses</button>
+    <button data-view="v7" aria-current="false">Cha&icirc;ne de calcul</button>
+    <button data-view="v4" aria-current="false">Tableau de bord</button>
+    <button data-view="v5" aria-current="false">Comparaison</button>
+    <button data-view="v8" aria-current="false">Risques</button>
+    <button data-view="v9" aria-current="false">Soutenance</button>
+    <button data-view="v6" aria-current="false">Guide de travail</button>
+    <button data-view="v10" aria-current="false">Méthodologie</button>
+  </div>
+</nav>
+
+<section class="view wrap" id="v0">
+  <div class="sechead"><div class="rule"></div>
+    <h2 class="sec">Sommaire</h2>
+    <p class="lead">Dix sections&nbsp;: la question &agrave; r&eacute;soudre, le vocabulaire, les hypoth&egrave;ses
+      sourc&eacute;es, la cha&icirc;ne de calcul, le mod&egrave;le vivant, la comparaison des montages,
+      les risques, la préparation de la soutenance, la méthode de travail et la note méthodologique.</p></div>
+
+  <div class="bignums" id="bignums"></div>
+
+  <ol class="toc" id="toc"></ol>
+
+  <div class="two" style="margin-top:30px">
+    <div class="block">
+      <h3>Les trois livrables attendus</h3>
+      <ul class="plain">
+        <li><b>Rapport</b> de 25 &agrave; 35 pages hors annexes, sources cit&eacute;es et v&eacute;rifiables.</li>
+        <li><b>Mod&egrave;le Excel</b> dynamique&nbsp;: hypoth&egrave;ses centralis&eacute;es, r&eacute;sultats
+          recalcul&eacute;s automatiquement.</li>
+        <li><b>Pr&eacute;sentation</b> de 20&nbsp;minutes suivie de 10&nbsp;minutes de questions, chaque
+          membre intervenant de mani&egrave;re identifiable.</li>
+      </ul>
+      <p class="tnote">S&rsquo;ajoute, en s&eacute;ance, un stress test tir&eacute; au sort&nbsp;: baisse de
+        la production et &eacute;volution d&eacute;favorable du prix de l&rsquo;&eacute;nergie.</p>
+    </div>
+    <div class="block">
+      <h3>O&ugrave; se gagnent les points</h3>
+      <div class="tscroll"><table>
+        <thead><tr><th>Crit&egrave;re</th><th>Points</th></tr></thead>
+        <tbody>
+          <tr><td>Mod&eacute;lisation financi&egrave;re Excel</td><td>20</td></tr>
+          <tr><td>Construction et comparaison des sc&eacute;narios</td><td>15</td></tr>
+          <tr><td>Diagnostic strat&eacute;gique et financier</td><td>10</td></tr>
+          <tr><td>Probl&egrave;me, objectif et contraintes</td><td>10</td></tr>
+          <tr><td>Qualit&eacute; et justification des hypoth&egrave;ses</td><td>10</td></tr>
+          <tr><td>Optimisation de la structure financi&egrave;re</td><td>10</td></tr>
+          <tr><td>Analyse juridique et fiscale marocaine</td><td>10</td></tr>
+          <tr><td>Stress tests et analyse des risques</td><td>5</td></tr>
+          <tr><td>Qualit&eacute; du rapport</td><td>5</td></tr>
+          <tr><td>Pr&eacute;sentation orale et d&eacute;fense</td><td>5</td></tr>
+        </tbody>
+      </table></div>
+      <p class="tnote">La moiti&eacute; des points se joue sur le mod&egrave;le, les sc&eacute;narios et
+        l&rsquo;optimisation. L&rsquo;effort de l&rsquo;&eacute;quipe doit suivre cette r&eacute;partition.</p>
+    </div>
+  </div>
+</section>
+
+<section class="view wrap" id="v1" hidden>
+  <div class="sechead"><span class="secnum">SECTION 01</span><div class="rule"></div>
+    <h2 class="sec">La question &agrave; r&eacute;soudre</h2>
+    <p class="lead">L&rsquo;&eacute;nonc&eacute; demande de concevoir un montage, pas de d&eacute;montrer
+      une rentabilit&eacute;. C&rsquo;est la distinction qui structure tout le travail.</p></div>
+
+  <div class="quest">
+    <b>Comment financer une centrale photovolta&iuml;que destin&eacute;e &agrave; couvrir une partie
+    de la consommation de l&rsquo;usine, de fa&ccedil;on &agrave; maximiser la valeur cr&eacute;&eacute;e
+    pour l&rsquo;actionnaire, pr&eacute;server la capacit&eacute; d&rsquo;endettement de
+    l&rsquo;entreprise et garantir un service de la dette soutenable m&ecirc;me en cas de baisse de
+    production ou de prix de l&rsquo;&eacute;nergie&nbsp;?</b>
+  </div>
+
+  <div class="prose">
+    <p><strong>Pourquoi la rentabilit&eacute; n&rsquo;est pas la question.</strong> Face &agrave; un tarif
+      industriel moyenne tension de 0,84&nbsp;DH HT le kWh, une centrale en toiture produit &agrave;
+      0,63&nbsp;DH sur 25&nbsp;ans. Le projet est rentable avant m&ecirc;me qu&rsquo;on parle de
+      financement. Un rapport qui s&rsquo;arr&ecirc;te l&agrave; r&eacute;pond &agrave; c&ocirc;t&eacute;.</p>
+    <p><strong>Ce qui se d&eacute;cide vraiment.</strong> Qui porte l&rsquo;actif, avec quelle dette, et
+      qui supporte quel risque. Ces trois choix ne changent pas la valeur de la centrale&nbsp;: ils
+      changent la valeur qui revient &agrave; l&rsquo;actionnaire.</p>
+  </div>
+
+  <h4 class="lbl" style="margin-top:28px">Les quatre sous-questions</h4>
+  <div class="cards">
+    <div class="card"><div class="num">01</div><h3>Quelle puissance installer&nbsp;?</h3>
+      <p>Au-del&agrave; d&rsquo;un certain seuil, chaque kWc ajout&eacute; produit une &eacute;nergie que
+        l&rsquo;usine ne consomme plus et qui part au prix de rachat, cinq fois inf&eacute;rieur au
+        tarif &eacute;vit&eacute;. L&rsquo;optimum se calcule&nbsp;; il ne se suppose pas.</p></div>
+    <div class="card"><div class="num">02</div><h3>Qui doit porter l&rsquo;actif&nbsp;?</h3>
+      <p>L&rsquo;industriel sur son bilan, ou une soci&eacute;t&eacute; d&eacute;di&eacute;e. Comme
+        l&rsquo;unique client de la SPV est l&rsquo;usine elle-m&ecirc;me, le pr&ecirc;teur porte de
+        toute fa&ccedil;on le risque de cr&eacute;dit de l&rsquo;industriel.</p></div>
+    <div class="card"><div class="num">03</div><h3>Quelle dette, &agrave; quel co&ucirc;t&nbsp;?</h3>
+      <p>Quotit&eacute;, maturit&eacute;, diff&eacute;r&eacute;, taux. Un pr&ecirc;t vert &agrave;
+        2,5&nbsp;% face au march&eacute; &agrave; 4,65&nbsp;% repr&eacute;sente un &eacute;cart
+        chiffrable, qui se loge dans l&rsquo;APV.</p></div>
+    <div class="card"><div class="num">04</div><h3>Le montage tient-il au choc&nbsp;?</h3>
+      <p>Baisse de production et &eacute;volution d&eacute;favorable du prix de l&rsquo;&eacute;nergie.
+        Il faut conna&icirc;tre ses seuils de rupture avant la s&eacute;ance, pas pendant.</p></div>
+  </div>
+
+  <h4 class="lbl" style="margin-top:32px">Les quatre id&eacute;es qui structurent la d&eacute;fense</h4>
+  <div class="prose">
+    <p><strong>1. Une SPV en autoproduction n&rsquo;est pas du financement de projet pur.</strong>
+      L&rsquo;acheteur de l&rsquo;&eacute;lectricit&eacute; est aussi le sponsor. Si l&rsquo;usine
+      s&rsquo;arr&ecirc;te, la SPV perd son unique client&nbsp;: la banque exigera une garantie de la
+      maison m&egrave;re, et le recours limit&eacute; devient partiel.</p>
+    <p><strong>2. Le prix du PPA r&eacute;partit la valeur, il ne la cr&eacute;e pas.</strong> Entre une
+      filiale et sa m&egrave;re, augmenter le prix enrichit l&rsquo;une et appauvrit l&rsquo;autre du
+      m&ecirc;me montant. La valeur nette vient de la fiscalit&eacute;, du co&ucirc;t du capital, de la
+      capacit&eacute; d&rsquo;endettement pr&eacute;serv&eacute;e et des financements bonifi&eacute;s.</p>
+    <p><strong>3. La taille commande le montage.</strong> &Agrave; 17&nbsp;MDH d&rsquo;investissement,
+      les co&ucirc;ts fixes d&rsquo;une SPV &mdash; juristes, audits, compte de r&eacute;serve &mdash;
+      p&egrave;sent lourd. La recommandation doit sortir des chiffres, pas d&rsquo;un a priori.</p>
+    <p><strong>4. Le contrat d&eacute;termine qui porte le risque de prix.</strong> Un PPA &agrave; prix
+      fixe prot&egrave;ge la SPV et expose l&rsquo;usine&nbsp;; un PPA index&eacute; sur le tarif
+      r&eacute;seau fait l&rsquo;inverse. C&rsquo;est exactement le choc de l&rsquo;&eacute;preuve finale.</p>
+  </div>
+
+  <h4 class="lbl" style="margin-top:32px">Le cadre juridique, v&eacute;rifi&eacute;</h4>
+  <div class="cards">
+    <div class="card"><h3>R&eacute;gime applicable</h3>
+      <p>Une centrale de 1,5 &agrave; 3&nbsp;MWc raccord&eacute;e en moyenne tension rel&egrave;ve de
+        l&rsquo;<strong>accord de raccordement</strong> (loi 82-21 art.&nbsp;5), d&eacute;livr&eacute; par
+        la SRM Tanger-T&eacute;touan-Al Hoceima. D&eacute;cret n&deg;&nbsp;2-25-100, en vigueur depuis le
+        9&nbsp;juin 2026.</p></div>
+    <div class="card"><h3>Vente de l&rsquo;exc&eacute;dent</h3>
+      <p>Plafonn&eacute;e &agrave; <strong>20&nbsp;%</strong> de la production annuelle (art.&nbsp;12),
+        rachet&eacute;e &agrave; 0,21&nbsp;DH en pointe et 0,18&nbsp;DH hors pointe (d&eacute;cision ANRE
+        du 17&nbsp;f&eacute;vrier 2026).</p></div>
+    <div class="card"><h3>Le vrai verrou</h3>
+      <p>Avec le profil de charge de l&rsquo;usine, l&rsquo;exc&eacute;dent ne repr&eacute;sente que
+        2,7&nbsp;% de la production. <strong>Le plafond l&eacute;gal ne mord pas</strong>&nbsp;: la
+        contrainte est la courbe de consommation, pas le droit.</p></div>
+  </div>
+</section>
+
+<section class="view wrap" id="v2" hidden>
+  <div class="sechead"><span class="secnum">SECTION 02</span><div class="rule"></div>
+    <h2 class="sec">Mots-cl&eacute;s</h2>
+    <p class="lead">Chaque notion doit pouvoir &ecirc;tre d&eacute;finie en une phrase &agrave;
+      l&rsquo;oral et retrouv&eacute;e dans le mod&egrave;le. Filtrez par famille ou cherchez un terme.</p></div>
+  <input type="search" id="q" placeholder="Chercher un terme, une d&eacute;finition&hellip;" aria-label="Chercher un mot-cl&eacute;">
+  <div class="chips" id="fams"></div>
+  <p class="count" id="gcount"></p>
+  <div class="glos" id="glos"></div>
+</section>
+
+<section class="view wrap" id="v3" hidden>
+  <div class="sechead"><span class="secnum">SECTION 03</span><div class="rule"></div>
+    <h2 class="sec">Hypoth&egrave;ses et sources</h2>
+    <p class="lead">L&rsquo;&eacute;nonc&eacute; exige de distinguer les donn&eacute;es r&eacute;elles des
+      hypoth&egrave;ses et des donn&eacute;es fictives. Chaque chiffre cit&eacute; dans le rapport doit
+      renvoyer &agrave; une ligne de ce tableau, avec sa date de consultation.</p></div>
+  <div class="chips" id="stats"></div>
+  <p class="count" id="hcount"></p>
+  <div class="tscroll">
+    <table id="hyptab">
+      <thead><tr><th>Donn&eacute;e</th><th>Valeur retenue</th><th>Statut</th><th>Source</th><th>Consult&eacute;</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="view wrap" id="v7" hidden>
+  <div class="sechead"><span class="secnum">SECTION 04</span><div class="rule"></div>
+    <h2 class="sec">La cha&icirc;ne de calcul</h2>
+    <p class="lead">Comment le mod&egrave;le passe d&rsquo;un kWh produit &agrave; un dirham de valeur
+      actionnaire, &eacute;tape par &eacute;tape. C&rsquo;est ce que le jury vous demandera de
+      d&eacute;rouler, et c&rsquo;est l&agrave; que se jouent les 30&nbsp;points de mod&eacute;lisation
+      et d&rsquo;hypoth&egrave;ses.</p></div>
+
+  <ol class="chain" id="chain"></ol>
+
+  <h4 class="lbl" style="margin-top:34px">Les six erreurs qui co&ucirc;tent des points</h4>
+  <div class="cards six" style="margin-top:0">
+    <div class="card err"><h3>Valoriser au tarif moyen</h3>
+      <p>Multiplier toute la production par le prix moyen de la facture surestime les &eacute;conomies.
+        Le solaire produit en heures pleines&nbsp;; la pointe du soir lui &eacute;chappe. On valorise
+        poste par poste.</p></div>
+    <div class="card err"><h3>Compter les pertes deux fois</h3>
+      <p>Si PVGIS renvoie une production d&eacute;j&agrave; nette, appliquer en plus un performance
+        ratio de 82&nbsp;% ampute la production de 18&nbsp;% sans raison.</p></div>
+    <div class="card err"><h3>Calculer le DSCR sur l&rsquo;EBITDA</h3>
+      <p>Le num&eacute;rateur est le CFADS&nbsp;: EBITDA moins l&rsquo;imp&ocirc;t r&eacute;ellement
+        pay&eacute;, moins la variation du BFR. Un DSCR sur EBITDA flatte le montage.</p></div>
+    <div class="card err"><h3>Confondre &eacute;conomies et revenus</h3>
+      <p>En sc&eacute;nario corporate, le projet ne g&eacute;n&egrave;re aucun chiffre
+        d&rsquo;affaires&nbsp;: il r&eacute;duit une charge. L&rsquo;imp&ocirc;t se calcule en
+        diff&eacute;rentiel, pas sur un r&eacute;sultat autonome.</p></div>
+    <div class="card err"><h3>Traiter la TVA comme un co&ucirc;t</h3>
+      <p>La TVA sur l&rsquo;investissement est r&eacute;cup&eacute;rable (CGI art.&nbsp;103&nbsp;bis).
+        Elle est un d&eacute;calage de tr&eacute;sorerie &agrave; financer, pas une d&eacute;pense.</p></div>
+    <div class="card err"><h3>Comparer avec deux taux diff&eacute;rents</h3>
+      <p>Les trois sc&eacute;narios portent le m&ecirc;me actif&nbsp;: leur VAN de projet
+        s&rsquo;actualise au m&ecirc;me taux. Les flux actionnaires, eux, s&rsquo;actualisent au
+        co&ucirc;t des fonds propres.</p></div>
+  </div>
+
+  <h4 class="lbl" style="margin-top:34px">Les formules &agrave; savoir r&eacute;citer</h4>
+  <div class="two wide">
+    <div class="block"><h3>Production et &eacute;conomies</h3>
+      <div class="fx"><code>Prod<sub>t</sub> = P<sub>kWc</sub> &times; Productible &times; PR &times; (1 &minus; d)<sup>t&minus;1</sup></code></div>
+      <div class="fx"><code>&Eacute;co<sub>t</sub> = &Sigma;<sub>postes</sub> kWh<sup>auto</sup>&middot;Tarif<sup>&eacute;vit&eacute;</sup> + kWh<sup>inj</sup>&middot;Prix<sup>rachat</sup></code></div>
+      <p class="tnote">Le productible vient de PVGIS, la r&eacute;partition par poste de la matrice
+        12&nbsp;&times;&nbsp;24, le tarif de la grille ONEE convertie en hors taxes.</p>
+    </div>
+    <div class="block"><h3>Dette et couverture</h3>
+      <div class="fx"><code>CFADS<sub>t</sub> = EBITDA<sub>t</sub> &minus; IS<sub>t</sub> &minus; &Delta;BFR<sub>t</sub></code></div>
+      <div class="fx"><code>DSCR<sub>t</sub> = CFADS<sub>t</sub> &divide; (Principal<sub>t</sub> + Int&eacute;r&ecirc;ts<sub>t</sub>)</code></div>
+      <div class="fx"><code>Annuit&eacute; = Dette &times; k<sub>d</sub> &divide; [1 &minus; (1 + k<sub>d</sub>)<sup>&minus;n</sup>]</code></div>
+      <p class="tnote">Le DSCR minimum sur la dur&eacute;e du pr&ecirc;t est le chiffre que la banque
+        retient, pas la moyenne.</p>
+    </div>
+    <div class="block"><h3>Rentabilit&eacute;</h3>
+      <div class="fx"><code>VAN = &minus;I<sub>0</sub> + &Sigma; F<sub>t</sub> &divide; (1 + r)<sup>t</sup></code></div>
+      <div class="fx"><code>LCOE = &Sigma;[CAPEX + Co&ucirc;ts<sub>t</sub>]&middot;(1+r)<sup>&minus;t</sup> &divide; &Sigma; Prod<sub>t</sub>&middot;(1+r)<sup>&minus;t</sup></code></div>
+      <p class="tnote">Le LCOE se compare au tarif &eacute;vit&eacute;&nbsp;: c&rsquo;est le test de
+        comp&eacute;titivit&eacute;, ind&eacute;pendant du financement.</p>
+    </div>
+    <div class="block"><h3>Co&ucirc;t du capital et APV</h3>
+      <div class="fx"><code>K<sub>e</sub> = r<sub>f</sub> + &beta; &times; PRM</code></div>
+      <div class="fx"><code>WACC = (E/V) K<sub>e</sub> + (D/V) k<sub>d</sub> (1 &minus; IS)</code></div>
+      <div class="fx"><code>APV = VAN<sub>base</sub> + VA(bouclier) + VA(bonif.) &minus; Co&ucirc;ts</code></div>
+      <p class="tnote">L&rsquo;APV s&eacute;pare ce que vaut l&rsquo;actif de ce que vaut le montage.
+        C&rsquo;est la d&eacute;monstration attendue sur les 10&nbsp;points d&rsquo;optimisation.</p>
+    </div>
+  </div>
+</section>
+
+<section class="view wrap" id="v4" hidden>
+  <div class="sechead"><span class="secnum">SECTION 05</span><div class="rule"></div>
+    <h2 class="sec">Tableau de bord</h2>
+    <p class="lead">Chaque curseur recalcule l&rsquo;ensemble du mod&egrave;le&nbsp;: production horaire,
+      dette, fiscalit&eacute;, flux et indicateurs. Moteur identique au classeur Excel, au dirham pr&egrave;s.</p></div>
+
+  <div class="tabs" role="tablist" aria-label="Montage">
+    <button role="tab" id="sc1" aria-selected="true">A &middot; Corporate</button>
+    <button role="tab" id="sc2" aria-selected="false">B &middot; SPV</button>
+    <button role="tab" id="sc3" aria-selected="false">C &middot; Pr&ecirc;t vert</button>
+  </div>
+
+  <div class="verdict" id="verdict"><strong id="vtitle">&nbsp;</strong><span id="vtext">&nbsp;</span></div>
+  <div class="kpis" id="kpis"></div>
+
+  <div class="cols">
+    <div>
+      <div class="panel">
+        <h4 class="lbl">Projet</h4>
+        <div class="ctl"><div class="row"><label for="kwc">Puissance install&eacute;e</label><output id="o_kwc"></output></div>
+          <input type="range" id="kwc" min="500" max="4000" step="100" value="2000"></div>
+        <div class="ctl"><div class="row"><label for="prodspec">Productible brut</label><output id="o_prodspec"></output></div>
+          <input type="range" id="prodspec" min="1500" max="2200" step="10" value="1950"></div>
+        <div class="ctl"><div class="row"><label for="pr">Performance ratio</label><output id="o_pr"></output></div>
+          <input type="range" id="pr" min="70" max="100" step="1" value="82"></div>
+        <div class="ctl"><div class="row"><label for="capex">CAPEX cl&eacute; en main</label><output id="o_capex"></output></div>
+          <input type="range" id="capex" min="5000" max="12000" step="100" value="8000"></div>
+        <div class="ctl"><div class="row"><label for="conso">Consommation de l&rsquo;usine</label><output id="o_conso"></output></div>
+          <input type="range" id="conso" min="3" max="20" step="0.5" value="8"></div>
+        <div class="ctl"><div class="row"><label for="tarif">Tarif &eacute;vit&eacute; heures pleines</label><output id="o_tarif"></output></div>
+          <input type="range" id="tarif" min="0.60" max="1.20" step="0.0001" value="0.8418"></div>
+        <p class="hint">Tarif ONEE moyenne tension&nbsp;: 1,0101&nbsp;DH TTC, soit 0,8418&nbsp;DH HT.
+          La production solaire tombe presque enti&egrave;rement en heures pleines.</p>
+      </div>
+
+      <div class="panel">
+        <h4 class="lbl">Financement</h4>
+        <div class="ctl"><div class="row"><label for="quotite">Quotit&eacute; de dette</label><output id="o_quotite"></output></div>
+          <input type="range" id="quotite" min="0" max="90" step="1" value="70"></div>
+        <div class="ctl"><div class="row"><label for="taux">Taux d&rsquo;int&eacute;r&ecirc;t</label><output id="o_taux"></output></div>
+          <input type="range" id="taux" min="200" max="800" step="5" value="465"></div>
+        <div class="ctl"><div class="row"><label for="maturite">Maturit&eacute;</label><output id="o_maturite"></output></div>
+          <input type="range" id="maturite" min="5" max="20" step="1" value="10"></div>
+        <div class="ctl"><div class="row"><label for="dscrc">DSCR cible de la banque</label><output id="o_dscrc"></output></div>
+          <input type="range" id="dscrc" min="100" max="180" step="5" value="120"></div>
+        <p class="hint">Cr&eacute;dits &agrave; l&rsquo;&eacute;quipement&nbsp;: 4,65&nbsp;% au T2-2026
+          (Bank Al-Maghrib). Green Invest de Tamwilcom&nbsp;: 2,5&nbsp;% HT sur sa part.</p>
+      </div>
+
+      <div class="panel stress">
+        <h4 class="lbl">Stress test</h4>
+        <div class="ctl"><div class="row"><label for="chocp">Baisse de production</label><output id="o_chocp"></output></div>
+          <input type="range" id="chocp" min="0" max="40" step="1" value="0"></div>
+        <div class="ctl"><div class="row"><label for="choct">Baisse du tarif</label><output id="o_choct"></output></div>
+          <input type="range" id="choct" min="0" max="40" step="1" value="0"></div>
+        <div class="ctl"><div class="row"><label for="chocc">Hausse du CAPEX</label><output id="o_chocc"></output></div>
+          <input type="range" id="chocc" min="0" max="40" step="1" value="0"></div>
+        <div class="ctl"><div class="row"><label for="choci">Hausse des taux</label><output id="o_choci"></output></div>
+          <input type="range" id="choci" min="0" max="400" step="25" value="0"></div>
+        <p class="hint">Choc de l&rsquo;&eacute;preuve finale. Le verdict en haut de section se recalcule
+          imm&eacute;diatement.</p>
+      </div>
+
+      <div class="panel">
+        <h4 class="lbl">Seuils de rupture</h4>
+        <p class="hint" style="margin:0 0 12px">Jusqu&rsquo;o&ugrave; chaque variable peut d&eacute;raper
+          avant que la VAN ne s&rsquo;annule.</p>
+        <dl class="seuils" id="seuils"></dl>
+      </div>
+    </div>
+
+    <div class="charts">
+      <div class="chart-card">
+        <h3>Matrice horaire 12 &times; 24</h3>
+        <p class="cap">Chaque case est une heure moyenne du mois. C&rsquo;est la donn&eacute;e brute dont
+          sort le taux d&rsquo;autoconsommation&nbsp;; survolez une case pour la lire.</p>
+        <div class="btnrow" style="margin-bottom:10px">
+          <button class="chip" data-heat="auto" aria-pressed="true">Autoconsomm&eacute;e</button>
+          <button class="chip" data-heat="prod" aria-pressed="false">Production</button>
+          <button class="chip" data-heat="cons" aria-pressed="false">Consommation</button>
+          <button class="chip" data-heat="exc" aria-pressed="false">Exc&eacute;dent</button>
+        </div>
+        <div class="heatwrap"><div class="heat" id="heat"></div></div>
+        <div class="scale"><span id="heatmin">0</span><span class="bar"></span><span id="heatmax"></span>
+          <span id="heatlab" style="margin-left:6px"></span></div>
+        <div class="tip" id="tipheat"></div>
+      </div>
+
+      <div class="chart-card">
+        <h3>Journ&eacute;e type de juin</h3>
+        <p class="cap">La zone pleine est l&rsquo;&eacute;nergie r&eacute;ellement autoconsomm&eacute;e&nbsp;:
+          le minimum, heure par heure, entre ce que la centrale produit et ce que l&rsquo;usine consomme.</p>
+        <div class="legend">
+          <span><i style="background:var(--prod)"></i>Production solaire</span>
+          <span><i style="background:var(--cons)"></i>Consommation de l&rsquo;usine</span>
+          <span><i style="background:var(--accent-soft);border:1px solid var(--prod)"></i>Autoconsommation</span>
+        </div>
+        <svg id="ch_day" viewBox="0 0 640 230" role="img" aria-labelledby="t_day"><title id="t_day">Profil horaire d&rsquo;une journ&eacute;e de juin</title></svg>
+      </div>
+
+      <div class="chart-card">
+        <h3>Couverture du service de la dette</h3>
+        <p class="cap">Tant que la courbe du service reste sous la zone des CFADS, la dette est couverte.</p>
+        <div class="legend">
+          <span><i style="background:var(--accent-soft);border:1px solid var(--prod)"></i>CFADS</span>
+          <span><i style="background:var(--cons)"></i>Service de la dette</span>
+        </div>
+        <svg id="ch_cfads" viewBox="0 0 640 230" role="img" aria-labelledby="t_cf"><title id="t_cf">CFADS et service de la dette sur 25 ans</title></svg>
+        <div class="tip" id="tipcf"></div>
+      </div>
+
+      <div class="chart-card">
+        <h3>DSCR ann&eacute;e par ann&eacute;e</h3>
+        <p class="cap">Chaque barre sous le trait du covenant est une ann&eacute;e en d&eacute;faut. Le creux
+          de l&rsquo;ann&eacute;e 13 est le remplacement des onduleurs.</p>
+        <svg id="ch_dscr" viewBox="0 0 640 210" role="img" aria-labelledby="t_ds"><title id="t_ds">DSCR par ann&eacute;e</title></svg>
+      </div>
+
+      <div class="chart-card">
+        <h3>Quelle puissance installer&nbsp;?</h3>
+        <p class="cap">La VAN passe par un maximum. Le trait plein marque l&rsquo;optimum, le rep&egrave;re
+          creux votre dimensionnement actuel.</p>
+        <svg id="ch_size" viewBox="0 0 640 230" role="img" aria-labelledby="t_sz"><title id="t_sz">VAN selon la puissance install&eacute;e</title></svg>
+      </div>
+
+      <div class="chart-card">
+        <h3>Le ciseau tarifaire</h3>
+        <p class="cap">Le co&ucirc;t du kWh solaire est fig&eacute; pour 25&nbsp;ans&nbsp;; le tarif du
+          r&eacute;seau s&rsquo;indexe. L&rsquo;&eacute;cart est la valeur du projet.</p>
+        <div class="legend">
+          <span><i style="background:var(--cons)"></i>Tarif r&eacute;seau index&eacute;</span>
+          <span><i style="background:var(--prod)"></i>LCOE du solaire</span>
+        </div>
+        <svg id="ch_scis" viewBox="0 0 640 220" role="img" aria-labelledby="t_sc"><title id="t_sc">LCOE compar&eacute; au tarif r&eacute;seau</title></svg>
+      </div>
+
+      <div class="chart-card">
+        <h3>Ce qui se perd en ao&ucirc;t</h3>
+        <p class="cap">La part fonc&eacute;e est autoconsomm&eacute;e&nbsp;; la part claire part au
+          r&eacute;seau &agrave; 0,18&nbsp;DH ou se perd.</p>
+        <svg id="ch_mois" viewBox="0 0 640 210" role="img" aria-labelledby="t_mo"><title id="t_mo">Production par mois</title></svg>
+      </div>
+
+      <div class="chart-card">
+        <h3>Sensibilit&eacute;s &mdash; diagramme en tornade</h3>
+        <p class="cap">Les cinq variables exig&eacute;es par l&rsquo;&eacute;nonc&eacute;, chacune test&eacute;e
+          &agrave; la baisse et &agrave; la hausse. La mesure est la <strong>VAN actionnaire</strong>&nbsp;:
+          la VAN de projet se calcule sans dette, le taux d&rsquo;int&eacute;r&ecirc;t n&rsquo;y
+          appara&icirc;trait pas. La barre la plus longue d&eacute;signe l&rsquo;hypoth&egrave;se
+          &agrave; documenter en priorit&eacute;.</p>
+        <div class="legend">
+          <span><i style="background:var(--bad)"></i>Cas d&eacute;favorable</span>
+          <span><i style="background:var(--ok)"></i>Cas favorable</span>
+        </div>
+        <svg id="ch_torn" viewBox="0 0 640 230" role="img" aria-labelledby="t_tn"><title id="t_tn">Impact de chaque variable sur la VAN</title></svg>
+        <p class="tnote" id="torntxt"></p>
+      </div>
+
+      <div class="chart-card">
+        <h3>Simulation Monte Carlo</h3>
+        <p class="cap">2&nbsp;000 tirages crois&eacute;s&nbsp;: production &plusmn;8&nbsp;%, tarif
+          &plusmn;15&nbsp;%, CAPEX &plusmn;12&nbsp;%, taux &plusmn;100&nbsp;pb.</p>
+        <button id="mcrun" class="btn">Lancer la simulation</button>
+        <div id="mcstats" class="mcstats"></div>
+        <svg id="ch_mc" viewBox="0 0 640 200" role="img" aria-labelledby="t_mc"><title id="t_mc">Distribution de la VAN</title></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="view wrap" id="v5" hidden>
+  <div class="sechead"><span class="secnum">SECTION 06</span><div class="rule"></div>
+    <h2 class="sec">Comparaison des trois montages</h2>
+    <p class="lead">La VAN de base est identique dans les trois colonnes&nbsp;: l&rsquo;actif est le
+      m&ecirc;me. Seuls le bouclier fiscal, la bonification de taux et les co&ucirc;ts de structuration
+      les s&eacute;parent. C&rsquo;est la d&eacute;monstration APV.</p></div>
+  <div class="tscroll">
+    <table id="apvtab">
+      <thead><tr><th>Composante de l&rsquo;APV</th><th>A &middot; Corporate</th><th>B &middot; SPV</th><th>C &middot; Pr&ecirc;t vert</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div class="tscroll" style="margin-top:22px">
+    <table id="cmptab">
+      <thead><tr><th>Indicateur</th><th>A &middot; Corporate</th><th>B &middot; SPV</th><th>C &middot; Pr&ecirc;t vert</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div class="btnrow" style="margin-top:18px">
+    <button class="btn" id="copy">Copier le tableau</button>
+    <span class="hint" id="copied" style="margin:0"></span>
+  </div>
+  <p class="hint" style="max-width:68ch">Les colonnes appliquent les conditions de financement propres
+    &agrave; chaque montage, avec les hypoth&egrave;ses projet et les chocs en cours dans le tableau de bord.</p>
+</section>
+
+
+<section class="view wrap" id="v8" hidden>
+  <div class="sechead"><span class="secnum">SECTION 07</span><div class="rule"></div>
+    <h2 class="sec">Risques et att&eacute;nuations</h2>
+    <p class="lead">Huit risques plac&eacute;s selon leur probabilit&eacute; et leur gravit&eacute;, puis
+      d&eacute;taill&eacute;s avec la variable du mod&egrave;le qu&rsquo;ils touchent et la parade
+      contractuelle. L&rsquo;&eacute;nonc&eacute; accorde 5&nbsp;points &agrave; cette analyse.</p></div>
+
+  <h4 class="lbl">Cartographie</h4>
+  <div class="riskwrap"><div class="riskgrid" id="riskgrid"></div></div>
+  <p class="tnote">Lecture&nbsp;: en haut &agrave; droite, les risques probables et graves, ceux qui
+    doivent &ecirc;tre couverts par un contrat ou une garantie avant la signature.</p>
+
+  <h4 class="lbl" style="margin-top:32px">Le d&eacute;tail</h4>
+  <div class="tscroll">
+    <table class="risktab" id="risktab">
+      <thead><tr><th>Risque</th><th>Variable touch&eacute;e</th><th>Att&eacute;nuation</th><th>Qui le porte</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <h4 class="lbl" style="margin-top:32px">Qui supporte quoi, selon le montage</h4>
+  <div class="tscroll">
+    <table class="txt">
+      <thead><tr><th>Structure</th><th>Si le tarif r&eacute;seau baisse</th><th>Si la production baisse</th></tr></thead>
+      <tbody>
+        <tr><td>A &middot; Corporate</td><td>L&rsquo;usine, par des &eacute;conomies plus faibles</td><td>L&rsquo;usine</td></tr>
+        <tr><td>B &middot; PPA &agrave; prix fixe</td><td>L&rsquo;usine, qui paie un prix devenu trop &eacute;lev&eacute;</td><td>La SPV, qui vend moins de kWh</td></tr>
+        <tr><td>B &middot; PPA index&eacute; sur le r&eacute;seau</td><td>La SPV, dont les revenus et le DSCR baissent</td><td>La SPV</td></tr>
+        <tr><td>B &middot; PPA take-or-pay</td><td>Selon le prix convenu</td><td>L&rsquo;usine, qui paie un volume minimum</td></tr>
+        <tr><td>C &middot; Pr&ecirc;t vert</td><td>L&rsquo;usine, comme en corporate</td><td>L&rsquo;usine</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tnote">C&rsquo;est la r&eacute;ponse &agrave; la question que le jury posera presque
+    certainement&nbsp;: votre montage r&eacute;siste-t-il au choc, et qui en paie le prix&nbsp;?</p>
+
+  <h4 class="lbl" style="margin-top:32px">Les leviers de r&eacute;ajustement</h4>
+  <div class="tscroll">
+    <table class="txt">
+      <thead><tr><th>Levier</th><th>Effet</th><th>Ce qu&rsquo;il co&ucirc;te</th></tr></thead>
+      <tbody>
+        <tr><td>Allonger la maturit&eacute;</td><td>Annuit&eacute;s plus faibles, DSCR en hausse</td><td>Plus d&rsquo;int&eacute;r&ecirc;ts sur la dur&eacute;e</td></tr>
+        <tr><td>Sculpter le remboursement</td><td>Le capital suit les CFADS</td><td>Complexit&eacute;, accord de la banque</td></tr>
+        <tr><td>R&eacute;duire la quotit&eacute;</td><td>DSCR en hausse</td><td>Plus de fonds propres, TRI actionnaire en baisse</td></tr>
+        <tr><td>Augmenter la DSRA</td><td>Liquidit&eacute; pour les mauvaises ann&eacute;es</td><td>Tr&eacute;sorerie immobilis&eacute;e</td></tr>
+        <tr><td>Garantie de la maison m&egrave;re</td><td>Rassure les pr&ecirc;teurs</td><td>Le risque revient chez l&rsquo;industriel</td></tr>
+        <tr><td>R&eacute;server la maintenance</td><td>Lisse le creux de l&rsquo;ann&eacute;e 13</td><td>Provision annuelle d&eacute;di&eacute;e</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tnote">R&egrave;gle de l&rsquo;&eacute;nonc&eacute;&nbsp;: on change les hypoth&egrave;ses et
+    on laisse le mod&egrave;le recalculer. On ne retouche jamais un r&eacute;sultat &agrave; la main.</p>
+</section>
+
+<section class="view wrap" id="v9" hidden>
+  <div class="sechead"><div class="rule"></div>
+    <h2 class="sec">Soutenance</h2>
+    <p class="lead">Vingt minutes, treize diapositives, une minute de marge. Le découpage ci-dessous
+      est minuté&nbsp;: à chaque repère, vous devez être sur la diapositive indiquée. Suivent les six
+      questions que le jury posera presque certainement, avec la réponse en une phrase.</p></div>
+
+  <p class="quest"><b>Phrase d’ouverture.</b> « Le site paie son électricité 0,838 dirham le kilowattheure
+    hors taxe&nbsp;; nous pouvons la produire à 0,628. Toute la question est de savoir qui porte le risque
+    de cet écart sur vingt-cinq ans — et notre réponse est le montage corporate adossé à un prêt vert. »
+    Annoncez la conclusion dès la première minute&nbsp;: un jury suit mieux une démonstration dont il
+    connaît l’issue.</p>
+
+  <ol class="steps">
+    <li><span class="w">00:00</span><div><p class="h">1 · Couverture</p>
+      <p class="p">Le titre, les trois chiffres clés, et la phrase d’ouverture. Vous ne commentez pas le contexte.</p></div></li>
+    <li><span class="w">00:30</span><div><p class="h">2 · La question</p>
+      <p class="p">Vous lisez la problématique, puis vous donnez la réponse et les trois sous-questions qui structurent l’exposé&nbsp;: valeur, véhicule, bancabilité.</p></div></li>
+    <li><span class="w">02:00</span><div><p class="h">3 · Le point de départ</p>
+      <p class="p">8 000 MWh, 6,7 M DH de facture, 0,838 DH le kWh. Le renversement à poser ici&nbsp;: ce n’est pas le plafond réglementaire de 20 % qui contraint le projet, c’est la courbe de charge.</p></div></li>
+    <li><span class="w">03:30</span><div><p class="h">4 · Les sept hypothèses</p>
+      <p class="p">Ne lisez pas le tableau. Dites que sept hypothèses portent tout, que deux sont réellement structurantes, et annoncez qu’elles seront testées devant le jury.</p></div></li>
+    <li><span class="w">06:00</span><div><p class="h">5 · La chaîne de calcul</p>
+      <p class="p">Les quatre maillons, du gisement à la décision. Insistez sur le deuxième&nbsp;: le taux d’autoconsommation est calculé, pas supposé.</p></div></li>
+    <li><span class="w">07:30</span><div><p class="h">6 · Le croisement horaire</p>
+      <p class="p">La diapositive à défendre le plus longuement. Juin&nbsp;: les deux courbes se superposent. Août&nbsp;: l’usine est à l’arrêt et l’écart devient du surplus vendu trois fois moins cher.</p></div></li>
+    <li><span class="w">10:00</span><div><p class="h">7 · Le dimensionnement</p>
+      <p class="p">La VAN est une cloche. L’optimum est à 2 300 kWc, nous retenons 2 000 kWc&nbsp;: 4,8 % de valeur abandonnée contre une marge sur la toiture et un covenant plus sûr.</p></div></li>
+    <li><span class="w">11:30</span><div><p class="h">8 · Les trois montages</p>
+      <p class="p">De gauche à droite, mais annoncez d’emblée que la troisième colonne gagne. Le DSCR de 0,51x du montage B n’est pas une erreur&nbsp;: c’est l’année du remplacement des onduleurs.</p></div></li>
+    <li><span class="w">13:30</span><div><p class="h">9 · La décomposition APV</p>
+      <p class="p">Le moment académique. La VAN de base est la même partout&nbsp;: 7,747 M DH. Tout l’écart entre les montages vient du financement, et c’est exactement ce que l’APV isole.</p></div></li>
+    <li><span class="w">15:30</span><div><p class="h">10 · Les sensibilités</p>
+      <p class="p">Le prix de l’électricité domine tout, le taux de la dette arrive dernier. Précisez que la tornade est construite sur la VAN actionnaire, et dites pourquoi.</p></div></li>
+    <li><span class="w">17:00</span><div><p class="h">11 · Le stress test</p>
+      <p class="p">Production −15 % et tarif −20 % ensemble&nbsp;: seul le montage C reste positif. Puis les deux chiffres de Monte-Carlo, et la formule à retenir&nbsp;: le risque est bancaire, pas économique.</p></div></li>
+    <li><span class="w">18:30</span><div><p class="h">12 · Les risques</p>
+      <p class="p">Trois lignes seulement&nbsp;: la ressource, le prix, la continuité d’activité. Le principe&nbsp;: un risque n’est transféré que si la contrepartie peut l’influencer.</p></div></li>
+    <li><span class="w">19:15</span><div><p class="h">13 · La recommandation</p>
+      <p class="p">La structure retenue, les trois conditions, puis une phrase et vous vous arrêtez&nbsp;: « le modèle est paramétrique, nous pouvons tester devant vous n’importe quelle hypothèse que vous jugez contestable. »</p></div></li>
+  </ol>
+
+  <h3 style="margin:30px 0 14px;font-size:1rem">Les six questions à préparer mot pour mot</h3>
+  <div class="two wide">
+    <div class="block">
+      <h3>« Pourquoi ne pas installer la puissance maximale&nbsp;? »</h3>
+      <p class="tnote">Parce que chaque kilowatt-crête supplémentaire produit aux heures où le site consomme
+        déjà tout&nbsp;: son électricité part au réseau à 0,21 DH au lieu d’économiser 0,838 DH. La VAN
+        plafonne vers 2 300 kWc puis décroît, et devient négative à 4 000 kWc.</p>
+    </div>
+    <div class="block">
+      <h3>« La société de projet est le standard du project finance&nbsp;: pourquoi l’écarter&nbsp;? »</h3>
+      <p class="tnote">Parce qu’ici l’acheteur de l’électricité est la maison mère elle-même. La SPV paie
+        donc une indépendance qui ne lui sert à rien, et elle la paie deux fois&nbsp;: 150 points de base
+        de taux, et 11,25 % de retenue à la source sur les dividendes remontés. S’y ajoute une maturité de
+        quinze ans qui englobe le remplacement des onduleurs de l’année 13&nbsp;: son DSCR y tombe à 0,51x.</p>
+    </div>
+    <div class="block">
+      <h3>« D’où vient votre tarif de 0,838 DH&nbsp;? »</h3>
+      <p class="tnote">Des tarifs moyenne tension publiés par le distributeur, qui le sont toutes taxes
+        comprises&nbsp;: nous les avons ramenés hors taxe, puis pondérés par les volumes horaires de chaque
+        poste — pointe, heures pleines, heures creuses — tirés de la courbe de charge du site.</p>
+    </div>
+    <div class="block">
+      <h3>« Un DSCR de 1,22x est faible&nbsp;: la banque suivra-t-elle&nbsp;? »</h3>
+      <p class="tnote">Avec le prêt vert il remonte à 1,43x. Le creux n’est pas en fin de prêt mais en
+        <b>année 2</b>, au premier exercice de remboursement complet&nbsp;; nous demandons soit un
+        covenant à 1,15x, soit une annuité allégée en années 2 et 3. C’est une négociation bancaire,
+        pas un défaut du projet.</p>
+    </div>
+    <div class="block">
+      <h3>« Et si le tarif réseau baisse&nbsp;? »</h3>
+      <p class="tnote">Le seuil est calculé&nbsp;: 0,6056 DH le kWh, soit une baisse de 28,1 %. En dessous,
+        le projet détruit de la valeur. Ce risque ne se couvre pas au Maroc&nbsp;: il se mesure, et nous
+        l’avons mesuré.</p>
+    </div>
+    <div class="block">
+      <h3>« Qu’apporte l’APV qu’une VAN au coût moyen du capital n’apporterait pas&nbsp;? »</h3>
+      <p class="tnote">Elle sépare la valeur de l’actif de celle du financement. Au coût moyen du capital,
+        les trois montages donneraient trois VAN différentes sans qu’on sache pourquoi&nbsp;; l’APV montre
+        que la différence tient entièrement au bouclier fiscal, à la bonification et aux frais.</p>
+    </div>
+  </div>
+
+  <div class="two" style="margin-top:26px">
+    <div class="block">
+      <h3>Six erreurs qui coûtent des points</h3>
+      <ul class="plain">
+        <li>Lire les diapositives à voix haute&nbsp;: elles sont un appui, pas un texte.</li>
+        <li>Commencer par le contexte au lieu de la recommandation.</li>
+        <li>Dire « environ » sur un chiffre qui sort du modèle&nbsp;: donnez la valeur exacte ou renvoyez au modèle.</li>
+        <li>Défendre une hypothèse contestée au lieu d’assumer son incertitude et de montrer le seuil de rupture.</li>
+        <li>Laisser un membre de l’équipe sans prise de parole identifiable.</li>
+        <li>Dépasser vingt minutes&nbsp;: le temps retiré est pris sur vos réponses, là où se gagnent les points.</li>
+      </ul>
+    </div>
+    <div class="block">
+      <h3>Le matériel à avoir en séance</h3>
+      <ul class="plain">
+        <li>Les diapositives, exportées en PDF sur une clé en plus du portable.</li>
+        <li>Le modèle Excel ouvert sur la feuille des hypothèses, prêt à recalculer en direct.</li>
+        <li>Ce site ouvert sur le tableau de bord&nbsp;: c’est lui qui répond au stress test tiré au sort.</li>
+        <li>Le rapport imprimé, avec la note méthodologique en annexe.</li>
+      </ul>
+      <p class="tnote">Si le jury tire un stress test, ne calculez pas de tête&nbsp;: déplacez les curseurs
+        du tableau de bord et lisez les indicateurs recalculés. C’est précisément ce que le modèle est fait pour.</p>
+    </div>
+  </div>
+</section>
+
+<section class="view wrap" id="v6" hidden>
+  <div class="sechead"><span class="secnum">SECTION 08</span><div class="rule"></div>
+    <h2 class="sec">Guide de travail</h2>
+    <p class="lead">Comment se servir de ce site, puis comment conduire le projet jusqu&rsquo;&agrave;
+      la soutenance. Le plan suppose une &eacute;quipe de cinq et un semestre de douze semaines&nbsp;;
+      il se comprime en gardant l&rsquo;ordre des phases.</p></div>
+
+  <h4 class="lbl">Se servir de ce site</h4>
+  <div class="cards" style="margin-top:0">
+    <div class="card"><div class="num">A</div><h3>Caler les hypoth&egrave;ses</h3>
+      <p>Dans le tableau de bord, les curseurs de gauche pilotent tout le mod&egrave;le. Remplacez
+        d&rsquo;abord le productible par votre simulation PVGIS et le CAPEX par vos devis.</p></div>
+    <div class="card"><div class="num">B</div><h3>Lire la matrice</h3>
+      <p>La grille 12&nbsp;&times;&nbsp;24 est la donn&eacute;e brute d&rsquo;o&ugrave; sort
+        l&rsquo;autoconsommation. Basculez entre production, consommation et exc&eacute;dent pour voir
+        o&ugrave; l&rsquo;&eacute;nergie se perd.</p></div>
+    <div class="card"><div class="num">C</div><h3>Chercher l&rsquo;optimum</h3>
+      <p>Le graphique de dimensionnement d&eacute;place son optimum quand vous changez la consommation
+        de l&rsquo;usine. C&rsquo;est la d&eacute;monstration la plus parlante devant le jury.</p></div>
+    <div class="card"><div class="num">D</div><h3>Encaisser le choc</h3>
+      <p>Les curseurs rouges appliquent le stress test. Le verdict se recalcule aussit&ocirc;t, et les
+        seuils de rupture disent jusqu&rsquo;o&ugrave; le montage tient.</p></div>
+    <div class="card"><div class="num">E</div><h3>Circuler et partager</h3>
+      <p>Les fl&egrave;ches gauche et droite du clavier passent d&rsquo;une section &agrave;
+        l&rsquo;autre, et l&rsquo;adresse de la page retient celle qui est ouverte&nbsp;: le lien
+        copi&eacute; rouvre au m&ecirc;me endroit.</p></div>
+  </div>
+
+  <h4 class="lbl" style="margin-top:32px">Plan de travail en douze semaines</h4>
+  <ol class="steps">
+    <li><span class="w">S1</span><div><p class="h">Cadrage</p><p class="p">Lire ensemble
+      l&rsquo;&eacute;nonc&eacute; et la grille d&rsquo;&eacute;valuation, choisir le cas fictif,
+      r&eacute;partir les r&ocirc;les. Livrable&nbsp;: une note de cadrage d&rsquo;une page.</p></div></li>
+    <li><span class="w">S2&ndash;S3</span><div><p class="h">Collecte des donn&eacute;es</p><p class="p">
+      Textes officiels, simulation PVGIS, devis EPC, taux Bank Al-Maghrib. Livrable&nbsp;: l&rsquo;onglet
+      Sources rempli, chaque donn&eacute;e dat&eacute;e et li&eacute;e.</p></div></li>
+    <li><span class="w">S3&ndash;S4</span><div><p class="h">Hypoth&egrave;ses et diagnostic</p><p class="p">
+      &Eacute;tats financiers de l&rsquo;entreprise fictive, SWOT, diagnostic. Chaque ligne
+      &eacute;tiquet&eacute;e r&eacute;elle, fictive ou hypoth&egrave;se, puis relue par un autre membre.</p></div></li>
+    <li><span class="w">S4&ndash;S7</span><div><p class="h">Mod&egrave;le de base</p><p class="p">
+      Production, &eacute;conomies, CAPEX, amortissements, fiscalit&eacute;, flux sans dette. Point de
+      contr&ocirc;le&nbsp;: la VAN et le TRI projet v&eacute;rifi&eacute;s &agrave; la main sur une ann&eacute;e.</p></div></li>
+    <li><span class="w">S6&ndash;S8</span><div><p class="h">Sc&eacute;narios</p><p class="p">
+      Tableaux de dette A, B et C, &eacute;tats financiers de la SPV, ratios, APV. Livrable&nbsp;: le
+      tableau comparatif rempli avec les chiffres du mod&egrave;le.</p></div></li>
+    <li><span class="w">S8&ndash;S9</span><div><p class="h">Sensibilit&eacute;s et stress tests</p><p class="p">
+      Tornade, tables &agrave; double entr&eacute;e, seuils de rupture. Chaque membre doit savoir refaire
+      le stress test en moins de dix minutes.</p></div></li>
+    <li><span class="w">S9&ndash;S11</span><div><p class="h">R&eacute;daction</p><p class="p">
+      Brouillon complet en S10, relecture crois&eacute;e, version finale en S11. Chaque chiffre du rapport
+      identique &agrave; celui du mod&egrave;le.</p></div></li>
+    <li><span class="w">S11&ndash;S12</span><div><p class="h">Pr&eacute;sentation</p><p class="p">
+      Diapositives, deux r&eacute;p&eacute;titions chronom&eacute;tr&eacute;es, une s&eacute;ance de
+      questions difficiles devant un autre groupe.</p></div></li>
+  </ol>
+
+  <div class="two" style="margin-top:28px">
+    <div class="block">
+      <h3>R&eacute;partition des r&ocirc;les</h3>
+      <div class="tscroll"><table>
+        <thead><tr><th>R&ocirc;le</th><th>Responsabilit&eacute;s</th><th>Points</th></tr></thead>
+        <tbody>
+          <tr><td>Technique</td><td>Production, autoconsommation, CAPEX, O&amp;M</td><td>10</td></tr>
+          <tr><td>Architecte du mod&egrave;le</td><td>Structure Excel, contr&ocirc;les, sc&eacute;narios</td><td>20</td></tr>
+          <tr><td>Juridique et fiscal</td><td>Lois 82-21 et 13-09, CGI, ANRE, contrats</td><td>10</td></tr>
+          <tr><td>Financement</td><td>Dette, WACC, APV, sensibilit&eacute;s</td><td>30</td></tr>
+          <tr><td>Rapport et oral</td><td>Diagnostic, coh&eacute;rence, diapositives</td><td>30</td></tr>
+        </tbody>
+      </table></div>
+      <p class="tnote">Quel que soit son r&ocirc;le, chaque membre doit savoir expliquer la production,
+        le DSCR, le TRI et le tableau de dette&nbsp;: le jury interroge qui il veut.</p>
+    </div>
+    <div class="block">
+      <h3>Plan du rapport</h3>
+      <div class="tscroll"><table>
+        <thead><tr><th>Partie</th><th>Pages</th></tr></thead>
+        <tbody>
+          <tr><td>Executive summary</td><td>2</td></tr>
+          <tr><td>1. Diagnostic</td><td>4</td></tr>
+          <tr><td>2. Objectif et contraintes</td><td>4</td></tr>
+          <tr><td>3. Faisabilit&eacute;</td><td>6</td></tr>
+          <tr><td>4. Sc&eacute;narios</td><td>5</td></tr>
+          <tr><td>5. Comparaison</td><td>5</td></tr>
+          <tr><td>6. Montage retenu</td><td>3</td></tr>
+          <tr><td>7. Mise en &oelig;uvre</td><td>2</td></tr>
+          <tr><td>Conclusion</td><td>1</td></tr>
+        </tbody>
+      </table></div>
+      <p class="tnote">Chaque tableau porte un titre qui &eacute;nonce la conclusion, pas seulement le sujet.</p>
+    </div>
+  </div>
+
+  <h4 class="lbl" style="margin-top:32px">Architecture du classeur Excel</h4>
+  <div class="block">
+    <ul class="plain" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));display:grid">
+      <li><b>0. Contr&ocirc;les</b> &mdash; bilan, tr&eacute;sorerie, dette, alertes DSCR</li>
+      <li><b>1. Hypoth&egrave;ses</b> &mdash; toutes les saisies, s&eacute;lecteur de sc&eacute;nario, cellules de choc</li>
+      <li><b>2. Sources</b> &mdash; valeur, source, date, statut</li>
+      <li><b>3. Historique</b> &mdash; &eacute;tats financiers de l&rsquo;usine</li>
+      <li><b>4. Production</b> &mdash; grilles 12&nbsp;&times;&nbsp;24 et croisement horaire</li>
+      <li><b>5. &Eacute;conomies</b> &mdash; valorisation poste par poste</li>
+      <li><b>6. CAPEX</b> &mdash; investissement, TVA, amortissements</li>
+      <li><b>7. Fiscalit&eacute;</b> &mdash; r&eacute;sultat, report d&eacute;ficitaire, IS</li>
+      <li><b>8. Financement</b> &mdash; emplois et ressources</li>
+      <li><b>9. Dette</b> &mdash; amortissement, DSRA, cr&eacute;dit de TVA</li>
+      <li><b>10. Flux</b> &mdash; projet, CFADS, actionnaire, tr&eacute;sorerie</li>
+      <li><b>11. Bilan</b> &mdash; actif, passif, &eacute;cart de contr&ocirc;le</li>
+      <li><b>12. Valorisation</b> &mdash; VAN, TRI, DSCR, LLCR, APV</li>
+      <li><b>13. Sc&eacute;narios</b> &mdash; comparaison des trois montages</li>
+      <li><b>14. Sensibilit&eacute;s</b> &mdash; tornade, tables, seuils</li>
+      <li><b>15. Tableau de bord</b> &mdash; indicateurs et lecture du stress test</li>
+    </ul>
+    <p class="tnote">R&egrave;gle d&rsquo;or&nbsp;: aucun nombre &eacute;crit en dur dans une formule.
+      Bleu sur fond jaune pour les saisies, noir pour les formules.</p>
+  </div>
+
+  <div class="two" style="margin-top:28px">
+    <div class="block">
+      <h3>Les questions que le jury posera</h3>
+      <ul class="plain">
+        <li>Pourquoi cr&eacute;er une SPV si l&rsquo;acheteur est l&rsquo;usine elle-m&ecirc;me&nbsp;?</li>
+        <li>&Agrave; quel tarif valorisez-vous le kWh &eacute;conomis&eacute;, et pourquoi&nbsp;?</li>
+        <li>Votre DSCR est-il calcul&eacute; sur les CFADS ou sur l&rsquo;EBITDA&nbsp;?</li>
+        <li>Que se passe-t-il si le tarif r&eacute;seau baisse&nbsp;? Qui en paie le prix&nbsp;?</li>
+        <li>&Agrave; partir de quelle baisse de production le montage ne tient plus&nbsp;?</li>
+        <li>D&rsquo;o&ugrave; vient votre productible&nbsp;? Avez-vous compt&eacute; les pertes deux fois&nbsp;?</li>
+        <li>Pourquoi ce taux d&rsquo;actualisation&nbsp;?</li>
+        <li>Pouvez-vous vendre tout votre exc&eacute;dent&nbsp;?</li>
+      </ul>
+      <p class="tnote">R&eacute;pondez en trois temps&nbsp;: la r&eacute;ponse directe, le chiffre du
+        mod&egrave;le, la r&eacute;f&eacute;rence (onglet, article de loi ou source).</p>
+    </div>
+    <div class="block">
+      <h3>Avant de remettre</h3>
+      <ul class="check">
+        <li><b>Rapport</b> &mdash; 25 &agrave; 35 pages, structure impos&eacute;e respect&eacute;e</li>
+        <li><b>Chiffres</b> &mdash; identiques entre le rapport et le mod&egrave;le</li>
+        <li><b>Hypoth&egrave;ses</b> &mdash; chacune &eacute;tiquet&eacute;e et sourc&eacute;e</li>
+        <li><b>Droit et fiscalit&eacute;</b> &mdash; aucun traitement pr&eacute;sent&eacute; comme certain sans r&eacute;f&eacute;rence</li>
+        <li><b>Excel</b> &mdash; onglet de contr&ocirc;les enti&egrave;rement au vert</li>
+        <li><b>Sc&eacute;narios</b> &mdash; trois montages chiffr&eacute;s sur une base identique</li>
+        <li><b>Sensibilit&eacute;s</b> &mdash; production, prix, CAPEX, O&amp;M et taux</li>
+        <li><b>Stress test</b> &mdash; r&eacute;p&eacute;t&eacute;, recalcul en moins de dix minutes</li>
+        <li><b>Oral</b> &mdash; chaque membre a un bloc identifiable</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="block" style="margin-top:28px">
+    <h3>Trois remplacements &agrave; faire avant toute chose</h3>
+    <ul class="plain">
+      <li><b>Le productible.</b> Lancez PVGIS sur les coordonn&eacute;es du site. Si la sortie est une
+        production nette, mettez le performance ratio &agrave; 100&nbsp;%&nbsp;: sinon vous comptez les
+        pertes deux fois.</li>
+      <li><b>Le CAPEX.</b> Deux ou trois devis EPC valent mieux que le rep&egrave;re de 7 &agrave;
+        12&nbsp;MDH par MW.</li>
+      <li><b>Les profils horaires.</b> Reconstituez la courbe de charge r&eacute;elle &agrave; partir des
+        factures&nbsp;: c&rsquo;est elle qui commande l&rsquo;autoconsommation, donc la valeur.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="view wrap" id="v10" hidden>
+  <div class="sechead"><div class="rule"></div>
+    <h2 class="sec">Note méthodologique</h2>
+    <p class="lead">Le texte ci-dessous est destiné à l’annexe du rapport. Il déclare l’usage d’un outil
+      d’intelligence artificielle, délimite ce qui a été produit par l’outil et ce que l’équipe a établi
+      et vérifié elle-même, et recense les énoncés qui ont dû être corrigés après retour aux sources.</p></div>
+
+  <div class="block prose" style="padding:22px 24px">
+    <h3 style="font-family:var(--f-serif);font-size:1.05rem;margin:0 0 14px">Note méthodologique sur l’usage d’un outil d’intelligence artificielle</h3>
+    <p>Ce dossier a été réalisé avec l’assistance d’un outil d’intelligence artificielle générative,
+      employé comme instrument de calcul, de rédaction et de recherche documentaire. Nous en précisons
+      l’usage par honnêteté intellectuelle et pour permettre au lecteur d’apprécier la part de notre
+      propre travail.</p>
+    <p><b>Ce que l’outil a produit&nbsp;:</b> l’architecture du modèle financier — 2 525 formules réparties
+      sur seize feuilles — et les scripts de calcul du profil horaire de production&nbsp;; la mise en forme
+      du présent site de restitution et des supports de soutenance&nbsp;; une première rédaction des
+      chapitres analytiques.</p>
+    <p><b>Ce que nous avons établi et contrôlé nous-mêmes&nbsp;:</b> le choix du périmètre et des trois
+      montages comparés&nbsp;; la collecte des tarifs réseau et leur conversion hors taxe, ces tarifs étant
+      publiés toutes taxes comprises&nbsp;; la vérification du cadre juridique applicable — loi 82-21,
+      décret n°&nbsp;2-25-100 publié au Bulletin officiel n°&nbsp;7489 et entré en vigueur le 9 juin 2026,
+      décisions de l’autorité de régulation — et du régime fiscal 2026&nbsp;; le recalcul manuel des
+      indicateurs sur trois exercices témoins&nbsp;; l’interprétation économique des résultats et la
+      recommandation finale, qui n’engagent que nous.</p>
+    <p><b>Trois énoncés de l’outil ont été corrigés après retour aux sources</b>&nbsp;: le taux de retenue
+      à la source sur les dividendes, le taux de TVA applicable aux contrats clés en main, et la nature
+      des tarifs du distributeur. Nous les signalons parce qu’ils illustrent la limite de l’outil&nbsp;:
+      il énonce avec assurance des données qu’il faut systématiquement recouper.</p>
+    <p>Les hypothèses retenues sont tracées une à une, avec leur source et leur statut de vérification,
+      dans la section «&nbsp;Hypothèses et sources&nbsp;» du présent site.</p>
+  </div>
+
+  <h3 style="margin:30px 0 14px;font-size:1rem">Journal des corrections</h3>
+  <div class="tscroll"><table class="txt">
+    <thead><tr><th>Énoncé initial de l’outil</th><th>Valeur retenue après vérification</th><th>Conséquence sur le modèle</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>Retenue à la source sur dividendes&nbsp;: 10 %</td>
+        <td><b>11,25 %</b> (CGI 2026)</td>
+        <td>Pénalise le montage en société de projet, dont la valeur APV passe sous celle du montage corporate.</td>
+      </tr>
+      <tr>
+        <td>TVA sur contrat photovoltaïque clés en main&nbsp;: 10 %</td>
+        <td><b>20 %</b> (taux de droit commun)</td>
+        <td>3,36 M DH à préfinancer au lieu de 1,68&nbsp;: c’est l’origine de la troisième condition de la recommandation.</td>
+      </tr>
+      <tr>
+        <td>Tarifs du distributeur&nbsp;: montants hors taxe</td>
+        <td><b>Montants toutes taxes comprises</b>, à convertir</td>
+        <td>Le tarif évité tombe de 1,01 à 0,838 DH/kWh&nbsp;: c’est la correction la plus lourde de tout le modèle.</td>
+      </tr>
+    </tbody>
+  </table></div>
+  <p class="tnote" style="margin-top:12px">Ces trois corrections ont été établies en quatre séries de
+    vérifications documentaires successives. Elles ne sont pas des détails&nbsp;: la troisième change la
+    rentabilité affichée de près de vingt pour cent.</p>
+
+  <div class="two" style="margin-top:28px">
+    <div class="block">
+      <h3>Ce qui reste à confirmer avant remise</h3>
+      <ul class="plain">
+        <li><b>Le productible</b>&nbsp;: une simulation du site réel, et non une irradiation de zone.</li>
+        <li><b>Le CAPEX</b>&nbsp;: un devis d’installateur, et non un prix de marché moyen.</li>
+        <li><b>Les profils horaires</b>&nbsp;: les relevés de l’usine, et non un régime 2×8 reconstitué.</li>
+        <li><b>Les conditions de dette</b>&nbsp;: une indication de la banque partenaire, taux, maturité et covenant.</li>
+      </ul>
+      <p class="tnote">Chacune de ces quatre entrées est une cellule unique du modèle&nbsp;: la remplacer
+        met à jour tous les indicateurs sans retoucher une formule.</p>
+    </div>
+    <div class="block">
+      <h3>Comment défendre cette note si on vous interroge</h3>
+      <p class="tnote">La question « qu’avez-vous fait vous-mêmes&nbsp;? » est légitime et vous y avez une
+        réponse précise&nbsp;: le périmètre, les sources, les corrections, l’interprétation. Citez de
+        préférence la troisième correction&nbsp;: avoir découvert que les tarifs publiés sont toutes taxes
+        comprises, et en avoir tiré les conséquences sur toute la chaîne de calcul, est exactement le
+        travail qu’un outil ne fait pas à votre place.</p>
+    </div>
+  </div>
+</section>
+<footer class="wrap">
+  <b>Donn&eacute;es v&eacute;rifi&eacute;es au 14&nbsp;octobre 2026&nbsp;:</b> tarif ONEE moyenne tension et
+  postes horaires (arr&ecirc;t&eacute; n&deg;&nbsp;2451.14), rachat de l&rsquo;exc&eacute;dent et plafond
+  d&rsquo;injection de 20&nbsp;% (d&eacute;cision ANRE du 17&nbsp;f&eacute;vrier 2026, loi 82-21 art.&nbsp;12),
+  r&eacute;gime de l&rsquo;accord de raccordement (d&eacute;cret n&deg;&nbsp;2-25-100, BO n&deg;&nbsp;7489),
+  IS &agrave; 20&nbsp;% et r&eacute;gime des dividendes (CGI 2026), cr&eacute;dits &agrave;
+  l&rsquo;&eacute;quipement &agrave; 4,65&nbsp;% et bons du Tr&eacute;sor 10&nbsp;ans &agrave; 2,939&nbsp;%.
+  <b>&Agrave; remplacer avant remise&nbsp;:</b> le productible (simulation PVGIS du site), le CAPEX (devis
+  EPC), les profils horaires (factures de l&rsquo;usine) et les conditions de dette (banque partenaire).
+  Le cas d&rsquo;entreprise est fictif.
+</footer>
+
+<script>
+const GLOSSAIRE=[
+["Technique PV","kWc / MWc","Puissance crête de la centrale, mesurée en conditions standard.","Définit la taille du projet et la base du CAPEX."],
+["Technique PV","Irradiation (GHI)","Énergie solaire reçue par mètre carré et par an.","Source du productible retenu dans le modèle."],
+["Technique PV","Productible spécifique","Production annuelle par kWc installé, en kWh/kWc/an.","Production = puissance × productible × PR."],
+["Technique PV","Performance ratio","Rendement du système après pertes de température, câbles et onduleurs.","Ne s'applique pas si le productible PVGIS est déjà net."],
+["Technique PV","Dégradation","Perte annuelle de rendement des modules, de l'ordre de 0,5&nbsp;%.","Fait décroître la production chaque année."],
+["Technique PV","P50 / P90","Production atteinte avec 50&nbsp;% et 90&nbsp;% de probabilité.","P50 pour le cas de base, P90 pour dimensionner la dette."],
+["Technique PV","Remplacement des onduleurs","Dépense de renouvellement vers l'année 13.","Crée le creux de DSCR visible sur le graphique."],
+["Autoproduction","Autoproduction","Production d'électricité par et pour un consommateur.","Cadre juridique du projet (loi 82-21)."],
+["Autoproduction","Taux d'autoconsommation","Part de la production consommée sur le site.","Calculé par la matrice 12×24, jamais supposé."],
+["Autoproduction","Taux de couverture","Part de la consommation de l'usine couverte par le solaire.","Indicateur de dimensionnement."],
+["Autoproduction","Excédent","Production non consommée, injectée sur le réseau.","Plafonné à 20&nbsp;% et racheté bien moins cher."],
+["Autoproduction","Écrêtement","Énergie produite mais ni consommée ni vendable.","Perte sèche, visible surtout en août."],
+["Autoproduction","Profil de charge","Consommation de l'usine heure par heure.","Détermine l'autoconsommation et donc la valeur."],
+["Autoproduction","Puissance souscrite","Puissance contractée avec le distributeur.","La prime fixe ne baisse pas avec le solaire."],
+["Autoproduction","Postes horaires","Heures de pointe, pleines et creuses, à tarifs différents.","Le solaire produit en heures pleines, pas en pointe."],
+["Économique","CAPEX","Investissement initial : modules, onduleurs, structure, raccordement, études.","Base de la dette et de l'amortissement."],
+["Économique","O&amp;M","Exploitation et maintenance annuelles, indexées.","Charge récurrente qui réduit les CFADS."],
+["Économique","LCOE","Coût actualisé de production d'un kWh sur toute la durée de vie.","À comparer au tarif évité : c'est le test de compétitivité."],
+["Économique","Tarif évité","Prix du kWh que l'usine n'achète plus au réseau.","Valorise l'énergie autoconsommée, poste par poste."],
+["Économique","Indexation","Hausse annuelle supposée du tarif réseau.","Ouvre le ciseau tarifaire au fil des années."],
+["Financement","Financement corporate","L'entreprise emprunte sur son bilan et rembourse avec l'ensemble de ses flux.","Scénario A."],
+["Financement","Financement de projet","La dette est remboursée par les seuls flux du projet, logé dans une société dédiée.","Scénario B."],
+["Financement","SPV","Société ad hoc qui porte l'actif et la dette.","Isole le risque, mais coûte cher à structurer."],
+["Financement","Offtaker","Acheteur de l'électricité produite.","Ici l'industriel lui-même : d'où le risque de contrepartie."],
+["Financement","PPA","Contrat d'achat d'électricité à long terme.","Revenu de la SPV ; son indexation décide qui porte le risque de prix."],
+["Financement","CFADS","Flux disponibles pour le service de la dette, après impôt et BFR.","Numérateur du DSCR : jamais l'EBITDA."],
+["Financement","DSCR","CFADS divisés par le service de la dette de l'année.","Covenant bancaire ; c'est le chiffre que la banque regarde."],
+["Financement","LLCR","Valeur actuelle des CFADS sur la durée du prêt, rapportée à la dette.","Mesure globale de la capacité de remboursement."],
+["Financement","Sculpting","Profil de remboursement calé sur un DSCR cible.","Levier de réajustement quand le DSCR creuse."],
+["Financement","DSRA","Compte de réserve du service de la dette, souvent six mois.","Liquidité bloquée, financée par les fonds propres."],
+["Financement","Quotité de dette","Part du CAPEX financée par emprunt.","Plus elle monte, plus le DSCR baisse."],
+["Financement","Différé","Période où seuls les intérêts sont payés.","Soulage les premières années."],
+["Financement","Crédit-bail","Location avec option d'achat de l'équipement.","Hors bilan en CGNC, au bilan en IFRS&nbsp;16."],
+["Financement","Tiers-investisseur","Un tiers finance, possède et exploite, puis vend les kWh.","Possible si l'usine « jouit du droit d'en disposer »."],
+["Financement durable","Prêt vert","Prêt dont les fonds financent un projet vert éligible.","GEFF Plus de la BERD, six banques partenaires au Maroc."],
+["Financement durable","Bonification","Réduction de taux par rapport au marché.","Chiffrée dans l'APV : c'est l'apport réel du scénario C."],
+["Financement durable","Green bond","Obligation dont le produit finance des projets verts.","Écarté ici : marché marocain trop étroit pour 17&nbsp;MDH."],
+["Financement durable","Garantie publique","Produit Tamwilcom couvrant une part du risque bancaire.","Damane Istitmar : jusqu'à 20&nbsp;MDH par opération."],
+["Financement durable","Certificat d'origine","Attestation d'électricité renouvelable (loi 82-21, art.&nbsp;16).","Argument commercial auprès des donneurs d'ordre européens."],
+["Évaluation","VAN","Somme des flux actualisés moins l'investissement.","Critère principal de création de valeur."],
+["Évaluation","TRI projet","Taux qui annule la VAN des flux sans dette, après impôt.","Rendement intrinsèque de la centrale."],
+["Évaluation","TRI actionnaire","Taux qui annule la VAN des flux revenant aux fonds propres.","Mesure l'effet de levier."],
+["Évaluation","Payback","Délai de récupération, simple ou actualisé.","Critère de décision complémentaire."],
+["Évaluation","WACC","Coût moyen pondéré du capital.","Taux d'actualisation des flux de projet."],
+["Évaluation","APV","VAN de base augmentée des effets du financement.","Sépare la valeur de l'actif de celle du montage."],
+["Cadre marocain","Loi 82-21","Loi relative à l'autoproduction d'énergie électrique.","Définit l'autoproducteur, les régimes et le plafond d'injection."],
+["Cadre marocain","Décret 2-25-100","Texte d'application, en vigueur depuis le 9&nbsp;juin 2026.","Fixe les trois régimes selon la puissance."],
+["Cadre marocain","Accord de raccordement","Régime des installations de 11&nbsp;kW à 5&nbsp;MW.","C'est celui de notre centrale : délivré par la SRM-TTA."],
+["Cadre marocain","ANRE","Autorité nationale de régulation de l'électricité.","Fixe le prix de rachat et les tarifs d'utilisation du réseau."],
+["Cadre marocain","SRM-TTA","Société régionale multiservices de la région.","Distributeur et interlocuteur du raccordement depuis 2025."],
+["Cadre marocain","Article 103 bis","Remboursement du crédit de TVA sur biens d'investissement.","La TVA est un décalage de trésorerie, pas un coût."],
+["Risques","Risque de production","Irradiation faible, salissure, pannes, dégradation accélérée.","Atténué par la garantie de performance et le P90."],
+["Risques","Risque de contrepartie","Défaillance ou ralentissement de l'usine, unique client.","Justifie la garantie de la maison mère."],
+["Risques","Seuil de rupture","Valeur d'une variable qui annule la VAN ou rompt le covenant.","Calculé par dichotomie dans le tableau de bord."],
+["Risques","Stress test","Recalcul du modèle sous un choc imposé.","Épreuve finale : baisse de production et de prix."]
+];
+const HYPO=[
+["Tarif MT heures pleines","0,8418 DH HT/kWh","Reel","ONEE, tarif général MT (1,0101 TTC), arrêté n° 2451.14","14/10/2026"],
+["Postes horaires","Pointe 17h-22h l'hiver, 18h-23h l'été","Reel","ONEE, arrêté n° 2451.14, heure GMT","14/10/2026"],
+["Rachat de l'excédent","0,21 en pointe / 0,18 hors pointe","Reel","Décision ANRE du 17/02/2026, période 03/2026-02/2027","14/10/2026"],
+["Tarif d'utilisation du réseau MT","0,0607 DH/kWh","Reel","Décision ANRE, à partir du 01/03/2026","14/10/2026"],
+["Plafond d'injection","20 % de la production annuelle","Reel","Loi n° 82-21, article 12","14/10/2026"],
+["Régime applicable","Accord de raccordement","Reel","Loi 82-21 art. 5 ; décret 2-25-100, BO n° 7489","14/10/2026"],
+["Taux d'IS","20 %","Reel","CGI 2026, article 19 (bénéfice net < 100 MDH)","14/10/2026"],
+["Dividendes entre sociétés à l'IS","Exonération et abattement de 100 %","Reel","CGI, article 6-I-C-1 ; sinon RAS 11,25 % en 2026","14/10/2026"],
+["Amortissement du PV","Durée normale d'utilisation","Reel","CGI art. 10-I-F-1-b : aucun taux propre au PV","14/10/2026"],
+["Amortissement dégressif","Coefficients 1,5 / 2 / 3","Reel","CGI, article 10-III-C-1","14/10/2026"],
+["TVA contrat clé en main","20 % sur le prix global","Reel","Position DGI du 07/07/2022 ; CGI art. 99","14/10/2026"],
+["Remboursement de TVA","Crédit sur biens d'investissement","Reel","CGI, article 103 bis","14/10/2026"],
+["Report des déficits","4 ans, illimité pour les amortissements","Reel","CGI, article 12","14/10/2026"],
+["Comptes courants d'associés","2,15 % déductible en 2026","Reel","Arrêté MEF n° 231.26 du 06/02/2026","14/10/2026"],
+["Taux directeur","2,25 %","Reel","Bank Al-Maghrib, conseil du 22/09/2026","14/10/2026"],
+["Crédits à l'équipement","4,65 % au T2-2026","Reel","Enquête Bank Al-Maghrib du 11/08/2026","14/10/2026"],
+["Bons du Trésor 10 ans","2,939 %","Reel","Adjudication de juillet 2026","14/10/2026"],
+["Tamwilcom Green Invest","2,5 % HT/an sur la part Tamwilcom","Reel","Tamwilcom, presse économique","14/10/2026"],
+["BERD GEFF Plus","450 M EUR, six banques partenaires","Reel","BERD, presse économique","14/10/2026"],
+["Douane — onduleurs","2,5 % (position 8504.40.20.20)","Reel","Circulaire ADII n° 6619/210 (LF 2025)","14/10/2026"],
+["Douane — modules","10 %, non confirmé","A verifier","Annexe II de la circulaire ADII n° 6702/210","—"],
+["Grille tarifaire SRM-TTA","non consultée","A verifier","Demander une facture MT réelle au distributeur","—"],
+["Productible du site","1 950 kWh/kWc brut, PR 82 %","Hypothese","À remplacer par une simulation PVGIS sur les coordonnées","—"],
+["CAPEX","8 000 DH HT/kWc","Hypothese","À remplacer par deux ou trois devis EPC ; repère 7 à 12 MDH/MW","—"],
+["O&amp;M et assurance","1,5 % et 0,4 % du CAPEX","Hypothese","À confirmer par devis d'exploitation","—"],
+["Conditions de dette","70 % à 4,65 % sur 10 ans, DSCR 1,20x","Hypothese","À confirmer auprès d'une banque partenaire du GEFF Plus","—"],
+["Indexation du tarif évité","2 % par an","Hypothese","À justifier par l'historique des révisions tarifaires","—"],
+["Profil horaire de production","Modèle solaire 12×24","Hypothese","À remplacer par la sortie horaire de PVGIS","—"],
+["Profil horaire de consommation","2×8 avec arrêt d'août","Fictif","À reconstituer à partir des factures de l'usine","—"],
+["Taille et consommation de l'usine","8 GWh/an, 2 500 kVA souscrits","Fictif","Cas d'étude construit par l'équipe","—"],
+["États financiers de l'usine","CA 272 MDH, EBITDA 31 MDH","Fictif","Cas d'étude construit par l'équipe","—"]
+];
+
+
+const PROD=[[0,0,0,0,0,0,0,0.00135488,0.00433041,0.00687088,0.00872106,0.00969508,0.00969508,0.00872106,0.00687088,0.00433041,0.00135488,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0.00237777,0.00493038,0.00706324,0.00859477,0.00939458,0.00939458,0.00859477,0.00706324,0.00493038,0.00237777,0,0,0,0,0,0,0],[0,0,0,0,0,0,0.00110487,0.0039002,0.00641921,0.00848341,0.00994657,0.010705,0.010705,0.00994657,0.00848341,0.00641921,0.0039002,0.00110487,0,0,0,0,0,0],[0,0,0,0,0,0,0.00254907,0.005063,0.00727879,0.00906596,0.0103193,0.010965,0.010965,0.0103193,0.00906596,0.00727879,0.005063,0.00254907,0,0,0,0,0,0],[0,0,0,0,0,0.00114851,0.00366584,0.00599648,0.00802172,0.00963843,0.0107643,0.0113419,0.0113419,0.0107643,0.00963843,0.00802172,0.00599648,0.00366584,0.00114851,0,0,0,0,0],[0,0,0,0,0,0.00177356,0.00425552,0.00653527,0.0085045,0.0100696,0.0111563,0.0117128,0.0117128,0.0111563,0.0100696,0.0085045,0.00653527,0.00425552,0.00177356,0,0,0,0,0],[0,0,0,0,0,0.00152883,0.00408936,0.00644945,0.0084934,0.010121,0.0112526,0.0118326,0.0118326,0.0112526,0.010121,0.0084934,0.00644945,0.00408936,0.00152883,0,0,0,0,0],[0,0,0,0,0,0.00044841,0.00318682,0.00574885,0.0079927,0.00979418,0.0110536,0.0117012,0.0117012,0.0110536,0.00979418,0.0079927,0.00574885,0.00318682,0.00044841,0,0,0,0,0],[0,0,0,0,0,0,0.00177363,0.004584,0.00709272,0.0091347,0.0105756,0.0113205,0.0113205,0.0105756,0.0091347,0.00709272,0.004584,0.00177363,0,0,0,0,0,0],[0,0,0,0,0,0,0.00010187,0.00308832,0.00582758,0.00810041,0.00972488,0.010571,0.010571,0.00972488,0.00810041,0.00582758,0.00308832,0.00010187,0,0,0,0,0,0],[0,0,0,0,0,0,0,0.00166551,0.0045485,0.00699456,0.00876872,0.00970056,0.00970056,0.00876872,0.00699456,0.0045485,0.00166551,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0.00095629,0.00392178,0.00647279,0.00833972,0.00932527,0.00932527,0.00833972,0.00647279,0.00392178,0.00095629,0,0,0,0,0,0,0]];
+const CONS=[[0.00161865,0.00161865,0.00161865,0.00161865,0.00161865,0.00161865,0.0032373,0.00462472,0.00462472,0.00462472,0.00462472,0.00462472,0.00462472,0.00462472,0.00462472,0.00462472,0.00462472,0.00462472,0.00462472,0.00462472,0.00462472,0.00462472,0.0032373,0.00161865],[0.00149086,0.00149086,0.00149086,0.00149086,0.00149086,0.00149086,0.00298173,0.00425961,0.00425961,0.00425961,0.00425961,0.00425961,0.00425961,0.00425961,0.00425961,0.00425961,0.00425961,0.00425961,0.00425961,0.00425961,0.00425961,0.00425961,0.00298173,0.00149086],[0.00166721,0.00166721,0.00166721,0.00166721,0.00166721,0.00166721,0.00333442,0.00476388,0.00476346,0.00476346,0.00476346,0.00476346,0.00476346,0.00476346,0.00476346,0.00476346,0.00476346,0.00476346,0.00476346,0.00476346,0.00476346,0.00476346,0.00333442,0.00166721],[0.00165102,0.00165102,0.00165102,0.00165102,0.00165102,0.00165102,0.00330205,0.00471721,0.00471721,0.00471721,0.00471721,0.00471721,0.00471721,0.00471721,0.00471721,0.00471721,0.00471721,0.00471721,0.00471721,0.00471721,0.00471721,0.00471721,0.00330205,0.00165102],[0.00161865,0.00161865,0.00161865,0.00161865,0.00161865,0.00161865,0.0032373,0.00462472,0.00462472,0.00462472,0.00462472,0.00462472,0.00462472,0.00462472,0.00462472,0.00462472,0.00462472,0.00462472,0.00462472,0.00462472,0.00462472,0.00462472,0.0032373,0.00161865],[0.00158628,0.00158628,0.00158628,0.00158628,0.00158628,0.00158628,0.00317256,0.00453222,0.00453222,0.00453222,0.00453222,0.00453222,0.00453222,0.00453222,0.00453222,0.00453222,0.00453222,0.00453222,0.00453222,0.00453222,0.00453222,0.00453222,0.00317256,0.00158628],[0.00153772,0.00153772,0.00153772,0.00153772,0.00153772,0.00153772,0.00307544,0.00439348,0.00439348,0.00439348,0.00439348,0.00439348,0.00439348,0.00439348,0.00439348,0.00439348,0.00439348,0.00439348,0.00439348,0.00439348,0.00439348,0.00439348,0.00307544,0.00153772],[0.00097119,0.00097119,0.00097119,0.00097119,0.00097119,0.00097119,0.00194238,0.00277483,0.00277483,0.00277483,0.00277483,0.00277483,0.00277483,0.00277483,0.00277483,0.00277483,0.00277483,0.00277483,0.00277483,0.00277483,0.00277483,0.00277483,0.00194238,0.00097119],[0.00161865,0.00161865,0.00161865,0.00161865,0.00161865,0.00161865,0.0032373,0.00462472,0.00462472,0.00462472,0.00462472,0.00462472,0.00462472,0.00462472,0.00462472,0.00462472,0.00462472,0.00462472,0.00462472,0.00462472,0.00462472,0.00462472,0.0032373,0.00161865],[0.00166721,0.00166721,0.00166721,0.00166721,0.00166721,0.00166721,0.00333442,0.00476346,0.00476346,0.00476346,0.00476346,0.00476346,0.00476346,0.00476346,0.00476346,0.00476346,0.00476346,0.00476346,0.00476346,0.00476346,0.00476346,0.00476346,0.00333442,0.00166721],[0.00165102,0.00165102,0.00165102,0.00165102,0.00165102,0.00165102,0.00330205,0.00471721,0.00471721,0.00471721,0.00471721,0.00471721,0.00471721,0.00471721,0.00471721,0.00471721,0.00471721,0.00471721,0.00471721,0.00471721,0.00471721,0.00471721,0.00330205,0.00165102],[0.00148916,0.00148916,0.00148916,0.00148916,0.00148916,0.00148916,0.00297832,0.00425474,0.00425474,0.00425474,0.00425474,0.00425474,0.00425474,0.00425474,0.00425474,0.00425474,0.00425474,0.00425474,0.00425474,0.00425474,0.00425474,0.00425474,0.00297832,0.00148916]];
+const SCEN=[
+ {id:1,name:"A · Corporate",short:"A",quotite:.70,taux:.0465,mat:10,diff:1,frais:.005,struct:0,dsraM:0,prime:0},
+ {id:2,name:"B · SPV",short:"B",quotite:.75,taux:.0500,mat:15,diff:1,frais:.015,struct:400000,dsraM:6,prime:0},
+ {id:3,name:"C · Prêt vert",short:"C",quotite:.75,taux:.0350,mat:12,diff:1,frais:.010,struct:150000,dsraM:6,prime:0}];
+const N=25, IS=.20, R=.07, KE=.02939+.90*.065, TAUX_MARCHE=.0465, PLAFOND=.20,
+      TURD=.0607, RACHAT_P=.21, RACHAT_HP=.18, DUREE_AMORT=20, AN_REMPL=13,
+      OM=.015, ASSUR=.004, IDX_OM=.02, IDX_TARIF=.02, PERTE1=.015, DEGR=.005,
+      ETUDES=.05, TVA=.20, COUT_REMPL=.10, RATIO_P=1.1798/.8418, RATIO_HC=.6165/.8418;
+const posteH=h=>(h>=17&&h<=21)?"P":((h>=7&&h<=16)?"HP":"HC");
+const posteE=h=>(h>=18&&h<=22)?"P":((h>=7&&h<=17)?"HP":"HC");
+
+function engine(p,sc){
+  const prodAn1=p.kwc*p.prodspec*p.pr*(1-PERTE1)*(1-p.chocp);
+  const auto={P:0,HP:0,HC:0},exc={P:0,HP:0,HC:0};let autoT=0;
+  for(let m=0;m<12;m++){const win=(m<3||m>8);
+    for(let h=0;h<24;h++){
+      const pk=PROD[m][h]*prodAn1,ck=CONS[m][h]*p.conso;
+      const a=Math.min(pk,ck),ps=win?posteH(h):posteE(h);
+      auto[ps]+=a;exc[ps]+=pk-a;autoT+=a;}}
+  const excT=Math.max(0,prodAn1-autoT);
+  const inject=Math.min(excT,prodAn1*PLAFOND);
+  const prixMoy=excT>0?(exc.P*RACHAT_P+(exc.HP+exc.HC)*RACHAT_HP)/excT:RACHAT_HP;
+  const tP=p.tarif*RATIO_P,tHP=p.tarif,tHC=p.tarif*RATIO_HC,kt=1-p.choct;
+  const ecoAn1=(auto.P*tP+auto.HP*tHP+auto.HC*tHC)*kt;
+  const revAn1=inject*prixMoy*kt, resAn1=-inject*TURD;
+  const tarifMoyen=autoT>0?(auto.P*tP+auto.HP*tHP+auto.HC*tHC)/autoT:0;
+
+  const capexEq=p.kwc*p.capex*(1+p.chocc), capexHT=capexEq*(1+ETUDES), tva=capexHT*TVA;
+  const dette=capexHT*sc.quotite, taux=sc.taux+p.choci, n2=Math.max(1,sc.mat-sc.diff);
+  const annuite=dette>0?taux*dette/(1-Math.pow(1+taux,-n2)):0;
+  const dsra=sc.dsraM/12*annuite, frais=dette*sc.frais;
+  const besoin=capexHT+frais+sc.struct+dsra, fp=besoin-dette-sc.prime;
+
+  const y={prod:[0],cfads:[0],service:[0],dscr:[null],ebitda:[0],fcff:[-capexHT-tva],
+           fa:[-fp+sc.prime],interets:[0],df:[1],couts:[0]};
+  let cap=dette, stock=frais+sc.struct, creancePrev=tva, dsraPrev=dsra;
+  for(let t=1;t<=N;t++){
+    const deg=Math.pow(1-DEGR,t-1), idx=Math.pow(1+IDX_TARIF,t-1), io=Math.pow(1+IDX_OM,t-1);
+    const prod=prodAn1*deg;
+    const produits=ecoAn1*deg*idx+revAn1*deg+resAn1*deg;
+    const om=-capexHT*OM*io*(1+p.chocom), as=-capexHT*ASSUR*io;
+    const rempl=(t===AN_REMPL)?-capexEq*COUT_REMPL*io:0;
+    const ebitda=produits+om+as+rempl;
+    const dot=t<=DUREE_AMORT?capexHT/DUREE_AMORT:0;
+    const capDeb=cap, int_=capDeb*taux;
+    let remb=0; if(t>sc.diff&&t<=sc.mat) remb=Math.min(capDeb,annuite-int_);
+    cap=Math.max(0,capDeb-remb);
+    const creance=t<=1?tva:0, intTva=creancePrev*taux;
+    const rai=ebitda-dot-int_-intTva;
+    const imput=Math.min(stock,Math.max(0,rai));
+    const base=Math.max(0,rai-imput), isPaye=-base*IS;
+    stock=stock-imput+Math.max(0,-rai);
+    const cfads=ebitda+isPaye-intTva, service=int_+remb;
+    const dsraNow=t<=sc.mat?dsra:0;
+    const dBFR=-(creance-creancePrev);
+    const isUnlev=-Math.max(0,ebitda-dot)*IS;
+    y.prod.push(prod); y.ebitda.push(ebitda); y.interets.push(int_);
+    y.cfads.push(cfads); y.service.push(service);
+    y.dscr.push(service>1?cfads/service:null);
+    y.fcff.push(ebitda+isUnlev+dBFR);
+    y.fa.push(cfads-service-(dsraNow-dsraPrev));
+    y.df.push(1/Math.pow(1+R,t));
+    y.couts.push(-(om+as+rempl));
+    creancePrev=creance; dsraPrev=dsraNow;
+  }
+  const van=y.fcff.reduce((s,v,t)=>s+v/Math.pow(1+R,t),0);
+  const vanAct=y.fa.reduce((s,v,t)=>s+v/Math.pow(1+KE,t),0);
+  const dscrs=y.dscr.filter(v=>v!==null);
+  const dscrMin=dscrs.length?Math.min(...dscrs):0;
+  const sansRempl=y.dscr.filter((v,t)=>v!==null&&t!==AN_REMPL);
+  const lcoeNum=capexHT+y.couts.reduce((s,v,t)=>t?s+v*y.df[t]:s,0);
+  const lcoeDen=y.prod.reduce((s,v,t)=>t?s+v*y.df[t]:s,0);
+  let cum=0,pay=0; for(let t=0;t<=N;t++){cum+=y.fcff[t]*y.df[t]; if(cum<0)pay=t+1;}
+  const bouclier=y.interets.reduce((s,v,t)=>t?s+v*y.df[t]:s,0)*IS;
+  let encours=dette,bonifV=0;
+  for(let t=1;t<=N;t++){ if(t<=sc.mat){ bonifV+=encours*(TAUX_MARCHE-taux)*(1-IS)*y.df[t];
+      let i2=encours*taux,r2=(t>sc.diff)?Math.min(encours,annuite-i2):0; encours=Math.max(0,encours-r2);} }
+  return {prodAn1,autoT,excT,inject,tauxAuto:prodAn1>0?autoT/prodAn1:0,
+    couverture:p.conso>0?autoT/p.conso:0,ecoAn1,tarifMoyen,capexHT,dette,fp,taux,annuite,
+    van,vanAct,tri:irr(y.fcff),triAct:irr(y.fa),dscrMin,
+    dscrSansRempl:sansRempl.length?Math.min(...sansRempl):0,
+    lcoe:lcoeDen>0?lcoeNum/lcoeDen:0,payback:pay,
+    apv:{base:van,bouclier,bonif:bonifV,prime:sc.prime,frais:-(frais+sc.struct),
+         total:van+bouclier+bonifV+sc.prime-(frais+sc.struct)},y};
+}
+function irr(f){let lo=-0.9,hi=2,fn=r=>f.reduce((s,v,t)=>s+v/Math.pow(1+r,t),0);
+  if(fn(lo)*fn(hi)>0)return 0;
+  for(let i=0;i<120;i++){const m=(lo+hi)/2;(fn(lo)*fn(m)<=0)?hi=m:lo=m;}return (lo+hi)/2;}
+
+
+const $=id=>document.getElementById(id);
+const nf=new Intl.NumberFormat("fr-FR",{maximumFractionDigits:0});
+const mad=v=>nf.format(Math.round(v))+" DH";
+const mMAD=v=>(v/1e6).toFixed(2).replace(".",",")+" M";
+const pct=(v,d=1)=>(v*100).toFixed(d).replace(".",",")+" %";
+const dec=(v,d=2)=>v.toFixed(d).replace(".",",");
+
+let active=0;
+function params(){return{
+  kwc:+$("kwc").value, prodspec:+$("prodspec").value, pr:+$("pr").value/100,
+  capex:+$("capex").value, conso:+$("conso").value*1e6, tarif:+$("tarif").value,
+  chocp:+$("chocp").value/100, choct:+$("choct").value/100,
+  chocc:+$("chocc").value/100, choci:+$("choci").value/10000, chocom:0};}
+function liveScen(){const s=Object.assign({},SCEN[active]);
+  s.quotite=+$("quotite").value/100; s.taux=+$("taux").value/10000; s.mat=+$("maturite").value; return s;}
+
+function labels(){
+  const p=params();
+  $("o_kwc").textContent=nf.format(p.kwc)+" kWc";
+  $("o_prodspec").textContent=nf.format(p.prodspec)+" kWh/kWc";
+  $("o_pr").textContent=pct(p.pr,0);
+  $("o_capex").textContent=nf.format(p.capex)+" DH/kWc";
+  $("o_conso").textContent=dec(p.conso/1e6,1)+" GWh";
+  $("o_tarif").textContent=dec(p.tarif,4)+" DH/kWh";
+  $("o_quotite").textContent=pct(+$("quotite").value/100,0);
+  $("o_taux").textContent=pct(+$("taux").value/10000,2);
+  $("o_maturite").textContent=$("maturite").value+" ans";
+  $("o_dscrc").textContent=dec(+$("dscrc").value/100)+"x";
+  $("o_chocp").textContent="−"+$("chocp").value+" %";
+  $("o_choct").textContent="−"+$("choct").value+" %";
+  $("o_chocc").textContent="+"+$("chocc").value+" %";
+  $("o_choci").textContent="+"+$("choci").value+" pb";
+}
+
+const SVGNS="http://www.w3.org/2000/svg";
+function el(t,a){const n=document.createElementNS(SVGNS,t);for(const k in a)n.setAttribute(k,a[k]);return n;}
+function clear(sv){while(sv.childNodes.length>1)sv.removeChild(sv.lastChild);}
+function txt(x,y,s,o){const n=el("text",Object.assign({x:x,y:y,fill:"var(--ink-3)",
+  "font-size":"10.5","font-family":"var(--f-mono)"},o||{}));n.textContent=s;return n;}
+
+function drawDay(res,p){
+  const sv=$("ch_day");clear(sv);
+  const L=42,Rr=14,T=10,B=28,W=640,H=230,iw=W-L-Rr,ih=H-T-B;
+  const m=5, prodAn1=res.prodAn1;
+  const pr=[],co=[];
+  for(let h=0;h<24;h++){pr.push(PROD[m][h]*prodAn1/30.4);co.push(CONS[m][h]*p.conso/30.4);}
+  const mx=Math.max(...pr,...co)*1.12||1;
+  const X=h=>L+h*iw/23, Y=v=>T+ih-v/mx*ih;
+  for(let i=0;i<=4;i++){const v=mx*i/4,y=Y(v);
+    sv.appendChild(el("line",{x1:L,x2:L+iw,y1:y,y2:y,stroke:"var(--grid)","stroke-width":1}));
+    sv.appendChild(txt(L-7,y+3.5,nf.format(Math.round(v)),{"text-anchor":"end"}));}
+  let a="M"+X(0)+" "+Y(0);
+  for(let h=0;h<24;h++)a+=" L"+X(h)+" "+Y(Math.min(pr[h],co[h]));
+  a+=" L"+X(23)+" "+Y(0)+" Z";
+  sv.appendChild(el("path",{d:a,fill:"var(--accent)","fill-opacity":.22,stroke:"none"}));
+  const line=(arr,c,w)=>{let d="";arr.forEach((v,h)=>{d+=(h?" L":"M")+X(h)+" "+Y(v);});
+    sv.appendChild(el("path",{d:d,fill:"none",stroke:c,"stroke-width":w,"stroke-linejoin":"round"}));};
+  line(co,"var(--cons)",1.8); line(pr,"var(--prod)",2.2);
+  [0,4,8,12,16,20,23].forEach(h=>sv.appendChild(txt(X(h),H-10,h+"h",{"text-anchor":"middle"})));
+  sv.appendChild(txt(L,H-10,"",{}));
+  sv.appendChild(txt(L-7,T+ih+3.5,"0",{"text-anchor":"end"}));
+  sv.appendChild(txt(L+iw,T-1,"kWh par heure",{"text-anchor":"end","font-size":"9.5"}));
+}
+
+function drawCfads(res,cible){
+  const sv=$("ch_cfads");clear(sv);
+  const L=52,Rr=14,T=12,B=28,W=640,H=230,iw=W-L-Rr,ih=H-T-B;
+  const c=res.y.cfads.slice(1),s=res.y.service.slice(1);
+  const mx=Math.max(...c,...s,1)*1.12;
+  const X=t=>L+(t-1)*iw/(N-1), Y=v=>T+ih-Math.max(0,v)/mx*ih;
+  for(let i=0;i<=4;i++){const v=mx*i/4,y=Y(v);
+    sv.appendChild(el("line",{x1:L,x2:L+iw,y1:y,y2:y,stroke:"var(--grid)","stroke-width":1}));
+    sv.appendChild(txt(L-7,y+3.5,(v/1e6).toFixed(1).replace(".",","),{"text-anchor":"end"}));}
+  let a="M"+X(1)+" "+Y(0);
+  c.forEach((v,i)=>{a+=" L"+X(i+1)+" "+Y(v);});
+  a+=" L"+X(N)+" "+Y(0)+" Z";
+  sv.appendChild(el("path",{d:a,fill:"var(--accent)","fill-opacity":.20}));
+  let dc="";c.forEach((v,i)=>{dc+=(i?" L":"M")+X(i+1)+" "+Y(v);});
+  sv.appendChild(el("path",{d:dc,fill:"none",stroke:"var(--prod)","stroke-width":2}));
+  let ds="";s.forEach((v,i)=>{ds+=(i?" L":"M")+X(i+1)+" "+Y(v);});
+  sv.appendChild(el("path",{d:ds,fill:"none",stroke:"var(--cons)","stroke-width":2,
+    "stroke-dasharray":"5 3"}));
+  [1,5,10,15,20,25].forEach(t=>sv.appendChild(txt(X(t),H-10,"an "+t,{"text-anchor":"middle"})));
+  sv.appendChild(txt(L+iw,T-2,"millions de DH",{"text-anchor":"end","font-size":"9.5"}));
+}
+
+function drawDscr(res,cible){
+  const sv=$("ch_dscr");clear(sv);
+  const L=42,Rr=14,T=12,B=28,W=640,H=210,iw=W-L-Rr,ih=H-T-B;
+  const d=res.y.dscr.slice(1);
+  const vals=d.filter(v=>v!==null);
+  const mx=Math.max(cible*1.35,...(vals.length?vals:[2]))*1.05;
+  const bw=iw/N*0.66, X=t=>L+(t-1)*iw/N+iw/N/2, Y=v=>T+ih-Math.min(v,mx)/mx*ih;
+  for(let i=0;i<=4;i++){const v=mx*i/4,y=Y(v);
+    sv.appendChild(el("line",{x1:L,x2:L+iw,y1:y,y2:y,stroke:"var(--grid)","stroke-width":1}));
+    sv.appendChild(txt(L-7,y+3.5,dec(v,1),{"text-anchor":"end"}));}
+  d.forEach((v,i)=>{ if(v===null)return;
+    const h=Math.max(1,T+ih-Y(v)), under=v<cible;
+    sv.appendChild(el("rect",{x:X(i+1)-bw/2,y:Y(v),width:bw,height:h,rx:1.5,
+      fill:under?"var(--bad)":"var(--ok)","fill-opacity":under?.85:.65}));});
+  const yc=Y(cible);
+  sv.appendChild(el("line",{x1:L,x2:L+iw,y1:yc,y2:yc,stroke:"var(--ink)","stroke-width":1.4,
+    "stroke-dasharray":"6 3"}));
+  sv.appendChild(txt(L+iw,yc-6,"covenant "+dec(cible)+"x",{"text-anchor":"end",fill:"var(--ink-2)"}));
+  [1,5,10,15,20,25].forEach(t=>sv.appendChild(txt(X(t),H-10,t,{"text-anchor":"middle"})));
+  sv.appendChild(txt(L,T-2,"DSCR",{"font-size":"9.5"}));
+}
+
+function renderTable(p){
+  const rows=[["VAN de base","base"],["Bouclier fiscal sur intérêts","bouclier"],
+    ["Bonification de taux","bonif"],["Primes et subventions","prime"],
+    ["Frais et structuration","frais"],["APV du montage","total"]];
+  const res=SCEN.map(sc=>engine(p,sc));
+  const best=res.reduce((b,r,i)=>r.apv.total>res[b].apv.total?i:b,0);
+  const tb=$("apvtab").querySelector("tbody");tb.innerHTML="";
+  rows.forEach(([lbl,key],ri)=>{
+    const tr=document.createElement("tr");
+    const td=document.createElement("td");td.textContent=lbl;tr.appendChild(td);
+    res.forEach((r,i)=>{const c=document.createElement("td");
+      const v=r.apv[key];
+      c.textContent=(v===0&&key==="prime")?"—":mMAD(v);
+      if(key==="total"&&i===best)c.style.color="var(--accent)";
+      tr.appendChild(c);});
+    if(key==="total")tr.className="best";
+    tb.appendChild(tr);});
+}
+
+
+// ---- seuils de rupture (dichotomie sur la VAN) -------------------------
+function seuil(p,sc,key,lo,hi,croissant){
+  const f=v=>engine(Object.assign({},p,{[key]:v}),sc).van;
+  if(croissant){ if(f(hi)>0)return null; if(f(lo)<0)return null;
+    for(let i=0;i<48;i++){const m=(lo+hi)/2; f(m)>0?lo=m:hi=m;} }
+  else { if(f(lo)>0)return null; if(f(hi)<0)return null;
+    for(let i=0;i<48;i++){const m=(lo+hi)/2; f(m)>0?hi=m:lo=m;} }
+  return (lo+hi)/2;
+}
+function drawSeuils(p,sc,r){
+  const tp=seuil(p,sc,"tarif",0.15,p.tarif,false);
+  const cp=seuil(p,sc,"capex",p.capex,30000,true);
+  const pp=seuil(p,sc,"chocp",p.chocp,0.95,true);
+  const out=[];
+  if(tp!==null)out.push(["Tarif plancher",dec(tp,4)+" DH",
+    "soit −"+pct(1-tp/p.tarif,0).replace(" %","")+" % sur le tarif actuel"]);
+  if(cp!==null)out.push(["CAPEX plafond",nf.format(Math.round(cp))+" DH/kWc",
+    "soit +"+pct(cp/p.capex-1,0).replace(" %","")+" % sur le devis retenu"]);
+  if(pp!==null)out.push(["Baisse de production tolérée","−"+pct(pp,0),
+    "au-delà, la VAN devient négative"]);
+  if(!out.length)out.push(["Hors domaine","—","la VAN est déjà négative"]);
+  $("seuils").innerHTML=out.map(([a,b,c])=>
+    "<div><dt>"+a+"</dt><dd>"+b+"<small>"+c+"</small></dd></div>").join("");
+}
+
+// ---- courbe de dimensionnement ----------------------------------------
+function drawSizing(p,sc){
+  const sv=$("ch_size");clear(sv);
+  const L=52,Rr=16,T=12,B=30,W=640,H=230,iw=W-L-Rr,ih=H-T-B;
+  const pts=[];let best=null;
+  for(let k=750;k<=6000;k+=250){
+    const v=engine(Object.assign({},p,{kwc:k}),sc).van;
+    pts.push([k,v]); if(!best||v>best[1])best=[k,v];}
+  const vs=pts.map(a=>a[1]),mx=Math.max(...vs,0),mn=Math.min(...vs);
+  const pad=(mx-mn)*0.12||1;
+  const X=k=>L+(k-750)/(6000-750)*iw, Y=v=>T+ih-(v-(mn-pad))/((mx+pad)-(mn-pad))*ih;
+  for(let i=0;i<=4;i++){const v=(mn-pad)+((mx+pad)-(mn-pad))*i/4,y=Y(v);
+    sv.appendChild(el("line",{x1:L,x2:L+iw,y1:y,y2:y,stroke:"var(--grid)","stroke-width":1}));
+    sv.appendChild(txt(L-7,y+3.5,(v/1e6).toFixed(1).replace(".",","),{"text-anchor":"end"}));}
+  if(mn<0&&mx>0){const y0=Y(0);
+    sv.appendChild(el("line",{x1:L,x2:L+iw,y1:y0,y2:y0,stroke:"var(--ink-3)","stroke-width":1.2}));}
+  let d="";pts.forEach(([k,v],i)=>{d+=(i?" L":"M")+X(k)+" "+Y(v);});
+  sv.appendChild(el("path",{d:d,fill:"none",stroke:"var(--prod)","stroke-width":2.4,"stroke-linejoin":"round"}));
+  sv.appendChild(el("line",{x1:X(best[0]),x2:X(best[0]),y1:Y(best[1]),y2:T+ih,
+    stroke:"var(--accent)","stroke-width":1.4}));
+  sv.appendChild(el("circle",{cx:X(best[0]),cy:Y(best[1]),r:4.5,fill:"var(--accent)"}));
+  const lx=Math.min(X(best[0]),L+iw-96);
+  sv.appendChild(txt(lx,Y(best[1])-10,"optimum "+nf.format(best[0])+" kWc",
+    {fill:"var(--accent)","font-size":"10.5"}));
+  const cur=engine(p,sc).van;
+  sv.appendChild(el("circle",{cx:X(p.kwc),cy:Y(cur),r:5,fill:"var(--surface)",
+    stroke:"var(--ink)","stroke-width":2}));
+  [1000,2000,3000,4000,5000,6000].forEach(k=>
+    sv.appendChild(txt(X(k),H-11,nf.format(k),{"text-anchor":"middle"})));
+  sv.appendChild(txt(L+iw,T-2,"VAN en millions de DH \u00b7 puissance en kWc",{"text-anchor":"end","font-size":"9.5"}));
+}
+
+// ---- ciseau tarifaire --------------------------------------------------
+function drawScissors(p,r){
+  const sv=$("ch_scis");clear(sv);
+  const L=48,Rr=16,T=12,B=30,W=640,H=220,iw=W-L-Rr,ih=H-T-B;
+  const tar=[],lc=[];
+  for(let t=1;t<=N;t++){tar.push(r.tarifMoyen*Math.pow(1+IDX_TARIF,t-1));lc.push(r.lcoe);}
+  const mx=Math.max(...tar)*1.1,mn=0;
+  const X=t=>L+(t-1)*iw/(N-1), Y=v=>T+ih-(v-mn)/(mx-mn)*ih;
+  for(let i=0;i<=4;i++){const v=mx*i/4,y=Y(v);
+    sv.appendChild(el("line",{x1:L,x2:L+iw,y1:y,y2:y,stroke:"var(--grid)","stroke-width":1}));
+    sv.appendChild(txt(L-7,y+3.5,dec(v,2),{"text-anchor":"end"}));}
+  let a="M"+X(1)+" "+Y(tar[0]);
+  tar.forEach((v,i)=>{a+=" L"+X(i+1)+" "+Y(v);});
+  for(let i=N-1;i>=0;i--)a+=" L"+X(i+1)+" "+Y(lc[i]);
+  a+=" Z";
+  sv.appendChild(el("path",{d:a,fill:"var(--ok)","fill-opacity":.16}));
+  const ln=(arr,c,w,dash)=>{let d="";arr.forEach((v,i)=>{d+=(i?" L":"M")+X(i+1)+" "+Y(v);});
+    const o={d:d,fill:"none",stroke:c,"stroke-width":w};if(dash)o["stroke-dasharray"]=dash;
+    sv.appendChild(el("path",o));};
+  ln(tar,"var(--cons)",2.2); ln(lc,"var(--prod)",2.2);
+  sv.appendChild(txt(X(N)-4,Y(tar[N-1])-8,dec(tar[N-1],2)+" DH",
+    {"text-anchor":"end",fill:"var(--cons)","font-size":"10.5"}));
+  sv.appendChild(txt(X(N)-4,Y(lc[0])+15,dec(r.lcoe,3)+" DH",
+    {"text-anchor":"end",fill:"var(--prod)","font-size":"10.5"}));
+  [1,5,10,15,20,25].forEach(t=>sv.appendChild(txt(X(t),H-11,"an "+t,{"text-anchor":"middle"})));
+  sv.appendChild(txt(L+iw,T-2,"DH par kWh",{"text-anchor":"end","font-size":"9.5"}));
+}
+
+// ---- production par mois ----------------------------------------------
+const MOIS=["J","F","M","A","M","J","J","A","S","O","N","D"];
+const MOIS_LONG=["janvier","février","mars","avril","mai","juin","juillet","août",
+  "septembre","octobre","novembre","décembre"];
+function drawMonths(p,r){
+  const sv=$("ch_mois");clear(sv);
+  const L=52,Rr=16,T=12,B=34,W=640,H=210,iw=W-L-Rr,ih=H-T-B;
+  const prodM=[],autoM=[];let worst=0;
+  for(let m=0;m<12;m++){let pp=0,aa=0;
+    for(let h=0;h<24;h++){const pk=PROD[m][h]*r.prodAn1,ck=CONS[m][h]*p.conso;
+      pp+=pk;aa+=Math.min(pk,ck);}
+    prodM.push(pp);autoM.push(aa);
+    if(pp>0&&(1-aa/pp)>(1-autoM[worst]/prodM[worst]))worst=m;}
+  const mx=Math.max(...prodM)*1.1||1;
+  const bw=iw/12*0.6, X=m=>L+m*iw/12+iw/12/2, Y=v=>T+ih-v/mx*ih;
+  for(let i=0;i<=4;i++){const v=mx*i/4,y=Y(v);
+    sv.appendChild(el("line",{x1:L,x2:L+iw,y1:y,y2:y,stroke:"var(--grid)","stroke-width":1}));
+    sv.appendChild(txt(L-7,y+3.5,(v/1000).toFixed(0),{"text-anchor":"end"}));}
+  prodM.forEach((pp,m)=>{
+    sv.appendChild(el("rect",{x:X(m)-bw/2,y:Y(pp),width:bw,height:Math.max(1,T+ih-Y(pp)),
+      rx:1.5,fill:"var(--accent)","fill-opacity":.22}));
+    sv.appendChild(el("rect",{x:X(m)-bw/2,y:Y(autoM[m]),width:bw,height:Math.max(1,T+ih-Y(autoM[m])),
+      rx:1.5,fill:"var(--accent)","fill-opacity":.9}));
+    const perte=pp>0?1-autoM[m]/pp:0;
+    if(perte>0.08)sv.appendChild(txt(X(m),Y(pp)-6,"−"+Math.round(perte*100)+"%",
+      {"text-anchor":"middle",fill:"var(--bad)","font-size":"10"}));
+    sv.appendChild(txt(X(m),H-19,MOIS[m],{"text-anchor":"middle"}));});
+  const pw=prodM[worst]>0?1-autoM[worst]/prodM[worst]:0;
+  sv.appendChild(txt(L,H-4,"Mois le plus pénalisant : "+MOIS_LONG[worst]+", "+
+    Math.round(pw*100)+" % de la production non valorisée",
+    {"font-size":"10","font-family":"var(--f-sans)",fill:"var(--ink-2)"}));
+  sv.appendChild(txt(L+iw,T-2,"MWh par mois",{"text-anchor":"end","font-size":"9.5"}));
+}
+
+// ---- Monte Carlo -------------------------------------------------------
+let mcDone=false;
+function runMC(){
+  const p=params(),sc=liveScen(),cible=+$("dscrc").value/100,draws=2000;
+  const vans=[];let neg=0,breach=0;
+  const u=(a)=>(Math.random()*2-1)*a;
+  for(let i=0;i<draws;i++){
+    const q=Object.assign({},p,{chocp:p.chocp+u(.08),choct:p.choct+u(.15),
+      chocc:p.chocc+u(.12),choci:p.choci+u(.01)});
+    const r=engine(q,sc);
+    vans.push(r.van); if(r.van<0)neg++; if(r.dscrMin<cible)breach++;}
+  vans.sort((a,b)=>a-b);
+  const q5=vans[Math.floor(draws*.05)],med=vans[Math.floor(draws*.5)];
+  $("mcstats").innerHTML=
+    "<span>VAN médiane <b>"+mMAD(med)+" DH</b></span>"+
+    "<span>5<sup>e</sup> percentile <b>"+mMAD(q5)+" DH</b></span>"+
+    "<span>VAN négative <b>"+pct(neg/draws)+"</b></span>"+
+    "<span>DSCR sous le covenant <b>"+pct(breach/draws)+"</b></span>";
+  const sv=$("ch_mc");clear(sv);
+  const L=46,Rr=16,T=12,B=28,W=640,H=200,iw=W-L-Rr,ih=H-T-B,nb=36;
+  const lo=vans[0],hi=vans[draws-1],step=(hi-lo)/nb||1;
+  const bins=new Array(nb).fill(0);
+  vans.forEach(v=>{bins[Math.min(nb-1,Math.floor((v-lo)/step))]++;});
+  const mxb=Math.max(...bins);
+  const X=i=>L+i*iw/nb, Y=c=>T+ih-c/mxb*ih;
+  bins.forEach((c,i)=>{const v0=lo+i*step;
+    sv.appendChild(el("rect",{x:X(i)+0.6,y:Y(c),width:iw/nb-1.2,height:Math.max(1,T+ih-Y(c)),
+      fill:v0<0?"var(--bad)":"var(--ok)","fill-opacity":.75}));});
+  if(lo<0&&hi>0){const x0=L+(0-lo)/(hi-lo)*iw;
+    sv.appendChild(el("line",{x1:x0,x2:x0,y1:T,y2:T+ih,stroke:"var(--ink)","stroke-width":1.4,
+      "stroke-dasharray":"5 3"}));
+    sv.appendChild(txt(x0+5,T+10,"VAN = 0",{fill:"var(--ink-2)","font-size":"10"}));}
+  [0,.25,.5,.75,1].forEach(f=>{const v=lo+(hi-lo)*f;
+    sv.appendChild(txt(L+f*iw,H-10,(v/1e6).toFixed(1).replace(".",","),
+      {"text-anchor":f===0?"start":(f===1?"end":"middle")}));});
+  sv.appendChild(txt(L,T-2,"nombre de tirages",{"font-size":"9.5"}));
+  sv.appendChild(txt(L+iw,T-2,draws+" simulations · VAN en millions de DH",
+    {"text-anchor":"end","font-size":"9.5"}));
+  mcDone=true;
+}
+$("mcrun").addEventListener("click",()=>{
+  const b=$("mcrun");b.disabled=true;b.textContent="Calcul en cours…";
+  setTimeout(()=>{runMC();b.disabled=false;b.textContent="Relancer la simulation";},20);});
+
+function render(){
+  labels();
+  const p=params(), sc=liveScen(), cible=+$("dscrc").value/100;
+  const r=engine(p,sc);
+  const k=[
+   ["VAN du projet",mMAD(r.van)+" DH",r.van>0?"pos":"neg","actualisée à 7 %"],
+   ["TRI du projet",pct(r.tri),r.tri>R?"pos":"neg","sans dette, après impôt"],
+   ["DSCR minimum",dec(r.dscrMin)+"x",r.dscrMin>=cible?"pos":(r.dscrMin>=1?"mid":"neg"),
+     "hors remplacement : "+dec(r.dscrSansRempl)+"x"],
+   ["LCOE",dec(r.lcoe,3)+" DH",r.lcoe<r.tarifMoyen?"pos":"neg",
+     "tarif évité : "+dec(r.tarifMoyen,3)+" DH"],
+   ["Autoconsommation",pct(r.tauxAuto),"","couvre "+pct(r.couverture)+" des besoins"],
+   ["TRI actionnaire",pct(r.triAct),r.triAct>KE?"pos":"neg","fonds propres : "+mMAD(r.fp)+" DH"],
+   ["APV du montage",mMAD(r.apv.total)+" DH",r.apv.total>0?"pos":"neg","valeur totale créée"],
+   ["Payback actualisé",r.payback+" ans","","sur 25 ans de durée de vie"]];
+  $("kpis").innerHTML=k.map(([a,b,c,d])=>
+    '<div class="kpi"><div class="k">'+a+'</div><div class="v '+c+'">'+b+'</div><div class="n">'+d+'</div></div>').join("");
+
+  const v=$("verdict"),stressed=p.chocp||p.choct||p.chocc||p.choci;
+  let cls,ti,te;
+  if(r.dscrMin>=cible){cls="ok";ti="Montage soutenable";
+    te="Le DSCR minimum de "+dec(r.dscrMin)+"x tient le covenant de "+dec(cible)+"x, marge de "+dec(r.dscrMin-cible)+"x.";}
+  else if(r.dscrMin>=1){cls="warn";ti="Montage sous tension";
+    te="Le DSCR descend à "+dec(r.dscrMin)+"x : la dette reste payée mais le covenant de "+dec(cible)+"x est rompu. Allonger la maturité ou baisser la quotité.";}
+  else {cls="bad";ti="Montage non soutenable";
+    te="Le DSCR tombe à "+dec(r.dscrMin)+"x : le service de la dette n’est plus couvert. Il faut réajuster la structure.";}
+  if(stressed)ti=(cls==="ok"?"Résiste au choc":"Choc non absorbé")+" — "+ti.toLowerCase();
+  v.className="verdict "+cls;$("vtitle").textContent=ti;$("vtext").textContent=te;
+
+  drawDay(r,p);drawCfads(r,cible);drawDscr(r,cible);
+  drawSizing(p,sc);drawScissors(p,r);drawMonths(p,r);drawSeuils(p,sc,r);renderTable(p);
+  drawHeat(p,r);renderCompare(p);renderCover(r);renderChain(r);drawTornado(p,sc,r.vanAct);lastRes=r;
+  if(mcDone){$('mcstats').innerHTML='';clear($('ch_mc'));
+    $('mcrun').textContent='Relancer la simulation';mcDone=false;}
+}
+
+SCEN.forEach((s,i)=>{$("sc"+s.id).addEventListener("click",()=>{
+  active=i;
+  SCEN.forEach(x=>$("sc"+x.id).setAttribute("aria-selected",x.id===s.id?"true":"false"));
+  $("quotite").value=Math.round(s.quotite*100);
+  $("taux").value=Math.round(s.taux*10000);
+  $("maturite").value=s.mat;
+  render();});});
+document.querySelectorAll("input[type=range]").forEach(i=>i.addEventListener("input",render));
+
+
+// ---- navigation entre sections ----------------------------------------
+const VIEWS=["v0","v1","v2","v3","v7","v4","v5","v8","v9","v6","v10"];
+const ORDER=VIEWS;
+function goTo(id){
+  VIEWS.forEach(v=>{$(v).hidden=(v!==id);});
+  document.querySelectorAll("nav.tabsnav button").forEach(x=>
+    x.setAttribute("aria-current",x.dataset.view===id?"true":"false"));
+  window.scrollTo({top:0,behavior:"instant"});
+  render();
+  if(typeof syncHash==="function")syncHash(id);
+}
+document.querySelectorAll("nav.tabsnav button").forEach(b=>
+  b.addEventListener("click",()=>goTo(b.dataset.view)));
+
+// ---- sommaire ----------------------------------------------------------
+const TOC=[
+ ["v1","01","La question \u00e0 r\u00e9soudre",
+  "Le vrai probl\u00e8me, les quatre sous-questions, les id\u00e9es qui structurent la d\u00e9fense et le cadre juridique v\u00e9rifi\u00e9."],
+ ["v2","02","Mots-cl\u00e9s",
+  "55 notions en 8 familles, chacune avec sa d\u00e9finition et son r\u00f4le dans le mod\u00e8le. Recherche et filtres."],
+ ["v3","03","Hypoth\u00e8ses et sources",
+  "31 lignes class\u00e9es en r\u00e9elles, hypoth\u00e8ses, fictives ou \u00e0 confirmer, avec leur source et leur date."],
+ ["v7","04","La cha\u00eene de calcul",
+  "Les douze \u00e9tapes du kWh au dirham, avec les valeurs du mod\u00e8le, les formules et les six erreurs \u00e0 \u00e9viter."],
+ ["v4","05","Tableau de bord",
+  "Le mod\u00e8le vivant\u00a0: matrice horaire, dette, seuils de rupture, dimensionnement, tornade et Monte Carlo."],
+ ["v5","06","Comparaison des montages",
+  "D\u00e9composition APV et treize indicateurs c\u00f4te \u00e0 c\u00f4te pour les trois sc\u00e9narios."],
+ ["v8","07","Risques et att\u00e9nuations",
+  "Huit risques cartographi\u00e9s, qui les porte selon le montage, et les leviers de r\u00e9ajustement."],
+ ["v9","08","Soutenance",
+  "Le d\u00e9coupage minut\u00e9 des vingt minutes, les six questions du jury avec leur r\u00e9ponse, et les erreurs qui co\u00fbtent des points."],
+ ["v6","09","Guide de travail",
+  "Mode d\u2019emploi du site, plan en douze semaines, r\u00f4les, architecture Excel, plan du rapport et checklist."],
+ ["v10","10","Note m\u00e9thodologique",
+  "La note d\u2019annexe sur l\u2019usage de l\u2019outil d\u2019IA, le journal des trois corrections et ce qui reste \u00e0 confirmer."]];
+$("toc").innerHTML=TOC.map(([v,n,t,d])=>
+  '<li><button data-go="'+v+'"><span class="n">'+n+'</span>'+
+  '<span><span class="t" style="display:block">'+t+'</span>'+
+  '<span class="d" style="display:block">'+d+'</span></span>'+
+  '<span class="go">\u2192</span></button></li>').join("");
+$("toc").addEventListener("click",e=>{
+  const b=e.target.closest("[data-go]"); if(b)goTo(b.dataset.go);});
+function renderCover(r){
+  $("bignums").innerHTML=[
+    [mMAD(r.van)+" DH","VAN du projet, actualis\u00e9e \u00e0 7\u00a0%"],
+    [pct(r.tri),"TRI du projet, sans dette"],
+    [dec(r.lcoe,3)+" DH","LCOE, contre "+dec(r.tarifMoyen,3)+" DH de tarif \u00e9vit\u00e9"],
+    [pct(r.tauxAuto),"de la production autoconsomm\u00e9e"]
+  ].map(([v,k])=>'<div class="bignum"><div class="v">'+v+'</div><div class="k">'+k+'</div></div>').join("");
+}
+
+// ---- lexique -----------------------------------------------------------
+const FAMS=[...new Set(GLOSSAIRE.map(g=>g[0]))];
+let famSel="Toutes";
+function renderGlos(){
+  const q=$("q").value.trim().toLowerCase();
+  const list=GLOSSAIRE.filter(([f,t,d,r])=>
+    (famSel==="Toutes"||f===famSel)&&
+    (!q||(t+" "+d+" "+r).toLowerCase().includes(q)));
+  $("glos").innerHTML=list.map(([f,t,d,r])=>
+    '<div class="term"><div class="fam">'+f+'</div><div class="t">'+t+
+    '</div><div class="d">'+d+'</div><div class="r">'+r+'</div></div>').join("")
+    ||'<p class="count">Aucun terme ne correspond.</p>';
+  $("gcount").textContent=list.length+" terme"+(list.length>1?"s":"")+
+    " sur "+GLOSSAIRE.length;
+}
+$("fams").innerHTML=["Toutes",...FAMS].map(f=>
+  '<button class="chip" data-fam="'+f+'" aria-pressed="'+(f==="Toutes")+'">'+f+'</button>').join("");
+$("fams").addEventListener("click",e=>{
+  const b=e.target.closest(".chip"); if(!b)return;
+  famSel=b.dataset.fam;
+  $("fams").querySelectorAll(".chip").forEach(c=>
+    c.setAttribute("aria-pressed",c===b?"true":"false"));
+  renderGlos();});
+$("q").addEventListener("input",renderGlos);
+renderGlos();
+
+// ---- hypotheses --------------------------------------------------------
+const BADGE={"Reel":["b-reel","Réel"],"Hypothese":["b-hyp","Hypothèse"],
+  "Fictif":["b-fic","Fictif"],"A verifier":["b-ver","À vérifier"]};
+let statSel="Tous";
+function renderHypo(){
+  const list=HYPO.filter(h=>statSel==="Tous"||h[2]===statSel);
+  $("hyptab").querySelector("tbody").innerHTML=list.map(([a,b,c,d,e])=>{
+    const [cls,lab]=BADGE[c];
+    return "<tr><td>"+a+"</td><td>"+b+'</td><td><span class="badge '+cls+'">'+lab+
+      "</span></td><td>"+d+"</td><td>"+e+"</td></tr>";}).join("");
+  const n=k=>HYPO.filter(h=>h[2]===k).length;
+  $("hcount").textContent=list.length+" ligne"+(list.length>1?"s":"")+" affichée"+
+    (list.length>1?"s":"")+" · "+n("Reel")+" vérifiées, "+n("Hypothese")+
+    " hypothèses, "+n("Fictif")+" fictives, "+n("A verifier")+" à confirmer";
+}
+$("stats").innerHTML=["Tous","Reel","Hypothese","Fictif","A verifier"].map(k=>
+  '<button class="chip" data-stat="'+k+'" aria-pressed="'+(k==="Tous")+'">'+
+  (k==="Tous"?"Tous":BADGE[k][1])+"</button>").join("");
+$("stats").addEventListener("click",e=>{
+  const b=e.target.closest(".chip"); if(!b)return;
+  statSel=b.dataset.stat;
+  $("stats").querySelectorAll(".chip").forEach(c=>
+    c.setAttribute("aria-pressed",c===b?"true":"false"));
+  renderHypo();});
+renderHypo();
+
+// ---- matrice horaire 12 x 24 ------------------------------------------
+let heatMode="auto", heatCells=null;
+const MOIS3=["jan","f\u00e9v","mar","avr","mai","juin","juil","ao\u00fbt","sep","oct","nov","d\u00e9c"];
+const HLAB={auto:"kWh autoconsommés",prod:"kWh produits",
+  cons:"kWh consommés",exc:"kWh excédentaires"};
+function buildHeat(){
+  const h=$("heat");let html='<div class="hh"></div>';
+  for(let i=0;i<24;i++)html+='<div class="hh">'+(i%3===0?i:"")+"</div>";
+  for(let m=0;m<12;m++){html+='<div class="hm">'+MOIS3[m]+"</div>";
+    for(let i=0;i<24;i++)html+='<div class="c" data-m="'+m+'" data-h="'+i+'"></div>';}
+  h.innerHTML=html;
+  heatCells=h.querySelectorAll(".c");
+  h.addEventListener("mousemove",e=>{
+    const c=e.target.closest(".c");const tip=$("tipheat");
+    if(!c){tip.classList.remove("on");return;}
+    const box=$("heat").closest(".chart-card").getBoundingClientRect();
+    tip.textContent=MOIS_LONG[+c.dataset.m]+", "+c.dataset.h+"h\n"+
+      nf.format(Math.round(+c.dataset.v))+" "+HLAB[heatMode]+"\n(cumul du mois pour cette heure)";
+    tip.style.left=Math.min(box.width-170,e.clientX-box.left+12)+"px";
+    tip.style.top=(e.clientY-box.top+12)+"px";
+    tip.classList.add("on");});
+  h.addEventListener("mouseleave",()=>$("tipheat").classList.remove("on"));
+}
+function drawHeat(p,r){
+  if(!heatCells)buildHeat();
+  let mx=0;const vals=[];
+  for(let m=0;m<12;m++)for(let i=0;i<24;i++){
+    const pk=PROD[m][i]*r.prodAn1,ck=CONS[m][i]*p.conso,a=Math.min(pk,ck);
+    const v=heatMode==="prod"?pk:heatMode==="cons"?ck:heatMode==="auto"?a:pk-a;
+    vals.push(v); if(v>mx)mx=v;}
+  heatCells.forEach((c,i)=>{
+    const v=vals[i],f=mx>0?v/mx:0;
+    c.style.background="color-mix(in srgb, var(--accent) "+(f*100).toFixed(1)+
+      "%, var(--surface-2))";
+    c.dataset.v=v;});
+  $("heatmax").textContent=nf.format(Math.round(mx));
+  $("heatlab").textContent=HLAB[heatMode]+" \u00b7 cumul du mois pour cette heure";
+}
+document.querySelectorAll("[data-heat]").forEach(b=>b.addEventListener("click",()=>{
+  heatMode=b.dataset.heat;
+  document.querySelectorAll("[data-heat]").forEach(x=>
+    x.setAttribute("aria-pressed",x===b?"true":"false"));
+  render();}));
+
+// ---- info-bulle sur la courbe CFADS ------------------------------------
+let lastRes=null;
+$("ch_cfads").addEventListener("mousemove",e=>{
+  if(!lastRes)return;
+  const sv=$("ch_cfads"),b=sv.getBoundingClientRect(),box=sv.closest(".chart-card").getBoundingClientRect();
+  const L=52,Rr=14,iw=640-L-Rr,x=(e.clientX-b.left)/b.width*640;
+  const t=Math.round((x-L)/iw*(N-1))+1;
+  const tip=$("tipcf");
+  if(t<1||t>N){tip.classList.remove("on");return;}
+  const d=lastRes.y.dscr[t];
+  tip.textContent="Année "+t+"\nCFADS   "+mMAD(lastRes.y.cfads[t])+" DH\n"+
+    "Service "+mMAD(lastRes.y.service[t])+" DH\nDSCR    "+(d?dec(d)+"x":"—");
+  tip.style.left=Math.min(box.width-150,e.clientX-box.left+12)+"px";
+  tip.style.top=(e.clientY-box.top+12)+"px";
+  tip.classList.add("on");});
+$("ch_cfads").addEventListener("mouseleave",()=>$("tipcf").classList.remove("on"));
+
+// ---- tableau de comparaison -------------------------------------------
+const CMP=[["CAPEX HT total",r=>mMAD(r.capexHT)+" DH"],["Dette",r=>mMAD(r.dette)+" DH"],
+ ["Fonds propres",r=>mMAD(r.fp)+" DH"],["Taux de la dette",r=>pct(r.taux,2)],
+ ["VAN du projet",r=>mMAD(r.van)+" DH"],["TRI du projet",r=>pct(r.tri,2)],
+ ["VAN actionnaire",r=>mMAD(r.vanAct)+" DH"],["TRI actionnaire",r=>pct(r.triAct,2)],
+ ["DSCR minimum",r=>dec(r.dscrMin)+"x"],["DSCR hors remplacement",r=>dec(r.dscrSansRempl)+"x"],
+ ["LCOE",r=>dec(r.lcoe,3)+" DH"],["Payback actualisé",r=>r.payback+" ans"],
+ ["APV du montage",r=>mMAD(r.apv.total)+" DH"]];
+function renderCompare(p){
+  const res=SCEN.map(sc=>engine(p,sc));
+  const best=res.reduce((b,r,i)=>r.apv.total>res[b].apv.total?i:b,0);
+  $("cmptab").querySelector("tbody").innerHTML=CMP.map(([lbl,fn],i)=>
+    "<tr"+(lbl.startsWith("APV")?' class="best"':"")+"><td>"+lbl+"</td>"+
+    res.map((r,j)=>"<td"+(lbl.startsWith("APV")&&j===best?' style="color:var(--accent)"':"")+
+      ">"+fn(r)+"</td>").join("")+"</tr>").join("");
+}
+$("copy").addEventListener("click",()=>{
+  const grab=id=>[...$(id).querySelectorAll("tr")].map(tr=>
+    [...tr.children].map(c=>c.textContent.trim()).join("\t")).join("\n");
+  const txt=grab("apvtab")+"\n\n"+grab("cmptab");
+  const done=ok=>{$("copied").textContent=ok?"Copié dans le presse-papiers.":
+    "Copie refusée par le navigateur : sélectionnez le tableau à la main.";
+    setTimeout(()=>{$("copied").textContent="";},3500);};
+  try{navigator.clipboard.writeText(txt).then(()=>done(true),()=>done(false));}
+  catch(e){done(false);}});
+
+
+
+// ---- chaine de calcul : valeurs vivantes ------------------------------
+const CHAIN=[
+ ["01","Puissance installée","Le point de départ. Contrainte haute : la toiture. Contrainte basse : ce que l’usine peut absorber.",
+  r=>nf.format(Math.round(r.p.kwc))+" kWc",r=>"soit "+nf.format(Math.round(r.p.kwc*6.5))+" m² de toiture",0],
+ ["02","Production brute","<code>kWc × productible × PR</code>, moins la perte de première année, puis dégressive de 0,5 % par an.",
+  r=>nf.format(Math.round(r.prodAn1/1000))+" MWh",r=>"année 1, avant dégradation",0],
+ ["03","Croisement horaire","La matrice 12 × 24 prend, heure par heure, le minimum entre ce qui est produit et ce qui est consommé.",
+  r=>pct(r.tauxAuto),r=>"autoconsommé, soit "+nf.format(Math.round(r.autoT/1000))+" MWh",1],
+ ["04","Valorisation par poste","Chaque kWh autoconsommé vaut le tarif de son poste horaire. Le solaire tombe en heures pleines.",
+  r=>dec(r.tarifMoyen,3)+" DH",r=>"tarif évité moyen, hors taxes",0],
+ ["05","Économies annuelles","Le produit du projet. En corporate ce n’est pas un chiffre d’affaires : c’est une charge qui disparaît.",
+  r=>mMAD(r.ecoAn1)+" DH",r=>"année 1, indexées à 2 % ensuite",0],
+ ["06","EBITDA","Économies moins O&M, assurance et, l’année 13, le remplacement des onduleurs.",
+  r=>mMAD(r.y.ebitda[1])+" DH",r=>"année 1",0],
+ ["07","CFADS","<code>EBITDA − IS payé − ΔBFR</code>. C’est le numérateur du DSCR, jamais l’EBITDA.",
+  r=>mMAD(r.y.cfads[1])+" DH",r=>"année 1",1],
+ ["08","Service de la dette","Annuité constante après le différé, sur la quotité et la maturité du scénario actif.",
+  r=>mMAD(r.annuite)+" DH",r=>"par an, dette de "+mMAD(r.dette)+" DH",0],
+ ["09","DSCR minimum","Le rapport des deux, pris à son point le plus bas sur la durée du prêt. C’est le chiffre de la banque.",
+  r=>dec(r.dscrMin)+"x",r=>"hors remplacement : "+dec(r.dscrSansRempl)+"x",1],
+ ["10","Flux de projet","EBITDA moins l’impôt théorique sans dette, moins l’investissement initial.",
+  r=>mMAD(r.van)+" DH",r=>"VAN actualisée à 7 %",0],
+ ["11","Flux actionnaire","Les CFADS après service de la dette, moins l’apport en fonds propres de l’année 0.",
+  r=>pct(r.triAct),r=>"TRI actionnaire, pour "+mMAD(r.fp)+" DH apportés",0],
+ ["12","APV","La VAN de base, augmentée du bouclier fiscal et de la bonification, diminuée des frais de structuration.",
+  r=>mMAD(r.apv.total)+" DH",r=>"valeur totale du montage",1]];
+function renderChain(r){
+  const o=Object.assign({},r); o.p=params();
+  $("chain").innerHTML=CHAIN.map(([n,h,p,v,s,key])=>
+    '<li'+(key?' class="key"':'')+'><span class="s">'+n+'</span>'+
+    '<span><span class="h" style="display:block">'+h+'</span>'+
+    '<span class="p" style="display:block">'+p+'</span></span>'+
+    '<span class="val">'+v(o)+'<small>'+s(o)+'</small></span></li>').join("");
+}
+
+// ---- diagramme en tornade ---------------------------------------------
+const TORN=[
+ ["Prix de l’électricité","choct",0.30,-0.20,"du prix de l’électricité"],
+ ["Production","chocp",0.20,-0.10,"de la production"],
+ ["CAPEX","chocc",-0.10,0.25,"du CAPEX"],
+ ["Taux d’intérêt","choci",-0.0100,0.0300,"du taux d’intérêt"],
+ ["O&M","chocom",-0.20,0.50,"des charges d’exploitation"]];
+function drawTornado(p,sc,base){
+  // mesure : VAN actionnaire — la seule qui reagit aux cinq variables,
+  // la VAN de projet etant calculee sans dette.
+  const sv=$("ch_torn");clear(sv);
+  const rows=TORN.map(([lbl,key,bad,good,nom])=>{
+    const a=engine(Object.assign({},p,{[key]:(p[key]||0)+bad}),sc).vanAct;
+    const b=engine(Object.assign({},p,{[key]:(p[key]||0)+good}),sc).vanAct;
+    return {lbl,nom,lo:Math.min(a,b),hi:Math.max(a,b),amp:Math.abs(a-b)};})
+    .sort((x,y)=>y.amp-x.amp);
+  const L=132,Rr=70,T=16,B=30,W=640,H=230,iw=W-L-Rr,ih=H-T-B;
+  const lo=Math.min(base,...rows.map(r=>r.lo)),hi=Math.max(base,...rows.map(r=>r.hi));
+  const pad=(hi-lo)*0.08||1,mn=lo-pad,mx=hi+pad;
+  const X=v=>L+(v-mn)/(mx-mn)*iw, bh=Math.min(22,ih/rows.length-8);
+  for(let i=0;i<=4;i++){const v=mn+(mx-mn)*i/4,x=X(v);
+    sv.appendChild(el("line",{x1:x,x2:x,y1:T,y2:T+ih,stroke:"var(--grid)","stroke-width":1}));
+    sv.appendChild(txt(x,H-11,(v/1e6).toFixed(1).replace(".",","),{"text-anchor":"middle"}));}
+  const x0=X(base);
+  rows.forEach((r,i)=>{
+    const y=T+i*ih/rows.length+(ih/rows.length-bh)/2;
+    sv.appendChild(el("rect",{x:Math.min(X(r.lo),x0),y:y,width:Math.abs(x0-X(r.lo)),height:bh,
+      fill:"var(--bad)","fill-opacity":.8,rx:2}));
+    sv.appendChild(el("rect",{x:x0,y:y,width:Math.max(0,X(r.hi)-x0),height:bh,
+      fill:"var(--ok)","fill-opacity":.8,rx:2}));
+    sv.appendChild(txt(L-10,y+bh/2+4,r.lbl,{"text-anchor":"end",fill:"var(--ink)",
+      "font-family":"var(--f-sans)","font-size":"11.5"}));
+    sv.appendChild(txt(L+iw+8,y+bh/2+4,"±"+(r.amp/2e6).toFixed(1).replace(".",","),
+      {"font-size":"10.5"}));});
+  sv.appendChild(el("line",{x1:x0,x2:x0,y1:T-4,y2:T+ih+4,stroke:"var(--ink)","stroke-width":1.5}));
+  sv.appendChild(txt(x0,T-7,"cas de base",{"text-anchor":"middle",fill:"var(--ink-2)","font-size":"10"}));
+  sv.appendChild(txt(L+iw+8,T-7,"amplitude",{"font-size":"9.5"}));
+  sv.appendChild(txt(L-10,T-7,"VAN actionnaire, M DH",{"text-anchor":"end","font-size":"9.5"}));
+  const t=rows[0];
+  $("torntxt").textContent="La VAN dépend d’abord "+t.nom+
+    "\u00a0: à elle seule, cette variable déplace le résultat de "+mMAD(t.amp)+
+    " DH entre ses deux bornes. C’est l’hypothèse à documenter en priorité.";
+}
+
+// ---- matrice des risques -----------------------------------------------
+const RISQUES=[
+ ["Production","Irradiation plus faible, salissure, pannes, dégradation accélérée",
+  "Production, économies, CFADS","Dette dimensionnée sur le P90, garantie de performance de l’EPC, contrat O&M avec disponibilité garantie","EPC et exploitant",2,2],
+ ["Prix de l’énergie","Gel ou baisse du tarif réglementé",
+  "Tarif évité, revenus du PPA","Dimensionnement prudent, choix de l’indexation du PPA","Selon le contrat",2,3],
+ ["Contrepartie","Ralentissement ou défaillance de l’usine, unique client",
+  "Revenus de la SPV","Clause take-or-pay, garantie de la maison mère","Sponsor",1,3],
+ ["Réglementaire","Évolution des règles d’autoproduction ou des frais de réseau",
+  "Excédent, frais de réseau","Dimensionnement sur l’autoconsommation, clause de changement de loi","Projet",2,2],
+ ["Taux","Hausse des taux sur une dette à taux variable",
+  "Intérêts, DSCR","Taux fixe ou couverture, prêt vert bonifié","Emprunteur",2,2],
+ ["Change","Équipements importés payés en devises",
+  "CAPEX","Contrat EPC libellé en dirhams, achat rapproché","EPC",2,1],
+ ["Construction","Retard de chantier, dépassement de budget",
+  "CAPEX, date de mise en service","EPC à prix ferme, pénalités de retard","EPC",2,2],
+ ["Technologique","Panne d’onduleurs, obsolescence",
+  "O&M, CAPEX de remplacement","Provision de renouvellement, garanties constructeur","Propriétaire",3,1]];
+const PROBA=["faible","moyenne","élevée"],GRAV=["limitée","modérée","forte"];
+function renderRisks(){
+  const g=$("riskgrid");let html="";
+  for(let sev=3;sev>=1;sev--){
+    html+='<div class="ax">gravité<br>'+GRAV[sev-1]+"</div>";
+    for(let pr=1;pr<=3;pr++){
+      const here=RISQUES.filter(r=>r[5]===pr&&r[6]===sev);
+      const score=pr*sev;
+      const cls=score>=6?"hot":score>=3?"mid":"cool";
+      html+='<div class="cell '+cls+'">'+here.map(r=>'<span class="r"><b>'+r[0]+"</b></span>").join("")+"</div>";}}
+  html+='<div class="ax"></div>'+PROBA.map(p=>'<div class="ax">probabilité '+p+"</div>").join("");
+  g.innerHTML=html;
+  $("risktab").querySelector("tbody").innerHTML=RISQUES.map(r=>
+    "<tr><td><b>"+r[0]+"</b><br><span style='color:var(--ink-3);font-size:.76rem'>"+r[1]+
+    "</span></td><td>"+r[2]+"</td><td>"+r[3]+"</td><td>"+r[4]+"</td></tr>").join("");
+}
+renderRisks();
+
+// ---- lien profond et clavier -------------------------------------------
+const SLUG={v0:"sommaire",v1:"problematique",v2:"motscles",v3:"hypotheses",
+  v7:"methode",v4:"tableaudebord",v5:"comparaison",v8:"risques",
+  v9:"soutenance",v6:"guide",v10:"methodologie"};
+const UNSLUG=Object.fromEntries(Object.entries(SLUG).map(([k,v])=>[v,k]));
+function syncHash(id){try{history.replaceState(null,"","#"+SLUG[id]);}catch(e){}}
+function fromHash(){const h=(location.hash||"").replace("#","");
+  if(UNSLUG[h]&&$(UNSLUG[h]).hidden)goTo(UNSLUG[h]);}
+window.addEventListener("hashchange",fromHash);
+setTimeout(fromHash,0);
+document.addEventListener("keydown",e=>{
+  if(e.target.matches("input,textarea,select"))return;
+  if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;
+  const i=ORDER.indexOf(ORDER.find(v=>!$(v).hidden));
+  const n=i+(e.key==="ArrowRight"?1:-1);
+  if(n>=0&&n<ORDER.length){goTo(ORDER[n]);}});
+
+// ---- premier rendu, une fois TOUT le script defini --------------------
+render();
+
+</script>
+</body>
+</html>
