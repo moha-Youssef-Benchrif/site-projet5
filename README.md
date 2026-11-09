@@ -48,7 +48,8 @@ ajoutez un script, ajoutez-le **avant** celui-là dans `SCRIPTS` (`build.py`).
 1. Créer `src/NN-nom.html` avec `<section class="view wrap" id="vNN" hidden>`.
 2. L'ajouter à `BODY` dans `build.py`.
 3. Ajouter `vNN` à `VIEWS` (`04-nav.js`) et une entrée à `TOC` (même fichier).
-4. Ajouter un bouton dans la barre de navigation (`src/10-intro.html`).
+4. Ajouter un bouton dans le dock du bas, `nav.tabsnav` (`src/10-intro.html`), et
+   éventuellement une icône dans le rail latéral `nav.rail` (même fichier, même `data-view`).
 5. Ajouter `vNN:"slug"` à `SLUG` (`05-views.js`) pour le lien profond.
 
 ## D'où viennent les chiffres

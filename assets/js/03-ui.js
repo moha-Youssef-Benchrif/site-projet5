@@ -317,6 +317,9 @@ function render(){
     te="Le DSCR tombe à "+dec(r.dscrMin)+"x : le service de la dette n’est plus couvert. Il faut réajuster la structure.";}
   if(stressed)ti=(cls==="ok"?"Résiste au choc":"Choc non absorbé")+" — "+ti.toLowerCase();
   v.className="verdict "+cls;$("vtitle").textContent=ti;$("vtext").textContent=te;
+  // pastille de la barre du haut : le verdict reste visible depuis toutes les sections
+  $("hdrdot").className="dot "+cls;
+  $("hdrtxt").textContent=SCEN[active].name+" · VAN "+mMAD(r.van)+" DH · DSCR min "+dec(r.dscrMin)+"x";
 
   drawDay(r,p);drawCfads(r,cible);drawDscr(r,cible);
   drawSizing(p,sc);drawScissors(p,r);drawMonths(p,r);drawSeuils(p,sc,r);renderTable(p);

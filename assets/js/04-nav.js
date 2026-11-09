@@ -2,16 +2,32 @@
 // ---- navigation entre sections ----------------------------------------
 const VIEWS=["v0","v1","v2","v3","v7","v4","v5","v8","v9","v6","v10"];
 const ORDER=VIEWS;
+// le dock (nav.tabsnav) et le rail lateral partagent data-view et aria-current
+const NAVBTN="nav.tabsnav button, nav.rail button";
 function goTo(id){
   VIEWS.forEach(v=>{$(v).hidden=(v!==id);});
-  document.querySelectorAll("nav.tabsnav button").forEach(x=>
+  document.querySelectorAll(NAVBTN).forEach(x=>
     x.setAttribute("aria-current",x.dataset.view===id?"true":"false"));
+  // sur mobile le dock defile : garder l'onglet actif visible
+  document.querySelector('nav.tabsnav button[aria-current="true"]')
+    ?.scrollIntoView({block:"nearest",inline:"center"});
   window.scrollTo({top:0,behavior:"instant"});
   render();
   if(typeof syncHash==="function")syncHash(id);
 }
-document.querySelectorAll("nav.tabsnav button").forEach(b=>
+document.querySelectorAll(NAVBTN).forEach(b=>
   b.addEventListener("click",()=>goTo(b.dataset.view)));
+$("hdrlive").addEventListener("click",()=>goTo("v4"));
+
+// ---- theme clair / sombre ---------------------------------------------
+// sans choix explicite, le CSS suit prefers-color-scheme ; le bouton force l'inverse
+const html=document.documentElement;
+try{const t=localStorage.getItem("theme"); if(t)html.dataset.theme=t;}catch(e){}
+$("theme").addEventListener("click",()=>{
+  const dark=html.dataset.theme?html.dataset.theme==="dark":
+    matchMedia("(prefers-color-scheme: dark)").matches;
+  html.dataset.theme=dark?"light":"dark";
+  try{localStorage.setItem("theme",html.dataset.theme);}catch(e){}});
 
 // ---- sommaire ----------------------------------------------------------
 const TOC=[

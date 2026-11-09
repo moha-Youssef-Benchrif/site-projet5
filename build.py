@@ -19,13 +19,15 @@ JS_DIR = ROOT / "assets" / "js"
 BODY = ["10-intro.html", "20-chaine.html", "30-dashboard.html", "40-risques.html",
         "50-soutenance.html", "60-guide.html", "70-methodologie.html", "90-footer.html"]
 SCRIPTS = ["01-data.js", "02-engine.js", "03-ui.js", "04-nav.js", "05-views.js"]
+# Outils de developpement : charges dans index.html seulement, jamais dans dist/site.html.
+DEV_SCRIPTS = ["dev-edit.js"]
 
 TITLE = "Montage PV Tanger — Projet 5"
 DESC = ("Financement d'une centrale photovoltaique industrielle en autoconsommation, "
         "region Tanger-Tetouan-Al Hoceima : modele horaire 12x24, trois montages "
         "compares par la methode APV, tableau de bord interactif.")
 FONTS = ("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600"
-         "&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@600&display=swap")
+         "&family=Inter:wght@400;500;600;700&display=swap")
 
 
 def read(p):
@@ -60,7 +62,7 @@ def build(inline, out):
         parts += [read(JS_DIR / f) + "\n" for f in SCRIPTS]
         parts.append("</script>\n")
     else:
-        parts += [f'<script src="assets/js/{f}"></script>\n' for f in SCRIPTS]
+        parts += [f'<script src="assets/js/{f}"></script>\n' for f in SCRIPTS + DEV_SCRIPTS]
     parts.append("</body>\n</html>\n")
     out.parent.mkdir(parents=True, exist_ok=True)
     io.open(out, "w", encoding="utf-8").write("".join(parts))
