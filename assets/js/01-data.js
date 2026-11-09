@@ -86,5 +86,25 @@ const HYPO=[
 ["Profil horaire de production","Modèle solaire 12×24","Hypothese","À remplacer par la sortie horaire de PVGIS","—"],
 ["Profil horaire de consommation","2×8 avec arrêt d'août","Fictif","À reconstituer à partir des factures de l'usine","—"],
 ["Taille et consommation de l'usine","8 GWh/an, 2 500 kVA souscrits","Fictif","Cas d'étude construit par l'équipe","—"],
-["États financiers de l'usine","CA 272 MDH, EBITDA 31 MDH","Fictif","Cas d'étude construit par l'équipe","—"]
+["États financiers de l'usine","CA 272 MDH, EBITDA 31 MDH","Fictif","Cas d'étude construit par l'équipe","—"],
+["Accord du prêt Green Invest pour ce projet","non obtenu : exclu du classement des montages","A verifier","Aucune décision de Tamwilcom ni de la banque à ce stade","—"],
+["Seuils DSCR des agences (PV sous contrat, P90)","plancher 1,20x · cible usuelle 1,30x · confortable 1,40x","A verifier","CA-CIB, Project Bond Focus – Solar (2020) ; Morningstar DBRS, Grand Renewable Solar (06/2026). Sources secondaires citées par le brief d'audit, à revérifier","—"]
 ];
+
+// ---- bandes DSCR : min inclus, max exclu -------------------------------
+// Seuils generiques d'agences (sources secondaires, ligne de HYPO ci-dessus) : ils ne
+// remplacent pas le covenant d'un term sheet reel. {min} et {max} sont remplaces a l'affichage.
+const DSCR_BANDS=[
+ {id:"insuffisant",max:1.00,cls:"bad",label:"Ne couvre pas le service de la dette",
+  phrase:"sous {max}x : le service de la dette n’est pas couvert"},
+ {id:"sousPlancher",min:1.00,max:1.20,cls:"bad",label:"Sous le plancher des agences",
+  phrase:"sous le plancher de {max}x cité par les agences pour du PV sous contrat"},
+ {id:"vigilance",min:1.20,max:1.30,cls:"warn",label:"Zone de vigilance",
+  phrase:"au-dessus du plancher de {min}x cité par les agences pour du PV sous contrat, mais sous la cible usuelle de {max}x"},
+ {id:"conforme",min:1.30,max:1.40,cls:"ok",label:"Conforme aux cibles usuelles",
+  phrase:"au niveau de la cible usuelle de {min}x"},
+ {id:"confortable",min:1.40,cls:"ok",label:"Marge confortable",
+  phrase:"au-dessus de {min}x, niveau associé à une note bbb (high) par Morningstar DBRS"}];
+// ce que mesure le DSCR affiche : a repeter partout ou il apparait
+const DSCR_BASE="production centrale (hypothèse, pas de P90), année 13 incluse";
+const DSCR_BASE_COURT="base centrale, an 13 inclus";

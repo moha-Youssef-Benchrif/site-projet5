@@ -36,7 +36,7 @@ const TOC=[
  ["v2","02","Mots-cl\u00e9s",
   "55 notions en 8 familles, chacune avec sa d\u00e9finition et son r\u00f4le dans le mod\u00e8le. Recherche et filtres."],
  ["v3","03","Hypoth\u00e8ses et sources",
-  "31 lignes class\u00e9es en r\u00e9elles, hypoth\u00e8ses, fictives ou \u00e0 confirmer, avec leur source et leur date."],
+  HYPO.length+" lignes class\u00e9es en r\u00e9elles, hypoth\u00e8ses, fictives ou \u00e0 confirmer, avec leur source et leur date."],
  ["v7","04","La cha\u00eene de calcul",
   "Les douze \u00e9tapes du kWh au dirham, avec les valeurs du mod\u00e8le, les formules et les six erreurs \u00e0 \u00e9viter."],
  ["v4","05","Tableau de bord",
@@ -185,16 +185,19 @@ const CMP=[["CAPEX HT total",r=>mMAD(r.capexHT)+" DH"],["Dette",r=>mMAD(r.dette)
  ["Fonds propres",r=>mMAD(r.fp)+" DH"],["Taux de la dette",r=>pct(r.taux,2)],
  ["VAN du projet",r=>mMAD(r.van)+" DH"],["TRI du projet",r=>pct(r.tri,2)],
  ["VAN actionnaire",r=>mMAD(r.vanAct)+" DH"],["TRI actionnaire",r=>pct(r.triAct,2)],
- ["DSCR minimum",r=>dec(r.dscrMin)+"x"],["DSCR hors remplacement",r=>dec(r.dscrSansRempl)+"x"],
+ ["DSCR min ("+DSCR_BASE_COURT+")",r=>r.dette>0?dec(r.dscrMin)+"x":"—"],
+ ["DSCR hors remplacement",r=>r.dette>0?dec(r.dscrSansRempl)+"x":"—"],
  ["LCOE",r=>dec(r.lcoe,3)+" DH"],["Payback actualisé",r=>r.payback+" ans"],
- ["APV du montage",r=>mMAD(r.apv.total)+" DH"]];
+ ["APV du montage",r=>mMAD(r.apv.total)+" DH"],
+ ["APV hors aide non accordée",(r,h)=>mMAD(h.apv.total)+" DH"]];
+const RANG="APV hors aide non accordée";   // la seule ligne qui classe les montages
 function renderCompare(p){
-  const res=SCEN.map(sc=>engine(p,sc));
-  const best=res.reduce((b,r,i)=>r.apv.total>res[b].apv.total?i:b,0);
+  const res=SCEN.map(sc=>engine(p,sc)), hors=SCEN.map(sc=>engine(p,sansAide(sc)));
+  const best=classement(p)[0].i;
   $("cmptab").querySelector("tbody").innerHTML=CMP.map(([lbl,fn],i)=>
-    "<tr"+(lbl.startsWith("APV")?' class="best"':"")+"><td>"+lbl+"</td>"+
-    res.map((r,j)=>"<td"+(lbl.startsWith("APV")&&j===best?' style="color:var(--accent)"':"")+
-      ">"+fn(r)+"</td>").join("")+"</tr>").join("");
+    "<tr"+(lbl===RANG?' class="best"':"")+"><td>"+lbl+"</td>"+
+    res.map((r,j)=>"<td"+(lbl===RANG&&j===best?' style="color:var(--accent)"':"")+
+      ">"+fn(r,hors[j])+"</td>").join("")+"</tr>").join("");
 }
 $("copy").addEventListener("click",()=>{
   const grab=id=>[...$(id).querySelectorAll("tr")].map(tr=>

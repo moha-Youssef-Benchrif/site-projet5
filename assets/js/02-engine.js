@@ -4,7 +4,8 @@ const CONS=[[0.00161865,0.00161865,0.00161865,0.00161865,0.00161865,0.00161865,0
 const SCEN=[
  {id:1,name:"A · Corporate",short:"A",quotite:.70,taux:.0465,mat:10,diff:1,frais:.005,struct:0,dsraM:0,prime:0},
  {id:2,name:"B · SPV",short:"B",quotite:.75,taux:.0500,mat:15,diff:1,frais:.015,struct:400000,dsraM:6,prime:0},
- {id:3,name:"C · Prêt vert",short:"C",quotite:.75,taux:.0350,mat:12,diff:1,frais:.010,struct:150000,dsraM:6,prime:0}];
+ {id:3,name:"C · Prêt vert",short:"C",quotite:.75,taux:.0350,mat:12,diff:1,frais:.010,struct:150000,dsraM:6,prime:0,
+  aide:{nom:"Tamwilcom Green Invest",accordee:false}}];
 const N=25, IS=.20, R=.07, KE=.02939+.90*.065, TAUX_MARCHE=.0465, PLAFOND=.20,
       TURD=.0607, RACHAT_P=.21, RACHAT_HP=.18, DUREE_AMORT=20, AN_REMPL=13,
       OM=.015, ASSUR=.004, IDX_OM=.02, IDX_TARIF=.02, PERTE1=.015, DEGR=.005,
@@ -86,6 +87,17 @@ function engine(p,sc){
     apv:{base:van,bouclier,bonif:bonifV,prime:sc.prime,frais:-(frais+sc.struct),
          total:van+bouclier+bonifV+sc.prime-(frais+sc.struct)},y};
 }
+// bande DSCR de x (DSCR_BANDS dans 01-data.js) ; null s'il n'y a pas de dette
+function dscrBand(x){
+  if(x===null||!isFinite(x))return null;
+  return DSCR_BANDS.find(b=>(b.min===undefined||x>=b.min)&&(b.max===undefined||x<b.max));}
+// une aide non accordee ne compte pas : le montage est reevalue au taux de marche
+function sansAide(sc){
+  return sc.aide&&!sc.aide.accordee?Object.assign({},sc,{taux:TAUX_MARCHE,aide:null}):sc;}
+// classement des montages sur l'APV hors aide non accordee, du meilleur au moins bon
+function classement(p){
+  return SCEN.map((sc,i)=>({i:i,apv:engine(p,sansAide(sc)).apv.total}))
+    .sort((a,b)=>b.apv-a.apv);}
 function irr(f){let lo=-0.9,hi=2,fn=r=>f.reduce((s,v,t)=>s+v/Math.pow(1+r,t),0);
   if(fn(lo)*fn(hi)>0)return 0;
   for(let i=0;i<120;i++){const m=(lo+hi)/2;(fn(lo)*fn(m)<=0)?hi=m:lo=m;}return (lo+hi)/2;}

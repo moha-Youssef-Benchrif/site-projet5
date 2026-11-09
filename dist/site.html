@@ -748,8 +748,9 @@ table.txt th{font-family:var(--f-mono)}
           <input type="range" id="chocc" min="0" max="40" step="1" value="0"></div>
         <div class="ctl"><div class="row"><label for="choci">Hausse des taux</label><output id="o_choci"></output></div>
           <input type="range" id="choci" min="0" max="400" step="25" value="0"></div>
-        <p class="hint">Choc de l&rsquo;&eacute;preuve finale. Le verdict en haut de section se recalcule
-          imm&eacute;diatement.</p>
+        <p class="hint">Choc de l&rsquo;&eacute;preuve finale. Choc imposé&nbsp;: une simulation
+          r&eacute;versible, pas une pr&eacute;vision&nbsp;; les hypoth&egrave;ses de base ne sont pas modifi&eacute;es.
+          Remettez les curseurs &agrave; z&eacute;ro pour revenir au cas de base.</p>
       </div>
 
       <div class="panel">
@@ -883,6 +884,7 @@ table.txt th{font-family:var(--f-mono)}
   </div>
   <p class="hint" style="max-width:68ch">Les colonnes appliquent les conditions de financement propres
     &agrave; chaque montage, avec les hypoth&egrave;ses projet et les chocs en cours dans le tableau de bord.</p>
+  <p class="hint" id="aidenote" style="max-width:68ch"></p>
 </section>
 
 
@@ -945,11 +947,13 @@ table.txt th{font-family:var(--f-mono)}
     <h2 class="sec">Soutenance</h2>
     <p class="lead">Vingt minutes, treize diapositives, une minute de marge. Le découpage ci-dessous
       est minuté&nbsp;: à chaque repère, vous devez être sur la diapositive indiquée. Suivent les six
-      questions que le jury posera presque certainement, avec la réponse en une phrase.</p></div>
+      questions que le jury posera presque certainement, avec la réponse en une phrase.
+      Les chiffres de cette page sont recalculés par le modèle sur le cas de base (hypothèses en cours,
+      sans choc)&nbsp;; un montage qui suppose une aide non accordée est classé hors aide.</p></div>
 
-  <p class="quest"><b>Phrase d’ouverture.</b> « Le site paie son électricité 0,838 dirham le kilowattheure
-    hors taxe&nbsp;; nous pouvons la produire à 0,628. Toute la question est de savoir qui porte le risque
-    de cet écart sur vingt-cinq ans — et notre réponse est le montage corporate adossé à un prêt vert. »
+  <p class="quest"><b>Phrase d’ouverture.</b> « Le site paie son électricité <span data-sout="tarif"></span> dirham le kilowattheure
+    hors taxe&nbsp;; nous pouvons la produire à <span data-sout="lcoe"></span>. Toute la question est de savoir qui porte le risque
+    de cet écart sur vingt-cinq ans — et notre réponse est <span data-sout="reco"></span>. »
     Annoncez la conclusion dès la première minute&nbsp;: un jury suit mieux une démonstration dont il
     connaît l’issue.</p>
 
@@ -959,7 +963,7 @@ table.txt th{font-family:var(--f-mono)}
     <li><span class="w">00:30</span><div><p class="h">2 · La question</p>
       <p class="p">Vous lisez la problématique, puis vous donnez la réponse et les trois sous-questions qui structurent l’exposé&nbsp;: valeur, véhicule, bancabilité.</p></div></li>
     <li><span class="w">02:00</span><div><p class="h">3 · Le point de départ</p>
-      <p class="p">8 000 MWh, 6,7 M DH de facture, 0,838 DH le kWh. Le renversement à poser ici&nbsp;: ce n’est pas le plafond réglementaire de 20 % qui contraint le projet, c’est la courbe de charge.</p></div></li>
+      <p class="p"><span data-sout="conso"></span>, <span data-sout="facture"></span> de facture, <span data-sout="tarif"></span> DH le kWh. Le renversement à poser ici&nbsp;: ce n’est pas le plafond réglementaire de 20 % qui contraint le projet, c’est la courbe de charge.</p></div></li>
     <li><span class="w">03:30</span><div><p class="h">4 · Les sept hypothèses</p>
       <p class="p">Ne lisez pas le tableau. Dites que sept hypothèses portent tout, que deux sont réellement structurantes, et annoncez qu’elles seront testées devant le jury.</p></div></li>
     <li><span class="w">06:00</span><div><p class="h">5 · La chaîne de calcul</p>
@@ -967,15 +971,15 @@ table.txt th{font-family:var(--f-mono)}
     <li><span class="w">07:30</span><div><p class="h">6 · Le croisement horaire</p>
       <p class="p">La diapositive à défendre le plus longuement. Juin&nbsp;: les deux courbes se superposent. Août&nbsp;: l’usine est à l’arrêt et l’écart devient du surplus vendu trois fois moins cher.</p></div></li>
     <li><span class="w">10:00</span><div><p class="h">7 · Le dimensionnement</p>
-      <p class="p">La VAN est une cloche. L’optimum est à 2 300 kWc, nous retenons 2 000 kWc&nbsp;: 4,8 % de valeur abandonnée contre une marge sur la toiture et un covenant plus sûr.</p></div></li>
+      <p class="p">La VAN est une cloche. L’optimum est à <span data-sout="optimum"></span>, nous retenons <span data-sout="kwc"></span>&nbsp;: <span data-sout="abandon"></span> de valeur abandonnée contre une marge sur la toiture et un covenant plus sûr.</p></div></li>
     <li><span class="w">11:30</span><div><p class="h">8 · Les trois montages</p>
-      <p class="p">De gauche à droite, mais annoncez d’emblée que la troisième colonne gagne. Le DSCR de 0,51x du montage B n’est pas une erreur&nbsp;: c’est l’année du remplacement des onduleurs.</p></div></li>
+      <p class="p">De gauche à droite, mais annoncez d’emblée le classement&nbsp;: <span data-sout="classement"></span>. Le DSCR de <span data-sout="dscrB"></span> du montage B n’est pas une erreur&nbsp;: c’est l’année du remplacement des onduleurs.</p></div></li>
     <li><span class="w">13:30</span><div><p class="h">9 · La décomposition APV</p>
-      <p class="p">Le moment académique. La VAN de base est la même partout&nbsp;: 7,747 M DH. Tout l’écart entre les montages vient du financement, et c’est exactement ce que l’APV isole.</p></div></li>
+      <p class="p">Le moment académique. La VAN de base est la même partout&nbsp;: <span data-sout="van"></span>. Tout l’écart entre les montages vient du financement, et c’est exactement ce que l’APV isole.</p></div></li>
     <li><span class="w">15:30</span><div><p class="h">10 · Les sensibilités</p>
       <p class="p">Le prix de l’électricité domine tout, le taux de la dette arrive dernier. Précisez que la tornade est construite sur la VAN actionnaire, et dites pourquoi.</p></div></li>
     <li><span class="w">17:00</span><div><p class="h">11 · Le stress test</p>
-      <p class="p">Production −15 % et tarif −20 % ensemble&nbsp;: seul le montage C reste positif. Puis les deux chiffres de Monte-Carlo, et la formule à retenir&nbsp;: le risque est bancaire, pas économique.</p></div></li>
+      <p class="p"><span data-sout="stress"></span>. Puis les deux chiffres de Monte-Carlo, et la formule à retenir&nbsp;: le risque est bancaire, pas économique.</p></div></li>
     <li><span class="w">18:30</span><div><p class="h">12 · Les risques</p>
       <p class="p">Trois lignes seulement&nbsp;: la ressource, le prix, la continuité d’activité. Le principe&nbsp;: un risque n’est transféré que si la contrepartie peut l’influencer.</p></div></li>
     <li><span class="w">19:15</span><div><p class="h">13 · La recommandation</p>
@@ -987,32 +991,33 @@ table.txt th{font-family:var(--f-mono)}
     <div class="block">
       <h3>« Pourquoi ne pas installer la puissance maximale&nbsp;? »</h3>
       <p class="tnote">Parce que chaque kilowatt-crête supplémentaire produit aux heures où le site consomme
-        déjà tout&nbsp;: son électricité part au réseau à 0,21 DH au lieu d’économiser 0,838 DH. La VAN
-        plafonne vers 2 300 kWc puis décroît, et devient négative à 4 000 kWc.</p>
+        déjà tout&nbsp;: son électricité part au réseau à 0,21 DH au lieu d’économiser <span data-sout="tarif"></span> DH. La VAN
+        plafonne vers <span data-sout="optimum"></span> puis décroît, <span data-sout="negatif"></span>.</p>
     </div>
     <div class="block">
       <h3>« La société de projet est le standard du project finance&nbsp;: pourquoi l’écarter&nbsp;? »</h3>
       <p class="tnote">Parce qu’ici l’acheteur de l’électricité est la maison mère elle-même. La SPV paie
         donc une indépendance qui ne lui sert à rien, et elle la paie deux fois&nbsp;: 150 points de base
         de taux, et 11,25 % de retenue à la source sur les dividendes remontés. S’y ajoute une maturité de
-        quinze ans qui englobe le remplacement des onduleurs de l’année 13&nbsp;: son DSCR y tombe à 0,51x.</p>
+        quinze ans qui englobe le remplacement des onduleurs de l’année 13&nbsp;: son DSCR y tombe à <span data-sout="dscrB"></span>.</p>
     </div>
     <div class="block">
-      <h3>« D’où vient votre tarif de 0,838 DH&nbsp;? »</h3>
+      <h3>« D’où vient votre tarif de <span data-sout="tarif"></span> DH&nbsp;? »</h3>
       <p class="tnote">Des tarifs moyenne tension publiés par le distributeur, qui le sont toutes taxes
         comprises&nbsp;: nous les avons ramenés hors taxe, puis pondérés par les volumes horaires de chaque
         poste — pointe, heures pleines, heures creuses — tirés de la courbe de charge du site.</p>
     </div>
     <div class="block">
-      <h3>« Un DSCR de 1,22x est faible&nbsp;: la banque suivra-t-elle&nbsp;? »</h3>
-      <p class="tnote">Avec le prêt vert il remonte à 1,43x. Le creux n’est pas en fin de prêt mais en
-        <b>année 2</b>, au premier exercice de remboursement complet&nbsp;; nous demandons soit un
+      <h3>« Un DSCR de <span data-sout="dscrA"></span> est faible&nbsp;: la banque suivra-t-elle&nbsp;? »</h3>
+      <p class="tnote">Avec le prêt vert, s’il est accordé, il remonte à <span data-sout="dscrC"></span>
+        (<span data-sout="dscrCsans"></span> sans l’aide). Le creux n’est pas en fin de prêt mais en
+        <b data-sout="anA"></b>, au premier exercice de remboursement complet&nbsp;; nous demandons soit un
         covenant à 1,15x, soit une annuité allégée en années 2 et 3. C’est une négociation bancaire,
         pas un défaut du projet.</p>
     </div>
     <div class="block">
       <h3>« Et si le tarif réseau baisse&nbsp;? »</h3>
-      <p class="tnote">Le seuil est calculé&nbsp;: 0,6056 DH le kWh, soit une baisse de 28,1 %. En dessous,
+      <p class="tnote">Le seuil est calculé&nbsp;: <span data-sout="seuilT"></span> le kWh, soit une baisse de <span data-sout="seuilP"></span>. En dessous,
         le projet détruit de la valeur. Ce risque ne se couvre pas au Maroc&nbsp;: il se mesure, et nous
         l’avons mesuré.</p>
     </div>
@@ -1392,8 +1397,28 @@ const HYPO=[
 ["Profil horaire de production","Modèle solaire 12×24","Hypothese","À remplacer par la sortie horaire de PVGIS","—"],
 ["Profil horaire de consommation","2×8 avec arrêt d'août","Fictif","À reconstituer à partir des factures de l'usine","—"],
 ["Taille et consommation de l'usine","8 GWh/an, 2 500 kVA souscrits","Fictif","Cas d'étude construit par l'équipe","—"],
-["États financiers de l'usine","CA 272 MDH, EBITDA 31 MDH","Fictif","Cas d'étude construit par l'équipe","—"]
+["États financiers de l'usine","CA 272 MDH, EBITDA 31 MDH","Fictif","Cas d'étude construit par l'équipe","—"],
+["Accord du prêt Green Invest pour ce projet","non obtenu : exclu du classement des montages","A verifier","Aucune décision de Tamwilcom ni de la banque à ce stade","—"],
+["Seuils DSCR des agences (PV sous contrat, P90)","plancher 1,20x · cible usuelle 1,30x · confortable 1,40x","A verifier","CA-CIB, Project Bond Focus – Solar (2020) ; Morningstar DBRS, Grand Renewable Solar (06/2026). Sources secondaires citées par le brief d'audit, à revérifier","—"]
 ];
+
+// ---- bandes DSCR : min inclus, max exclu -------------------------------
+// Seuils generiques d'agences (sources secondaires, ligne de HYPO ci-dessus) : ils ne
+// remplacent pas le covenant d'un term sheet reel. {min} et {max} sont remplaces a l'affichage.
+const DSCR_BANDS=[
+ {id:"insuffisant",max:1.00,cls:"bad",label:"Ne couvre pas le service de la dette",
+  phrase:"sous {max}x : le service de la dette n’est pas couvert"},
+ {id:"sousPlancher",min:1.00,max:1.20,cls:"bad",label:"Sous le plancher des agences",
+  phrase:"sous le plancher de {max}x cité par les agences pour du PV sous contrat"},
+ {id:"vigilance",min:1.20,max:1.30,cls:"warn",label:"Zone de vigilance",
+  phrase:"au-dessus du plancher de {min}x cité par les agences pour du PV sous contrat, mais sous la cible usuelle de {max}x"},
+ {id:"conforme",min:1.30,max:1.40,cls:"ok",label:"Conforme aux cibles usuelles",
+  phrase:"au niveau de la cible usuelle de {min}x"},
+ {id:"confortable",min:1.40,cls:"ok",label:"Marge confortable",
+  phrase:"au-dessus de {min}x, niveau associé à une note bbb (high) par Morningstar DBRS"}];
+// ce que mesure le DSCR affiche : a repeter partout ou il apparait
+const DSCR_BASE="production centrale (hypothèse, pas de P90), année 13 incluse";
+const DSCR_BASE_COURT="base centrale, an 13 inclus";
 
 
 const PROD=[[0,0,0,0,0,0,0,0.00135488,0.00433041,0.00687088,0.00872106,0.00969508,0.00969508,0.00872106,0.00687088,0.00433041,0.00135488,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0.00237777,0.00493038,0.00706324,0.00859477,0.00939458,0.00939458,0.00859477,0.00706324,0.00493038,0.00237777,0,0,0,0,0,0,0],[0,0,0,0,0,0,0.00110487,0.0039002,0.00641921,0.00848341,0.00994657,0.010705,0.010705,0.00994657,0.00848341,0.00641921,0.0039002,0.00110487,0,0,0,0,0,0],[0,0,0,0,0,0,0.00254907,0.005063,0.00727879,0.00906596,0.0103193,0.010965,0.010965,0.0103193,0.00906596,0.00727879,0.005063,0.00254907,0,0,0,0,0,0],[0,0,0,0,0,0.00114851,0.00366584,0.00599648,0.00802172,0.00963843,0.0107643,0.0113419,0.0113419,0.0107643,0.00963843,0.00802172,0.00599648,0.00366584,0.00114851,0,0,0,0,0],[0,0,0,0,0,0.00177356,0.00425552,0.00653527,0.0085045,0.0100696,0.0111563,0.0117128,0.0117128,0.0111563,0.0100696,0.0085045,0.00653527,0.00425552,0.00177356,0,0,0,0,0],[0,0,0,0,0,0.00152883,0.00408936,0.00644945,0.0084934,0.010121,0.0112526,0.0118326,0.0118326,0.0112526,0.010121,0.0084934,0.00644945,0.00408936,0.00152883,0,0,0,0,0],[0,0,0,0,0,0.00044841,0.00318682,0.00574885,0.0079927,0.00979418,0.0110536,0.0117012,0.0117012,0.0110536,0.00979418,0.0079927,0.00574885,0.00318682,0.00044841,0,0,0,0,0],[0,0,0,0,0,0,0.00177363,0.004584,0.00709272,0.0091347,0.0105756,0.0113205,0.0113205,0.0105756,0.0091347,0.00709272,0.004584,0.00177363,0,0,0,0,0,0],[0,0,0,0,0,0,0.00010187,0.00308832,0.00582758,0.00810041,0.00972488,0.010571,0.010571,0.00972488,0.00810041,0.00582758,0.00308832,0.00010187,0,0,0,0,0,0],[0,0,0,0,0,0,0,0.00166551,0.0045485,0.00699456,0.00876872,0.00970056,0.00970056,0.00876872,0.00699456,0.0045485,0.00166551,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0.00095629,0.00392178,0.00647279,0.00833972,0.00932527,0.00932527,0.00833972,0.00647279,0.00392178,0.00095629,0,0,0,0,0,0,0]];
@@ -1401,7 +1426,8 @@ const CONS=[[0.00161865,0.00161865,0.00161865,0.00161865,0.00161865,0.00161865,0
 const SCEN=[
  {id:1,name:"A · Corporate",short:"A",quotite:.70,taux:.0465,mat:10,diff:1,frais:.005,struct:0,dsraM:0,prime:0},
  {id:2,name:"B · SPV",short:"B",quotite:.75,taux:.0500,mat:15,diff:1,frais:.015,struct:400000,dsraM:6,prime:0},
- {id:3,name:"C · Prêt vert",short:"C",quotite:.75,taux:.0350,mat:12,diff:1,frais:.010,struct:150000,dsraM:6,prime:0}];
+ {id:3,name:"C · Prêt vert",short:"C",quotite:.75,taux:.0350,mat:12,diff:1,frais:.010,struct:150000,dsraM:6,prime:0,
+  aide:{nom:"Tamwilcom Green Invest",accordee:false}}];
 const N=25, IS=.20, R=.07, KE=.02939+.90*.065, TAUX_MARCHE=.0465, PLAFOND=.20,
       TURD=.0607, RACHAT_P=.21, RACHAT_HP=.18, DUREE_AMORT=20, AN_REMPL=13,
       OM=.015, ASSUR=.004, IDX_OM=.02, IDX_TARIF=.02, PERTE1=.015, DEGR=.005,
@@ -1483,6 +1509,17 @@ function engine(p,sc){
     apv:{base:van,bouclier,bonif:bonifV,prime:sc.prime,frais:-(frais+sc.struct),
          total:van+bouclier+bonifV+sc.prime-(frais+sc.struct)},y};
 }
+// bande DSCR de x (DSCR_BANDS dans 01-data.js) ; null s'il n'y a pas de dette
+function dscrBand(x){
+  if(x===null||!isFinite(x))return null;
+  return DSCR_BANDS.find(b=>(b.min===undefined||x>=b.min)&&(b.max===undefined||x<b.max));}
+// une aide non accordee ne compte pas : le montage est reevalue au taux de marche
+function sansAide(sc){
+  return sc.aide&&!sc.aide.accordee?Object.assign({},sc,{taux:TAUX_MARCHE,aide:null}):sc;}
+// classement des montages sur l'APV hors aide non accordee, du meilleur au moins bon
+function classement(p){
+  return SCEN.map((sc,i)=>({i:i,apv:engine(p,sansAide(sc)).apv.total}))
+    .sort((a,b)=>b.apv-a.apv);}
 function irr(f){let lo=-0.9,hi=2,fn=r=>f.reduce((s,v,t)=>s+v/Math.pow(1+r,t),0);
   if(fn(lo)*fn(hi)>0)return 0;
   for(let i=0;i<120;i++){const m=(lo+hi)/2;(fn(lo)*fn(m)<=0)?hi=m:lo=m;}return (lo+hi)/2;}
@@ -1494,6 +1531,9 @@ const mad=v=>nf.format(Math.round(v))+" DH";
 const mMAD=v=>(v/1e6).toFixed(2).replace(".",",")+" M";
 const pct=(v,d=1)=>(v*100).toFixed(d).replace(".",",")+" %";
 const dec=(v,d=2)=>v.toFixed(d).replace(".",",");
+// phrase d'une bande DSCR, bornes reprises de DSCR_BANDS (jamais recopiees a la main)
+const bandPhrase=b=>b.phrase.replace("{min}",dec(b.min||0)).replace("{max}",dec(b.max||0));
+const KCLS={ok:"pos",warn:"mid",bad:"neg"};
 
 let active=0;
 function params(){return{
@@ -1599,20 +1639,26 @@ function drawDscr(res,cible){
 function renderTable(p){
   const rows=[["VAN de base","base"],["Bouclier fiscal sur intérêts","bouclier"],
     ["Bonification de taux","bonif"],["Primes et subventions","prime"],
-    ["Frais et structuration","frais"],["APV du montage","total"]];
+    ["Frais et structuration","frais"],["APV du montage","total"],
+    ["APV hors aide non accordée","horsAide"]];
   const res=SCEN.map(sc=>engine(p,sc));
-  const best=res.reduce((b,r,i)=>r.apv.total>res[b].apv.total?i:b,0);
+  const hors=SCEN.map(sc=>engine(p,sansAide(sc)).apv.total);
+  const best=classement(p)[0].i;
   const tb=$("apvtab").querySelector("tbody");tb.innerHTML="";
   rows.forEach(([lbl,key],ri)=>{
     const tr=document.createElement("tr");
     const td=document.createElement("td");td.textContent=lbl;tr.appendChild(td);
     res.forEach((r,i)=>{const c=document.createElement("td");
-      const v=r.apv[key];
+      const v=key==="horsAide"?hors[i]:r.apv[key];
       c.textContent=(v===0&&key==="prime")?"—":mMAD(v);
-      if(key==="total"&&i===best)c.style.color="var(--accent)";
+      if(key==="horsAide"&&i===best)c.style.color="var(--accent)";
       tr.appendChild(c);});
-    if(key==="total")tr.className="best";
+    if(key==="horsAide")tr.className="best";
     tb.appendChild(tr);});
+  const aides=SCEN.map((sc,i)=>sc.aide&&!sc.aide.accordee?sc.short+" suppose le prêt « "+sc.aide.nom+
+    " », non accordé : sa bonification ("+mMAD(res[i].apv.bonif)+" DH) n’entre pas dans le classement,"+
+    " le montage y est réévalué au taux de marché de "+pct(TAUX_MARCHE,2)+".":"").filter(Boolean);
+  $("aidenote").textContent=aides.join(" ")+" Meilleur montage hors aide : "+SCEN[best].name+".";
 }
 
 
@@ -1783,37 +1829,48 @@ function render(){
   labels();
   const p=params(), sc=liveScen(), cible=+$("dscrc").value/100;
   const r=engine(p,sc);
+  const bd=dscrBand(r.dette>0?r.dscrMin:null);
+  const aideNon=sc.aide&&!sc.aide.accordee;
   const k=[
    ["VAN du projet",mMAD(r.van)+" DH",r.van>0?"pos":"neg","actualisée à 7 %"],
    ["TRI du projet",pct(r.tri),r.tri>R?"pos":"neg","sans dette, après impôt"],
-   ["DSCR minimum",dec(r.dscrMin)+"x",r.dscrMin>=cible?"pos":(r.dscrMin>=1?"mid":"neg"),
-     "hors remplacement : "+dec(r.dscrSansRempl)+"x"],
+   ["DSCR min · "+DSCR_BASE_COURT,bd?dec(r.dscrMin)+"x":"—",bd?KCLS[bd.cls]:"",
+     bd?bd.label+" · hors remplacement : "+dec(r.dscrSansRempl)+"x":"sans dette, pas de DSCR"],
    ["LCOE",dec(r.lcoe,3)+" DH",r.lcoe<r.tarifMoyen?"pos":"neg",
      "tarif évité : "+dec(r.tarifMoyen,3)+" DH"],
    ["Autoconsommation",pct(r.tauxAuto),"","couvre "+pct(r.couverture)+" des besoins"],
    ["TRI actionnaire",pct(r.triAct),r.triAct>KE?"pos":"neg","fonds propres : "+mMAD(r.fp)+" DH"],
-   ["APV du montage",mMAD(r.apv.total)+" DH",r.apv.total>0?"pos":"neg","valeur totale créée"],
+   ["APV du montage",mMAD(r.apv.total)+" DH",r.apv.total>0?"pos":"neg",
+     aideNon?"dont "+mMAD(r.apv.bonif)+" DH d’aide non accordée":"valeur totale créée"],
    ["Payback actualisé",r.payback+" ans","","sur 25 ans de durée de vie"]];
   $("kpis").innerHTML=k.map(([a,b,c,d])=>
     '<div class="kpi"><div class="k">'+a+'</div><div class="v '+c+'">'+b+'</div><div class="n">'+d+'</div></div>').join("");
 
   const v=$("verdict"),stressed=p.chocp||p.choct||p.chocc||p.choci;
+  // le verdict suit les bandes sourcees de DSCR_BANDS ; le covenant saisi est rappele a part
   let cls,ti,te;
-  if(r.dscrMin>=cible){cls="ok";ti="Montage soutenable";
-    te="Le DSCR minimum de "+dec(r.dscrMin)+"x tient le covenant de "+dec(cible)+"x, marge de "+dec(r.dscrMin-cible)+"x.";}
-  else if(r.dscrMin>=1){cls="warn";ti="Montage sous tension";
-    te="Le DSCR descend à "+dec(r.dscrMin)+"x : la dette reste payée mais le covenant de "+dec(cible)+"x est rompu. Allonger la maturité ou baisser la quotité.";}
-  else {cls="bad";ti="Montage non soutenable";
-    te="Le DSCR tombe à "+dec(r.dscrMin)+"x : le service de la dette n’est plus couvert. Il faut réajuster la structure.";}
-  if(stressed)ti=(cls==="ok"?"Résiste au choc":"Choc non absorbé")+" — "+ti.toLowerCase();
+  if(!bd){cls="ok";ti="Sans dette";te="Aucun service de la dette : le DSCR ne s’applique pas.";}
+  else{
+    const cov="Covenant saisi de "+dec(cible)+"x "+(r.dscrMin>=cible?"respecté":"rompu")+".";
+    cls=bd.cls;ti=bd.label;
+    te="DSCR min de "+dec(r.dscrMin)+"x ("+DSCR_BASE+") : "+bandPhrase(bd)+". "+cov+
+      " Les prêteurs testent généralement la couverture au P90.";
+    if(stressed){
+      const rb=engine(Object.assign({},p,{chocp:0,choct:0,chocc:0,choci:0}),sc);
+      ti="Choc imposé — "+bd.label.toLowerCase();
+      te="Sous choc imposé, le DSCR min passe de "+dec(rb.dscrMin)+"x à "+dec(r.dscrMin)+"x ("+
+        DSCR_BASE_COURT+") : "+bandPhrase(bd)+". "+cov+" Simulation réversible, pas une prévision.";}
+  }
   v.className="verdict "+cls;$("vtitle").textContent=ti;$("vtext").textContent=te;
   // pastille de la barre du haut : le verdict reste visible depuis toutes les sections
   $("hdrdot").className="dot "+cls;
-  $("hdrtxt").textContent=SCEN[active].name+" · VAN "+mMAD(r.van)+" DH · DSCR min "+dec(r.dscrMin)+"x";
+  $("hdrtxt").textContent=SCEN[active].name+" · VAN "+mMAD(r.van)+" DH · DSCR min "+
+    (bd?dec(r.dscrMin)+"x, "+bd.label.toLowerCase():"—");
 
   drawDay(r,p);drawCfads(r,cible);drawDscr(r,cible);
   drawSizing(p,sc);drawScissors(p,r);drawMonths(p,r);drawSeuils(p,sc,r);renderTable(p);
   drawHeat(p,r);renderCompare(p);renderCover(r);renderChain(r);drawTornado(p,sc,r.vanAct);lastRes=r;
+  if(!$("v9").hidden)renderSoutenance();   // couteux (balayage, dichotomie) : seulement si visible
   if(mcDone){$('mcstats').innerHTML='';clear($('ch_mc'));
     $('mcrun').textContent='Relancer la simulation';mcDone=false;}
 }
@@ -1865,7 +1922,7 @@ const TOC=[
  ["v2","02","Mots-cl\u00e9s",
   "55 notions en 8 familles, chacune avec sa d\u00e9finition et son r\u00f4le dans le mod\u00e8le. Recherche et filtres."],
  ["v3","03","Hypoth\u00e8ses et sources",
-  "31 lignes class\u00e9es en r\u00e9elles, hypoth\u00e8ses, fictives ou \u00e0 confirmer, avec leur source et leur date."],
+  HYPO.length+" lignes class\u00e9es en r\u00e9elles, hypoth\u00e8ses, fictives ou \u00e0 confirmer, avec leur source et leur date."],
  ["v7","04","La cha\u00eene de calcul",
   "Les douze \u00e9tapes du kWh au dirham, avec les valeurs du mod\u00e8le, les formules et les six erreurs \u00e0 \u00e9viter."],
  ["v4","05","Tableau de bord",
@@ -2014,16 +2071,19 @@ const CMP=[["CAPEX HT total",r=>mMAD(r.capexHT)+" DH"],["Dette",r=>mMAD(r.dette)
  ["Fonds propres",r=>mMAD(r.fp)+" DH"],["Taux de la dette",r=>pct(r.taux,2)],
  ["VAN du projet",r=>mMAD(r.van)+" DH"],["TRI du projet",r=>pct(r.tri,2)],
  ["VAN actionnaire",r=>mMAD(r.vanAct)+" DH"],["TRI actionnaire",r=>pct(r.triAct,2)],
- ["DSCR minimum",r=>dec(r.dscrMin)+"x"],["DSCR hors remplacement",r=>dec(r.dscrSansRempl)+"x"],
+ ["DSCR min ("+DSCR_BASE_COURT+")",r=>r.dette>0?dec(r.dscrMin)+"x":"—"],
+ ["DSCR hors remplacement",r=>r.dette>0?dec(r.dscrSansRempl)+"x":"—"],
  ["LCOE",r=>dec(r.lcoe,3)+" DH"],["Payback actualisé",r=>r.payback+" ans"],
- ["APV du montage",r=>mMAD(r.apv.total)+" DH"]];
+ ["APV du montage",r=>mMAD(r.apv.total)+" DH"],
+ ["APV hors aide non accordée",(r,h)=>mMAD(h.apv.total)+" DH"]];
+const RANG="APV hors aide non accordée";   // la seule ligne qui classe les montages
 function renderCompare(p){
-  const res=SCEN.map(sc=>engine(p,sc));
-  const best=res.reduce((b,r,i)=>r.apv.total>res[b].apv.total?i:b,0);
+  const res=SCEN.map(sc=>engine(p,sc)), hors=SCEN.map(sc=>engine(p,sansAide(sc)));
+  const best=classement(p)[0].i;
   $("cmptab").querySelector("tbody").innerHTML=CMP.map(([lbl,fn],i)=>
-    "<tr"+(lbl.startsWith("APV")?' class="best"':"")+"><td>"+lbl+"</td>"+
-    res.map((r,j)=>"<td"+(lbl.startsWith("APV")&&j===best?' style="color:var(--accent)"':"")+
-      ">"+fn(r)+"</td>").join("")+"</tr>").join("");
+    "<tr"+(lbl===RANG?' class="best"':"")+"><td>"+lbl+"</td>"+
+    res.map((r,j)=>"<td"+(lbl===RANG&&j===best?' style="color:var(--accent)"':"")+
+      ">"+fn(r,hors[j])+"</td>").join("")+"</tr>").join("");
 }
 $("copy").addEventListener("click",()=>{
   const grab=id=>[...$(id).querySelectorAll("tr")].map(tr=>
@@ -2056,7 +2116,8 @@ const CHAIN=[
  ["08","Service de la dette","Annuité constante après le différé, sur la quotité et la maturité du scénario actif.",
   r=>mMAD(r.annuite)+" DH",r=>"par an, dette de "+mMAD(r.dette)+" DH",0],
  ["09","DSCR minimum","Le rapport des deux, pris à son point le plus bas sur la durée du prêt. C’est le chiffre de la banque.",
-  r=>dec(r.dscrMin)+"x",r=>"hors remplacement : "+dec(r.dscrSansRempl)+"x",1],
+  r=>r.dette>0?dec(r.dscrMin)+"x":"—",
+  r=>r.dette>0?DSCR_BASE_COURT+" · hors remplacement : "+dec(r.dscrSansRempl)+"x":"sans dette",1],
  ["10","Flux de projet","EBITDA moins l’impôt théorique sans dette, moins l’investissement initial.",
   r=>mMAD(r.van)+" DH",r=>"VAN actualisée à 7 %",0],
  ["11","Flux actionnaire","Les CFADS après service de la dette, moins l’apport en fonds propres de l’année 0.",
@@ -2168,6 +2229,50 @@ document.addEventListener("keydown",e=>{
   const i=ORDER.indexOf(ORDER.find(v=>!$(v).hidden));
   const n=i+(e.key==="ArrowRight"?1:-1);
   if(n>=0&&n<ORDER.length){goTo(ORDER[n]);}});
+
+// ---- soutenance : chiffres recalcules par le moteur ----------------------
+// Cas de base : hypotheses courantes, sans choc, conditions de dette de chaque montage.
+// Un montage dont l'aide n'est pas accordee est classe hors aide (sansAide, classement).
+function renderSoutenance(){
+  const p=Object.assign(params(),{chocp:0,choct:0,chocc:0,choci:0});
+  const res=SCEN.map(sc=>engine(p,sc)), hors=SCEN.map(sc=>engine(p,sansAide(sc)));
+  const A=res[0], rang=classement(p), best=rang[0].i;
+  const nom=i=>SCEN[i].short, M=v=>mMAD(v)+" DH";
+  const aide=SCEN.findIndex(sc=>sc.aide&&!sc.aide.accordee);
+  // dimensionnement : balayage de la puissance, montage A
+  let opt=[0,-1e18],neg=null;
+  for(let k=500;k<=4000;k+=100){const v=engine(Object.assign({},p,{kwc:k}),SCEN[0]).van;
+    if(v>opt[1])opt=[k,v]; if(v<0&&neg===null)neg=k;}
+  // annee du DSCR minimum du montage A
+  let anA=0,mn=Infinity; A.y.dscr.forEach((v,t)=>{if(v!==null&&v<mn){mn=v;anA=t;}});
+  // stress test de la soutenance : production -15 % et tarif -20 % ensemble
+  const st=Object.assign({},p,{chocp:.15,choct:.20});
+  const sH=SCEN.map(sc=>engine(st,sansAide(sc)).vanAct);
+  const pos=sH.map((v,i)=>v>0?nom(i):null).filter(Boolean);
+  const bestS=sH.reduce((b,v,i)=>v>sH[b]?i:b,0);
+  let stress="Production −15 % et tarif −20 % ensemble : hors aide, "+(pos.length?
+    pos.join(" et ")+(pos.length>1?" gardent":" garde")+" une VAN actionnaire positive":
+    "aucun montage ne garde une VAN actionnaire positive (le moins touché : "+nom(bestS)+", "+M(sH[bestS])+")");
+  if(aide>=0){const vA=engine(st,SCEN[aide]).vanAct;
+    stress+=" ; avec le prêt vert, s’il est accordé, "+nom(aide)+" serait à "+(vA>0?"+":"")+M(vA);}
+  const tp=seuil(p,SCEN[0],"tarif",0.15,p.tarif,false);
+  const reco="le montage "+SCEN[best].name+(aide>=0&&res[aide].apv.total>rang[0].apv?
+    " ; le prêt vert ("+nom(aide)+"), s’il est accordé, y ajouterait "+M(res[aide].apv.total-rang[0].apv):"");
+  const S={
+    tarif:dec(A.tarifMoyen,3), lcoe:dec(A.lcoe,3), reco:reco,
+    conso:nf.format(Math.round(p.conso/1000))+" MWh", facture:dec(p.conso*A.tarifMoyen/1e6,1)+" M DH",
+    optimum:nf.format(opt[0])+" kWc", kwc:nf.format(p.kwc)+" kWc",
+    abandon:pct(Math.max(0,1-A.van/opt[1]),1),
+    negatif:neg!==null?"et devient négative dès "+nf.format(neg)+" kWc":"sans devenir négative jusqu’à 4 000 kWc",
+    classement:"hors aide non accordée, "+rang.map(x=>nom(x.i)+" ("+M(x.apv)+")").join(", puis ")+
+      (aide>=0?" ; "+nom(aide)+" n’atteint "+M(res[aide].apv.total)+" que si le prêt vert est accordé":""),
+    dscrB:dec(res[1].dscrMin)+"x", van:dec(A.van/1e6,3)+" M DH",
+    dscrA:dec(A.dscrMin)+"x", anA:"année "+anA,
+    dscrC:dec(res[2].dscrMin)+"x", dscrCsans:dec(hors[2].dscrMin)+"x",
+    stress:stress,
+    seuilT:tp!==null?dec(tp,4)+" DH":"—", seuilP:tp!==null?pct(1-tp/p.tarif,1):"—"};
+  document.querySelectorAll("[data-sout]").forEach(n=>{n.textContent=S[n.dataset.sout];});
+}
 
 // ---- premier rendu, une fois TOUT le script defini --------------------
 render();

@@ -18,7 +18,8 @@ const CHAIN=[
  ["08","Service de la dette","Annuité constante après le différé, sur la quotité et la maturité du scénario actif.",
   r=>mMAD(r.annuite)+" DH",r=>"par an, dette de "+mMAD(r.dette)+" DH",0],
  ["09","DSCR minimum","Le rapport des deux, pris à son point le plus bas sur la durée du prêt. C’est le chiffre de la banque.",
-  r=>dec(r.dscrMin)+"x",r=>"hors remplacement : "+dec(r.dscrSansRempl)+"x",1],
+  r=>r.dette>0?dec(r.dscrMin)+"x":"—",
+  r=>r.dette>0?DSCR_BASE_COURT+" · hors remplacement : "+dec(r.dscrSansRempl)+"x":"sans dette",1],
  ["10","Flux de projet","EBITDA moins l’impôt théorique sans dette, moins l’investissement initial.",
   r=>mMAD(r.van)+" DH",r=>"VAN actualisée à 7 %",0],
  ["11","Flux actionnaire","Les CFADS après service de la dette, moins l’apport en fonds propres de l’année 0.",
@@ -130,6 +131,50 @@ document.addEventListener("keydown",e=>{
   const i=ORDER.indexOf(ORDER.find(v=>!$(v).hidden));
   const n=i+(e.key==="ArrowRight"?1:-1);
   if(n>=0&&n<ORDER.length){goTo(ORDER[n]);}});
+
+// ---- soutenance : chiffres recalcules par le moteur ----------------------
+// Cas de base : hypotheses courantes, sans choc, conditions de dette de chaque montage.
+// Un montage dont l'aide n'est pas accordee est classe hors aide (sansAide, classement).
+function renderSoutenance(){
+  const p=Object.assign(params(),{chocp:0,choct:0,chocc:0,choci:0});
+  const res=SCEN.map(sc=>engine(p,sc)), hors=SCEN.map(sc=>engine(p,sansAide(sc)));
+  const A=res[0], rang=classement(p), best=rang[0].i;
+  const nom=i=>SCEN[i].short, M=v=>mMAD(v)+" DH";
+  const aide=SCEN.findIndex(sc=>sc.aide&&!sc.aide.accordee);
+  // dimensionnement : balayage de la puissance, montage A
+  let opt=[0,-1e18],neg=null;
+  for(let k=500;k<=4000;k+=100){const v=engine(Object.assign({},p,{kwc:k}),SCEN[0]).van;
+    if(v>opt[1])opt=[k,v]; if(v<0&&neg===null)neg=k;}
+  // annee du DSCR minimum du montage A
+  let anA=0,mn=Infinity; A.y.dscr.forEach((v,t)=>{if(v!==null&&v<mn){mn=v;anA=t;}});
+  // stress test de la soutenance : production -15 % et tarif -20 % ensemble
+  const st=Object.assign({},p,{chocp:.15,choct:.20});
+  const sH=SCEN.map(sc=>engine(st,sansAide(sc)).vanAct);
+  const pos=sH.map((v,i)=>v>0?nom(i):null).filter(Boolean);
+  const bestS=sH.reduce((b,v,i)=>v>sH[b]?i:b,0);
+  let stress="Production −15 % et tarif −20 % ensemble : hors aide, "+(pos.length?
+    pos.join(" et ")+(pos.length>1?" gardent":" garde")+" une VAN actionnaire positive":
+    "aucun montage ne garde une VAN actionnaire positive (le moins touché : "+nom(bestS)+", "+M(sH[bestS])+")");
+  if(aide>=0){const vA=engine(st,SCEN[aide]).vanAct;
+    stress+=" ; avec le prêt vert, s’il est accordé, "+nom(aide)+" serait à "+(vA>0?"+":"")+M(vA);}
+  const tp=seuil(p,SCEN[0],"tarif",0.15,p.tarif,false);
+  const reco="le montage "+SCEN[best].name+(aide>=0&&res[aide].apv.total>rang[0].apv?
+    " ; le prêt vert ("+nom(aide)+"), s’il est accordé, y ajouterait "+M(res[aide].apv.total-rang[0].apv):"");
+  const S={
+    tarif:dec(A.tarifMoyen,3), lcoe:dec(A.lcoe,3), reco:reco,
+    conso:nf.format(Math.round(p.conso/1000))+" MWh", facture:dec(p.conso*A.tarifMoyen/1e6,1)+" M DH",
+    optimum:nf.format(opt[0])+" kWc", kwc:nf.format(p.kwc)+" kWc",
+    abandon:pct(Math.max(0,1-A.van/opt[1]),1),
+    negatif:neg!==null?"et devient négative dès "+nf.format(neg)+" kWc":"sans devenir négative jusqu’à 4 000 kWc",
+    classement:"hors aide non accordée, "+rang.map(x=>nom(x.i)+" ("+M(x.apv)+")").join(", puis ")+
+      (aide>=0?" ; "+nom(aide)+" n’atteint "+M(res[aide].apv.total)+" que si le prêt vert est accordé":""),
+    dscrB:dec(res[1].dscrMin)+"x", van:dec(A.van/1e6,3)+" M DH",
+    dscrA:dec(A.dscrMin)+"x", anA:"année "+anA,
+    dscrC:dec(res[2].dscrMin)+"x", dscrCsans:dec(hors[2].dscrMin)+"x",
+    stress:stress,
+    seuilT:tp!==null?dec(tp,4)+" DH":"—", seuilP:tp!==null?pct(1-tp/p.tarif,1):"—"};
+  document.querySelectorAll("[data-sout]").forEach(n=>{n.textContent=S[n.dataset.sout];});
+}
 
 // ---- premier rendu, une fois TOUT le script defini --------------------
 render();

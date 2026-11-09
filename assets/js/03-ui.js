@@ -4,6 +4,9 @@ const mad=v=>nf.format(Math.round(v))+" DH";
 const mMAD=v=>(v/1e6).toFixed(2).replace(".",",")+" M";
 const pct=(v,d=1)=>(v*100).toFixed(d).replace(".",",")+" %";
 const dec=(v,d=2)=>v.toFixed(d).replace(".",",");
+// phrase d'une bande DSCR, bornes reprises de DSCR_BANDS (jamais recopiees a la main)
+const bandPhrase=b=>b.phrase.replace("{min}",dec(b.min||0)).replace("{max}",dec(b.max||0));
+const KCLS={ok:"pos",warn:"mid",bad:"neg"};
 
 let active=0;
 function params(){return{
@@ -109,20 +112,26 @@ function drawDscr(res,cible){
 function renderTable(p){
   const rows=[["VAN de base","base"],["Bouclier fiscal sur intérêts","bouclier"],
     ["Bonification de taux","bonif"],["Primes et subventions","prime"],
-    ["Frais et structuration","frais"],["APV du montage","total"]];
+    ["Frais et structuration","frais"],["APV du montage","total"],
+    ["APV hors aide non accordée","horsAide"]];
   const res=SCEN.map(sc=>engine(p,sc));
-  const best=res.reduce((b,r,i)=>r.apv.total>res[b].apv.total?i:b,0);
+  const hors=SCEN.map(sc=>engine(p,sansAide(sc)).apv.total);
+  const best=classement(p)[0].i;
   const tb=$("apvtab").querySelector("tbody");tb.innerHTML="";
   rows.forEach(([lbl,key],ri)=>{
     const tr=document.createElement("tr");
     const td=document.createElement("td");td.textContent=lbl;tr.appendChild(td);
     res.forEach((r,i)=>{const c=document.createElement("td");
-      const v=r.apv[key];
+      const v=key==="horsAide"?hors[i]:r.apv[key];
       c.textContent=(v===0&&key==="prime")?"—":mMAD(v);
-      if(key==="total"&&i===best)c.style.color="var(--accent)";
+      if(key==="horsAide"&&i===best)c.style.color="var(--accent)";
       tr.appendChild(c);});
-    if(key==="total")tr.className="best";
+    if(key==="horsAide")tr.className="best";
     tb.appendChild(tr);});
+  const aides=SCEN.map((sc,i)=>sc.aide&&!sc.aide.accordee?sc.short+" suppose le prêt « "+sc.aide.nom+
+    " », non accordé : sa bonification ("+mMAD(res[i].apv.bonif)+" DH) n’entre pas dans le classement,"+
+    " le montage y est réévalué au taux de marché de "+pct(TAUX_MARCHE,2)+".":"").filter(Boolean);
+  $("aidenote").textContent=aides.join(" ")+" Meilleur montage hors aide : "+SCEN[best].name+".";
 }
 
 
@@ -293,37 +302,48 @@ function render(){
   labels();
   const p=params(), sc=liveScen(), cible=+$("dscrc").value/100;
   const r=engine(p,sc);
+  const bd=dscrBand(r.dette>0?r.dscrMin:null);
+  const aideNon=sc.aide&&!sc.aide.accordee;
   const k=[
    ["VAN du projet",mMAD(r.van)+" DH",r.van>0?"pos":"neg","actualisée à 7 %"],
    ["TRI du projet",pct(r.tri),r.tri>R?"pos":"neg","sans dette, après impôt"],
-   ["DSCR minimum",dec(r.dscrMin)+"x",r.dscrMin>=cible?"pos":(r.dscrMin>=1?"mid":"neg"),
-     "hors remplacement : "+dec(r.dscrSansRempl)+"x"],
+   ["DSCR min · "+DSCR_BASE_COURT,bd?dec(r.dscrMin)+"x":"—",bd?KCLS[bd.cls]:"",
+     bd?bd.label+" · hors remplacement : "+dec(r.dscrSansRempl)+"x":"sans dette, pas de DSCR"],
    ["LCOE",dec(r.lcoe,3)+" DH",r.lcoe<r.tarifMoyen?"pos":"neg",
      "tarif évité : "+dec(r.tarifMoyen,3)+" DH"],
    ["Autoconsommation",pct(r.tauxAuto),"","couvre "+pct(r.couverture)+" des besoins"],
    ["TRI actionnaire",pct(r.triAct),r.triAct>KE?"pos":"neg","fonds propres : "+mMAD(r.fp)+" DH"],
-   ["APV du montage",mMAD(r.apv.total)+" DH",r.apv.total>0?"pos":"neg","valeur totale créée"],
+   ["APV du montage",mMAD(r.apv.total)+" DH",r.apv.total>0?"pos":"neg",
+     aideNon?"dont "+mMAD(r.apv.bonif)+" DH d’aide non accordée":"valeur totale créée"],
    ["Payback actualisé",r.payback+" ans","","sur 25 ans de durée de vie"]];
   $("kpis").innerHTML=k.map(([a,b,c,d])=>
     '<div class="kpi"><div class="k">'+a+'</div><div class="v '+c+'">'+b+'</div><div class="n">'+d+'</div></div>').join("");
 
   const v=$("verdict"),stressed=p.chocp||p.choct||p.chocc||p.choci;
+  // le verdict suit les bandes sourcees de DSCR_BANDS ; le covenant saisi est rappele a part
   let cls,ti,te;
-  if(r.dscrMin>=cible){cls="ok";ti="Montage soutenable";
-    te="Le DSCR minimum de "+dec(r.dscrMin)+"x tient le covenant de "+dec(cible)+"x, marge de "+dec(r.dscrMin-cible)+"x.";}
-  else if(r.dscrMin>=1){cls="warn";ti="Montage sous tension";
-    te="Le DSCR descend à "+dec(r.dscrMin)+"x : la dette reste payée mais le covenant de "+dec(cible)+"x est rompu. Allonger la maturité ou baisser la quotité.";}
-  else {cls="bad";ti="Montage non soutenable";
-    te="Le DSCR tombe à "+dec(r.dscrMin)+"x : le service de la dette n’est plus couvert. Il faut réajuster la structure.";}
-  if(stressed)ti=(cls==="ok"?"Résiste au choc":"Choc non absorbé")+" — "+ti.toLowerCase();
+  if(!bd){cls="ok";ti="Sans dette";te="Aucun service de la dette : le DSCR ne s’applique pas.";}
+  else{
+    const cov="Covenant saisi de "+dec(cible)+"x "+(r.dscrMin>=cible?"respecté":"rompu")+".";
+    cls=bd.cls;ti=bd.label;
+    te="DSCR min de "+dec(r.dscrMin)+"x ("+DSCR_BASE+") : "+bandPhrase(bd)+". "+cov+
+      " Les prêteurs testent généralement la couverture au P90.";
+    if(stressed){
+      const rb=engine(Object.assign({},p,{chocp:0,choct:0,chocc:0,choci:0}),sc);
+      ti="Choc imposé — "+bd.label.toLowerCase();
+      te="Sous choc imposé, le DSCR min passe de "+dec(rb.dscrMin)+"x à "+dec(r.dscrMin)+"x ("+
+        DSCR_BASE_COURT+") : "+bandPhrase(bd)+". "+cov+" Simulation réversible, pas une prévision.";}
+  }
   v.className="verdict "+cls;$("vtitle").textContent=ti;$("vtext").textContent=te;
   // pastille de la barre du haut : le verdict reste visible depuis toutes les sections
   $("hdrdot").className="dot "+cls;
-  $("hdrtxt").textContent=SCEN[active].name+" · VAN "+mMAD(r.van)+" DH · DSCR min "+dec(r.dscrMin)+"x";
+  $("hdrtxt").textContent=SCEN[active].name+" · VAN "+mMAD(r.van)+" DH · DSCR min "+
+    (bd?dec(r.dscrMin)+"x, "+bd.label.toLowerCase():"—");
 
   drawDay(r,p);drawCfads(r,cible);drawDscr(r,cible);
   drawSizing(p,sc);drawScissors(p,r);drawMonths(p,r);drawSeuils(p,sc,r);renderTable(p);
   drawHeat(p,r);renderCompare(p);renderCover(r);renderChain(r);drawTornado(p,sc,r.vanAct);lastRes=r;
+  if(!$("v9").hidden)renderSoutenance();   // couteux (balayage, dichotomie) : seulement si visible
   if(mcDone){$('mcstats').innerHTML='';clear($('ch_mc'));
     $('mcrun').textContent='Relancer la simulation';mcDone=false;}
 }

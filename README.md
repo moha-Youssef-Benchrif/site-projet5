@@ -21,7 +21,7 @@ python3 -m http.server 8000
 ```
 index.html              page assemblée, liant les feuilles ci-dessous
 assets/css/style.css    jetons de couleur (clair et sombre), typographie, mise en page
-assets/js/01-data.js    glossaire (55 notions) et tableau des 31 hypothèses
+assets/js/01-data.js    glossaire (55 notions), tableau des hypothèses, bandes DSCR
 assets/js/02-engine.js  le moteur de calcul : matrices horaires, scénarios, fonction engine()
 assets/js/03-ui.js      lecture des curseurs, graphiques SVG, tableaux
 assets/js/04-nav.js     navigation entre sections, sommaire, filtres
