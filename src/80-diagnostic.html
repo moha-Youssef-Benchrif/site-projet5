@@ -1,0 +1,125 @@
+
+<section class="view wrap" id="v11" hidden>
+  <div class="sechead"><span class="secnum">SECTION 11</span><div class="rule"></div>
+    <h2 class="sec">Diagnostic de financement</h2>
+    <p class="lead">Pour un autre site industriel marocain&nbsp;: cinq questions, puis un ordre de grandeur
+      calcul&eacute; par le m&ecirc;me moteur que le tableau de bord, les aides qui pourraient s&rsquo;appliquer
+      et la piste de montage qui correspond &agrave; votre objectif.</p></div>
+
+  <div class="verdict warn diag-avert" role="note">
+    <strong>Outil p&eacute;dagogique</strong>
+    <span>Projet universitaire EMSI&nbsp;: ne constitue pas un conseil financier. Les r&eacute;sultats
+      reprennent les hypoth&egrave;ses du cas d&rsquo;&eacute;tude (productible de Tanger, CAPEX, profil de
+      charge d&rsquo;une usine en 2&times;8). Taux d&rsquo;aides consult&eacute;s le 10&nbsp;novembre 2026,
+      &agrave; confirmer aupr&egrave;s des organismes. Aucune aide n&rsquo;entre dans le calcul de base.</span>
+  </div>
+
+  <ol class="diagsteps" aria-label="&Eacute;tapes">
+    <li aria-current="step" data-step="1"><span>1</span>Diagnostic</li>
+    <li data-step="2"><span>2</span>Aides et montage</li>
+    <li data-step="3"><span>3</span>Suite</li>
+  </ol>
+
+  <form id="diagform" class="panel diag-form" novalidate>
+    <fieldset>
+      <legend>1 &middot; Votre activit&eacute;</legend>
+      <div class="fields">
+        <label class="field">Secteur
+          <select id="d_secteur">
+            <option value="agro">Agro-industrie</option>
+            <option value="manuf">Manufacturier</option>
+            <option value="logis">Logistique</option>
+            <option value="autre">Autre industrie</option>
+          </select></label>
+        <label class="field">Ville d&rsquo;implantation
+          <input id="d_ville" type="text" autocomplete="address-level2" placeholder="ex.&nbsp;: Tanger"></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>2 &middot; Votre consommation</legend>
+      <div class="fields">
+        <label class="field">Facture d&rsquo;&eacute;lectricit&eacute; mensuelle (DH HT)
+          <input id="d_facture" type="number" min="0" step="1000" inputmode="numeric" required placeholder="ex.&nbsp;: 550000"></label>
+        <label class="field">Puissance vis&eacute;e (kWc, facultatif)
+          <input id="d_kwc" type="number" min="0" step="10" inputmode="numeric" placeholder="laisser vide : optimum calcul&eacute;"></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>3 &middot; Votre surface</legend>
+      <div class="fields">
+        <label class="field">Surface disponible (m&sup2;)
+          <input id="d_surface" type="number" min="0" step="100" inputmode="numeric" required placeholder="ex.&nbsp;: 15000"></label>
+        <label class="field">Type de surface
+          <select id="d_type">
+            <option value="toiture">Toiture industrielle</option>
+            <option value="ombriere">Ombri&egrave;re de parking</option>
+          </select></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>4 &middot; Votre objectif prioritaire</legend>
+      <div class="chips" role="radiogroup" aria-label="Objectif prioritaire" id="d_objectif">
+        <button type="button" class="chip" role="radio" aria-checked="true" aria-pressed="true" data-obj="facture">R&eacute;duire la facture</button>
+        <button type="button" class="chip" role="radio" aria-checked="false" aria-pressed="false" data-obj="zerocapex">Z&eacute;ro CAPEX (PPA)</button>
+        <button type="button" class="chip" role="radio" aria-checked="false" aria-pressed="false" data-obj="primes">Capter les primes</button>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>5 &middot; Votre entreprise <small>(pour l&rsquo;&eacute;ligibilit&eacute; aux aides)</small></legend>
+      <div class="fields">
+        <label class="field">Chiffre d&rsquo;affaires annuel HT
+          <select id="d_ca">
+            <option value="10e6">10&nbsp;MDH ou moins</option>
+            <option value="150e6" selected>Entre 10 et 175&nbsp;MDH</option>
+            <option value="190e6">Entre 175 et 200&nbsp;MDH</option>
+            <option value="500e6">Plus de 200&nbsp;MDH</option>
+          </select></label>
+        <label class="field">Effectif
+          <select id="d_eff">
+            <option value="100">Moins de 250 salari&eacute;s</option>
+            <option value="1000">De 250 &agrave; 3&nbsp;000</option>
+            <option value="5000">Plus de 3&nbsp;000</option>
+          </select></label>
+      </div>
+    </fieldset>
+    <div class="btnrow">
+      <button class="btn" type="submit">Estimer mon projet</button>
+      <span class="hint" id="d_err" role="alert" style="margin:0"></span>
+    </div>
+  </form>
+
+  <div id="diagout" hidden>
+    <h3 class="diag-h" id="d_titre" tabindex="-1">Votre projet en ordre de grandeur</h3>
+    <p class="hint" id="d_resume" style="margin:4px 0 0"></p>
+    <div class="kpis" id="d_kpis"></div>
+
+    <h3 class="diag-h">Aides qui pourraient s&rsquo;appliquer</h3>
+    <p class="hint" style="margin:4px 0 10px">Valeur &laquo;&nbsp;si obtenue&nbsp;&raquo; seulement&nbsp;: une aide
+      n&rsquo;est acquise qu&rsquo;apr&egrave;s accord de l&rsquo;organisme. Le cumul entre dispositifs n&rsquo;a pas
+      &eacute;t&eacute; v&eacute;rifi&eacute;.</p>
+    <div class="tscroll"><table class="txt" id="d_aides">
+      <thead><tr><th>Dispositif</th><th>Ce qu&rsquo;il finance</th><th>Pour vous</th><th>Valeur si obtenue</th><th>Statut</th></tr></thead>
+      <tbody></tbody></table></div>
+
+    <h3 class="diag-h">Piste de montage</h3>
+    <div class="two" id="d_montage"></div>
+
+    <h3 class="diag-h">Suite&nbsp;: pr&eacute;parer le dossier</h3>
+    <div class="two">
+      <div class="block">
+        <h3>Avant de rencontrer la banque</h3>
+        <ul class="check" id="d_etapes"></ul>
+      </div>
+      <div class="block diag-noprint">
+        <h3>Aller plus loin</h3>
+        <div class="btnrow" style="margin-bottom:10px">
+          <button class="btn" type="button" id="d_print">Imprimer la fiche de synth&egrave;se</button>
+          <button class="btn" type="button" id="d_dash">Ouvrir dans le tableau de bord</button>
+        </div>
+        <p class="tnote" id="d_dashnote">Le tableau de bord reprend votre puissance et votre consommation&nbsp;:
+          dette, DSCR, sensibilit&eacute;s et stress test y sont d&eacute;taill&eacute;s.</p>
+        <button class="btn diag-ghost" type="button" id="d_reset">Modifier mes r&eacute;ponses</button>
+      </div>
+    </div>
+  </div>
+</section>

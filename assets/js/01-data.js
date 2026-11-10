@@ -108,3 +108,34 @@ const DSCR_BANDS=[
 // ce que mesure le DSCR affiche : a repeter partout ou il apparait
 const DSCR_BASE="production centrale (hypothèse, pas de P90), année 13 incluse";
 const DSCR_BASE_COURT="base centrale, an 13 inclus";
+
+// ---- dispositifs d'aide (section 11, diagnostic) ------------------------
+// Consultes le 10/11/2026. Aucune aide n'entre dans un calcul de base : le diagnostic
+// affiche seulement sa valeur « si obtenue ». base = assiette du taux (dette | capex | etude).
+// Criteres : caMax/caMin en DH HT, effMax en salaries, secteurs (absent = tous).
+const AIDES=[
+ {id:"geff",nom:"GEFF III",organisme:"BERD, via une banque partenaire",nature:"Prime à l’investissement",
+  taux:.08,base:"dette",plafond:null,effMax:3000,
+  texte:"8 % du montant financé (prêt ou leasing), 15 % pour l’adaptation climatique, le numérique et l’économie circulaire ; versée après achèvement et vérification du projet",
+  reserve:"Éligibilité du photovoltaïque en toiture à confirmer sur le sélecteur de technologies GEFF",
+  statut:"Reel",source:"ebrdgeff.com/morocco-geff-3 (Grant support, Eligibility criteria)"},
+ {id:"tatwir",nom:"Tatwir Croissance Verte",organisme:"Maroc PME",nature:"Prime à l’investissement",
+  taux:.30,base:"capex",plafond:null,caMax:200e6,
+  texte:"30 % de l’investissement technologique ; efficacité énergétique et intégration des énergies renouvelables",
+  reserve:"Plafond non publié ; apport en fonds propres de 10 % ou 20 % selon les sources",
+  statut:"A verifier",source:"Bank of Africa, page Tatwir Croissance Verte ; marocpme.gov.ma non lisible le 10/11/2026"},
+ {id:"pact",nom:"PACT’Décarbonation / Eau",organisme:"Maroc PME",nature:"Subvention du conseil",
+  taux:.80,base:"etude",plafond:1e6,caMax:200e6,
+  texte:"80 % du coût du conseil et de l’expertise technique (diagnostic énergie, bilan carbone), plafond 1 MDH ; ne finance pas les équipements",
+  reserve:"Source : cabinet de conseil (mokawala.ma, vérifié le 24/09/2026), à confirmer sur marocpme.gov.ma",
+  statut:"A verifier",source:"mokawala.ma, fiche PACT’Décarbonation / Eau"},
+ {id:"istidama",nom:"ISTIDAMA — Ecotaqa Agro-industrie",organisme:"Crédit Agricole du Maroc, fonds AFD",nature:"Prime sur le prêt",
+  taux:.10,base:"dette",plafond:1e6,caMax:175e6,secteurs:["agro"],
+  texte:"10 % du prêt éligible, plafond 1 MDH ; photovoltaïque éligible (hors pompage) ; versée après l’investissement, dans la limite des fonds AFD",
+  reserve:"Investissement à réaliser dans les 6 mois suivant le décaissement du prêt",
+  statut:"Reel",source:"creditagricole.ma, programme ISTIDAMA"}];
+// hypotheses propres au diagnostic (le reste vient des curseurs du tableau de bord)
+const DIAG={m2ParKwc:6.5, prixKwhFacture:0.8418, kwcPas:50};
+AIDES.forEach(a=>HYPO.push([a.nom+" ("+a.organisme+")",a.texte,a.statut,a.source,"10/11/2026"]));
+HYPO.push(["Surface par kWc (diagnostic)","6,5 m² par kWc, toiture ou ombrière","Hypothese","Ratio du cas d’étude, à remplacer par un calepinage","—"],
+  ["Prix moyen du kWh pour convertir une facture (diagnostic)","0,8418 DH HT, tarif heures pleines du cas d’étude","Hypothese","Approximation : le prix moyen réel dépend des postes horaires","—"]);

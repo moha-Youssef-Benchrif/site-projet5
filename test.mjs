@@ -6,7 +6,7 @@ p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
 p.on('pageerror', e => errs.push('PAGEERROR: ' + e.message));
 await p.goto('file:///home/claude/site-projet5/dist/site.html');
 await p.waitForTimeout(1200);
-const views = ['v0','v1','v2','v3','v7','v4','v5','v8','v9','v6','v10'];
+const views = ['v0','v1','v2','v3','v7','v4','v5','v8','v9','v6','v10','v11'];
 const report = [];
 for (const v of views) {
   await p.evaluate(id => goTo(id), v);

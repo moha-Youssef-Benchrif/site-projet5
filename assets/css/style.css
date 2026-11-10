@@ -391,6 +391,52 @@ table.txt td,table.txt th{text-align:left;white-space:normal;font-family:var(--f
 table.txt td:first-child{font-weight:500;white-space:nowrap}
 table.txt th{font-family:var(--f-mono)}
 
+/* ---- diagnostic de financement (section 11) ------------------------------- */
+.diag-avert{margin:0 0 18px}
+.diagsteps{display:flex;gap:8px;list-style:none;margin:0 0 18px;padding:0;flex-wrap:wrap}
+.diagsteps li{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--ink-3);
+  padding:6px 14px 6px 6px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2)}
+.diagsteps li span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;
+  background:var(--surface);font:500 .74rem var(--f-mono)}
+.diagsteps li[aria-current="step"]{color:var(--ink);border-color:var(--ink)}
+.diagsteps li[aria-current="step"] span{background:var(--ink);color:var(--bg)}
+.diag-form fieldset{border:0;margin:0 0 16px;padding:0;min-width:0}
+.diag-form legend{font-weight:600;font-size:.88rem;margin:0 0 8px;padding:0}
+.diag-form legend small{font-weight:400;color:var(--ink-3)}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.field{display:grid;gap:5px;font-size:.8rem;color:var(--ink-2);min-width:0}
+.field input,.field select{width:100%;min-height:44px;border:1px solid var(--line);background:var(--surface);
+  color:var(--ink);border-radius:12px;padding:9px 12px;font:400 .9rem var(--f-sans);box-shadow:var(--glow)}
+.field input::placeholder{color:var(--ink-3)}
+.field input:focus-visible,.field select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.diag-h{margin:26px 0 4px;font-size:1rem}
+.diag-h:focus{outline:none}
+#diagout .kpis{margin-top:12px}
+.el{font-weight:600;white-space:nowrap}
+.el-oui{color:var(--ok)} .el-non{color:var(--bad)}
+.diag-ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+#d_aides td{vertical-align:top}
+
+/* fiche de synthese imprimable : active seulement par le bouton du diagnostic */
+@media print{
+  @page{size:A4 portrait;margin:12mm}
+  html.print-diag,html.print-diag body{background:#fff!important;padding:0!important}
+  html.print-diag *{color:#000!important;box-shadow:none!important;text-shadow:none!important}
+  html.print-diag .backdrop,html.print-diag .topbar,html.print-diag nav.rail,html.print-diag nav.tabsnav,
+  html.print-diag .hero,html.print-diag footer,html.print-diag #editbar,html.print-diag .diag-noprint,
+  html.print-diag .diag-form,html.print-diag .diagsteps,html.print-diag section.view{display:none!important}
+  html.print-diag section#v11{display:block!important;background:none!important;border:0!important;
+    -webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0!important;width:auto;max-width:none}
+  html.print-diag .kpi,html.print-diag .block,html.print-diag .tscroll,html.print-diag .verdict{
+    background:#fff!important;border:1px solid #888!important}
+  html.print-diag .kpi,html.print-diag .block,html.print-diag tr,html.print-diag .verdict{break-inside:avoid}
+  html.print-diag .kpis{grid-template-columns:repeat(4,1fr)}
+  html.print-diag .two{grid-template-columns:1fr}
+  html.print-diag .tscroll{overflow:visible}
+  html.print-diag table{font-size:.72rem}
+  html.print-diag table.txt td:first-child{white-space:normal}
+}
+
 /* navigateurs sans backdrop-filter : panneaux plus opaques pour rester lisibles */
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   section.view{background:var(--bg)}

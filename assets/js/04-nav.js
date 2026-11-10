@@ -1,6 +1,6 @@
 
 // ---- navigation entre sections ----------------------------------------
-const VIEWS=["v0","v1","v2","v3","v7","v4","v5","v8","v9","v6","v10"];
+const VIEWS=["v0","v1","v2","v3","v7","v4","v5","v8","v9","v6","v10","v11"];
 const ORDER=VIEWS;
 // le dock (nav.tabsnav) et le rail lateral partagent data-view et aria-current
 const NAVBTN="nav.tabsnav button, nav.rail button";
@@ -50,7 +50,9 @@ const TOC=[
  ["v6","09","Guide de travail",
   "Mode d\u2019emploi du site, plan en douze semaines, r\u00f4les, architecture Excel, plan du rapport et checklist."],
  ["v10","10","Note m\u00e9thodologique",
-  "La note d\u2019annexe sur l\u2019usage de l\u2019outil d\u2019IA, le journal des trois corrections et ce qui reste \u00e0 confirmer."]];
+  "La note d\u2019annexe sur l\u2019usage de l\u2019outil d\u2019IA, le journal des trois corrections et ce qui reste \u00e0 confirmer."],
+ ["v11","11","Diagnostic de financement",
+  "Pour un autre site industriel\u00a0: cinq questions, un ordre de grandeur calcul\u00e9 par le mod\u00e8le, les aides v\u00e9rifi\u00e9es et la piste de montage."]];
 $("toc").innerHTML=TOC.map(([v,n,t,d])=>
   '<li><button data-go="'+v+'"><span class="n">'+n+'</span>'+
   '<span><span class="t" style="display:block">'+t+'</span>'+

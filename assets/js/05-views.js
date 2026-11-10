@@ -118,7 +118,7 @@ renderRisks();
 // ---- lien profond et clavier -------------------------------------------
 const SLUG={v0:"sommaire",v1:"problematique",v2:"motscles",v3:"hypotheses",
   v7:"methode",v4:"tableaudebord",v5:"comparaison",v8:"risques",
-  v9:"soutenance",v6:"guide",v10:"methodologie"};
+  v9:"soutenance",v6:"guide",v10:"methodologie",v11:"diagnostic"};
 const UNSLUG=Object.fromEntries(Object.entries(SLUG).map(([k,v])=>[v,k]));
 function syncHash(id){try{history.replaceState(null,"","#"+SLUG[id]);}catch(e){}}
 function fromHash(){const h=(location.hash||"").replace("#","");

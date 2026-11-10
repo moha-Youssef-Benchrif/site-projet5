@@ -403,6 +403,52 @@ table.txt td,table.txt th{text-align:left;white-space:normal;font-family:var(--f
 table.txt td:first-child{font-weight:500;white-space:nowrap}
 table.txt th{font-family:var(--f-mono)}
 
+/* ---- diagnostic de financement (section 11) ------------------------------- */
+.diag-avert{margin:0 0 18px}
+.diagsteps{display:flex;gap:8px;list-style:none;margin:0 0 18px;padding:0;flex-wrap:wrap}
+.diagsteps li{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--ink-3);
+  padding:6px 14px 6px 6px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2)}
+.diagsteps li span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;
+  background:var(--surface);font:500 .74rem var(--f-mono)}
+.diagsteps li[aria-current="step"]{color:var(--ink);border-color:var(--ink)}
+.diagsteps li[aria-current="step"] span{background:var(--ink);color:var(--bg)}
+.diag-form fieldset{border:0;margin:0 0 16px;padding:0;min-width:0}
+.diag-form legend{font-weight:600;font-size:.88rem;margin:0 0 8px;padding:0}
+.diag-form legend small{font-weight:400;color:var(--ink-3)}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.field{display:grid;gap:5px;font-size:.8rem;color:var(--ink-2);min-width:0}
+.field input,.field select{width:100%;min-height:44px;border:1px solid var(--line);background:var(--surface);
+  color:var(--ink);border-radius:12px;padding:9px 12px;font:400 .9rem var(--f-sans);box-shadow:var(--glow)}
+.field input::placeholder{color:var(--ink-3)}
+.field input:focus-visible,.field select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.diag-h{margin:26px 0 4px;font-size:1rem}
+.diag-h:focus{outline:none}
+#diagout .kpis{margin-top:12px}
+.el{font-weight:600;white-space:nowrap}
+.el-oui{color:var(--ok)} .el-non{color:var(--bad)}
+.diag-ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+#d_aides td{vertical-align:top}
+
+/* fiche de synthese imprimable : active seulement par le bouton du diagnostic */
+@media print{
+  @page{size:A4 portrait;margin:12mm}
+  html.print-diag,html.print-diag body{background:#fff!important;padding:0!important}
+  html.print-diag *{color:#000!important;box-shadow:none!important;text-shadow:none!important}
+  html.print-diag .backdrop,html.print-diag .topbar,html.print-diag nav.rail,html.print-diag nav.tabsnav,
+  html.print-diag .hero,html.print-diag footer,html.print-diag #editbar,html.print-diag .diag-noprint,
+  html.print-diag .diag-form,html.print-diag .diagsteps,html.print-diag section.view{display:none!important}
+  html.print-diag section#v11{display:block!important;background:none!important;border:0!important;
+    -webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0!important;width:auto;max-width:none}
+  html.print-diag .kpi,html.print-diag .block,html.print-diag .tscroll,html.print-diag .verdict{
+    background:#fff!important;border:1px solid #888!important}
+  html.print-diag .kpi,html.print-diag .block,html.print-diag tr,html.print-diag .verdict{break-inside:avoid}
+  html.print-diag .kpis{grid-template-columns:repeat(4,1fr)}
+  html.print-diag .two{grid-template-columns:1fr}
+  html.print-diag .tscroll{overflow:visible}
+  html.print-diag table{font-size:.72rem}
+  html.print-diag table.txt td:first-child{white-space:normal}
+}
+
 /* navigateurs sans backdrop-filter : panneaux plus opaques pour rester lisibles */
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   section.view{background:var(--bg)}
@@ -440,6 +486,7 @@ table.txt th{font-family:var(--f-mono)}
   <button data-view="v4" aria-current="false" aria-label="Tableau de bord"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Tableau de bord</span></button>
   <button data-view="v5" aria-current="false" aria-label="Comparaison"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg><span>Comparaison</span></button>
   <button data-view="v8" aria-current="false" aria-label="Risques"><svg viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 10v4M12 17h.01"/></svg><span>Risques</span></button>
+  <button data-view="v11" aria-current="false" aria-label="Diagnostic de financement"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3M9 11l2 2 4-4M9 17h6"/></svg><span>Diagnostic</span></button>
   <button data-view="v9" aria-current="false" aria-label="Soutenance"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg><span>Soutenance</span></button>
 </nav>
 
@@ -467,13 +514,14 @@ table.txt th{font-family:var(--f-mono)}
     <button data-view="v9" aria-current="false">Soutenance</button>
     <button data-view="v6" aria-current="false">Guide de travail</button>
     <button data-view="v10" aria-current="false">Méthodologie</button>
+    <button data-view="v11" aria-current="false">Diagnostic</button>
   </div>
 </nav>
 
 <section class="view wrap" id="v0">
   <div class="sechead"><div class="rule"></div>
     <h2 class="sec">Sommaire</h2>
-    <p class="lead">Dix sections&nbsp;: la question &agrave; r&eacute;soudre, le vocabulaire, les hypoth&egrave;ses
+    <p class="lead">Onze sections&nbsp;: la question &agrave; r&eacute;soudre, le vocabulaire, les hypoth&egrave;ses
       sourc&eacute;es, la cha&icirc;ne de calcul, le mod&egrave;le vivant, la comparaison des montages,
       les risques, la préparation de la soutenance, la méthode de travail et la note méthodologique.</p></div>
 
@@ -1296,6 +1344,131 @@ table.txt th{font-family:var(--f-mono)}
     </div>
   </div>
 </section>
+
+<section class="view wrap" id="v11" hidden>
+  <div class="sechead"><span class="secnum">SECTION 11</span><div class="rule"></div>
+    <h2 class="sec">Diagnostic de financement</h2>
+    <p class="lead">Pour un autre site industriel marocain&nbsp;: cinq questions, puis un ordre de grandeur
+      calcul&eacute; par le m&ecirc;me moteur que le tableau de bord, les aides qui pourraient s&rsquo;appliquer
+      et la piste de montage qui correspond &agrave; votre objectif.</p></div>
+
+  <div class="verdict warn diag-avert" role="note">
+    <strong>Outil p&eacute;dagogique</strong>
+    <span>Projet universitaire EMSI&nbsp;: ne constitue pas un conseil financier. Les r&eacute;sultats
+      reprennent les hypoth&egrave;ses du cas d&rsquo;&eacute;tude (productible de Tanger, CAPEX, profil de
+      charge d&rsquo;une usine en 2&times;8). Taux d&rsquo;aides consult&eacute;s le 10&nbsp;novembre 2026,
+      &agrave; confirmer aupr&egrave;s des organismes. Aucune aide n&rsquo;entre dans le calcul de base.</span>
+  </div>
+
+  <ol class="diagsteps" aria-label="&Eacute;tapes">
+    <li aria-current="step" data-step="1"><span>1</span>Diagnostic</li>
+    <li data-step="2"><span>2</span>Aides et montage</li>
+    <li data-step="3"><span>3</span>Suite</li>
+  </ol>
+
+  <form id="diagform" class="panel diag-form" novalidate>
+    <fieldset>
+      <legend>1 &middot; Votre activit&eacute;</legend>
+      <div class="fields">
+        <label class="field">Secteur
+          <select id="d_secteur">
+            <option value="agro">Agro-industrie</option>
+            <option value="manuf">Manufacturier</option>
+            <option value="logis">Logistique</option>
+            <option value="autre">Autre industrie</option>
+          </select></label>
+        <label class="field">Ville d&rsquo;implantation
+          <input id="d_ville" type="text" autocomplete="address-level2" placeholder="ex.&nbsp;: Tanger"></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>2 &middot; Votre consommation</legend>
+      <div class="fields">
+        <label class="field">Facture d&rsquo;&eacute;lectricit&eacute; mensuelle (DH HT)
+          <input id="d_facture" type="number" min="0" step="1000" inputmode="numeric" required placeholder="ex.&nbsp;: 550000"></label>
+        <label class="field">Puissance vis&eacute;e (kWc, facultatif)
+          <input id="d_kwc" type="number" min="0" step="10" inputmode="numeric" placeholder="laisser vide : optimum calcul&eacute;"></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>3 &middot; Votre surface</legend>
+      <div class="fields">
+        <label class="field">Surface disponible (m&sup2;)
+          <input id="d_surface" type="number" min="0" step="100" inputmode="numeric" required placeholder="ex.&nbsp;: 15000"></label>
+        <label class="field">Type de surface
+          <select id="d_type">
+            <option value="toiture">Toiture industrielle</option>
+            <option value="ombriere">Ombri&egrave;re de parking</option>
+          </select></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>4 &middot; Votre objectif prioritaire</legend>
+      <div class="chips" role="radiogroup" aria-label="Objectif prioritaire" id="d_objectif">
+        <button type="button" class="chip" role="radio" aria-checked="true" aria-pressed="true" data-obj="facture">R&eacute;duire la facture</button>
+        <button type="button" class="chip" role="radio" aria-checked="false" aria-pressed="false" data-obj="zerocapex">Z&eacute;ro CAPEX (PPA)</button>
+        <button type="button" class="chip" role="radio" aria-checked="false" aria-pressed="false" data-obj="primes">Capter les primes</button>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>5 &middot; Votre entreprise <small>(pour l&rsquo;&eacute;ligibilit&eacute; aux aides)</small></legend>
+      <div class="fields">
+        <label class="field">Chiffre d&rsquo;affaires annuel HT
+          <select id="d_ca">
+            <option value="10e6">10&nbsp;MDH ou moins</option>
+            <option value="150e6" selected>Entre 10 et 175&nbsp;MDH</option>
+            <option value="190e6">Entre 175 et 200&nbsp;MDH</option>
+            <option value="500e6">Plus de 200&nbsp;MDH</option>
+          </select></label>
+        <label class="field">Effectif
+          <select id="d_eff">
+            <option value="100">Moins de 250 salari&eacute;s</option>
+            <option value="1000">De 250 &agrave; 3&nbsp;000</option>
+            <option value="5000">Plus de 3&nbsp;000</option>
+          </select></label>
+      </div>
+    </fieldset>
+    <div class="btnrow">
+      <button class="btn" type="submit">Estimer mon projet</button>
+      <span class="hint" id="d_err" role="alert" style="margin:0"></span>
+    </div>
+  </form>
+
+  <div id="diagout" hidden>
+    <h3 class="diag-h" id="d_titre" tabindex="-1">Votre projet en ordre de grandeur</h3>
+    <p class="hint" id="d_resume" style="margin:4px 0 0"></p>
+    <div class="kpis" id="d_kpis"></div>
+
+    <h3 class="diag-h">Aides qui pourraient s&rsquo;appliquer</h3>
+    <p class="hint" style="margin:4px 0 10px">Valeur &laquo;&nbsp;si obtenue&nbsp;&raquo; seulement&nbsp;: une aide
+      n&rsquo;est acquise qu&rsquo;apr&egrave;s accord de l&rsquo;organisme. Le cumul entre dispositifs n&rsquo;a pas
+      &eacute;t&eacute; v&eacute;rifi&eacute;.</p>
+    <div class="tscroll"><table class="txt" id="d_aides">
+      <thead><tr><th>Dispositif</th><th>Ce qu&rsquo;il finance</th><th>Pour vous</th><th>Valeur si obtenue</th><th>Statut</th></tr></thead>
+      <tbody></tbody></table></div>
+
+    <h3 class="diag-h">Piste de montage</h3>
+    <div class="two" id="d_montage"></div>
+
+    <h3 class="diag-h">Suite&nbsp;: pr&eacute;parer le dossier</h3>
+    <div class="two">
+      <div class="block">
+        <h3>Avant de rencontrer la banque</h3>
+        <ul class="check" id="d_etapes"></ul>
+      </div>
+      <div class="block diag-noprint">
+        <h3>Aller plus loin</h3>
+        <div class="btnrow" style="margin-bottom:10px">
+          <button class="btn" type="button" id="d_print">Imprimer la fiche de synth&egrave;se</button>
+          <button class="btn" type="button" id="d_dash">Ouvrir dans le tableau de bord</button>
+        </div>
+        <p class="tnote" id="d_dashnote">Le tableau de bord reprend votre puissance et votre consommation&nbsp;:
+          dette, DSCR, sensibilit&eacute;s et stress test y sont d&eacute;taill&eacute;s.</p>
+        <button class="btn diag-ghost" type="button" id="d_reset">Modifier mes r&eacute;ponses</button>
+      </div>
+    </div>
+  </div>
+</section>
 <footer class="wrap">
   <b>Donn&eacute;es v&eacute;rifi&eacute;es au 14&nbsp;octobre 2026&nbsp;:</b> tarif ONEE moyenne tension et
   postes horaires (arr&ecirc;t&eacute; n&deg;&nbsp;2451.14), rachat de l&rsquo;exc&eacute;dent et plafond
@@ -1419,6 +1592,37 @@ const DSCR_BANDS=[
 // ce que mesure le DSCR affiche : a repeter partout ou il apparait
 const DSCR_BASE="production centrale (hypothèse, pas de P90), année 13 incluse";
 const DSCR_BASE_COURT="base centrale, an 13 inclus";
+
+// ---- dispositifs d'aide (section 11, diagnostic) ------------------------
+// Consultes le 10/11/2026. Aucune aide n'entre dans un calcul de base : le diagnostic
+// affiche seulement sa valeur « si obtenue ». base = assiette du taux (dette | capex | etude).
+// Criteres : caMax/caMin en DH HT, effMax en salaries, secteurs (absent = tous).
+const AIDES=[
+ {id:"geff",nom:"GEFF III",organisme:"BERD, via une banque partenaire",nature:"Prime à l’investissement",
+  taux:.08,base:"dette",plafond:null,effMax:3000,
+  texte:"8 % du montant financé (prêt ou leasing), 15 % pour l’adaptation climatique, le numérique et l’économie circulaire ; versée après achèvement et vérification du projet",
+  reserve:"Éligibilité du photovoltaïque en toiture à confirmer sur le sélecteur de technologies GEFF",
+  statut:"Reel",source:"ebrdgeff.com/morocco-geff-3 (Grant support, Eligibility criteria)"},
+ {id:"tatwir",nom:"Tatwir Croissance Verte",organisme:"Maroc PME",nature:"Prime à l’investissement",
+  taux:.30,base:"capex",plafond:null,caMax:200e6,
+  texte:"30 % de l’investissement technologique ; efficacité énergétique et intégration des énergies renouvelables",
+  reserve:"Plafond non publié ; apport en fonds propres de 10 % ou 20 % selon les sources",
+  statut:"A verifier",source:"Bank of Africa, page Tatwir Croissance Verte ; marocpme.gov.ma non lisible le 10/11/2026"},
+ {id:"pact",nom:"PACT’Décarbonation / Eau",organisme:"Maroc PME",nature:"Subvention du conseil",
+  taux:.80,base:"etude",plafond:1e6,caMax:200e6,
+  texte:"80 % du coût du conseil et de l’expertise technique (diagnostic énergie, bilan carbone), plafond 1 MDH ; ne finance pas les équipements",
+  reserve:"Source : cabinet de conseil (mokawala.ma, vérifié le 24/09/2026), à confirmer sur marocpme.gov.ma",
+  statut:"A verifier",source:"mokawala.ma, fiche PACT’Décarbonation / Eau"},
+ {id:"istidama",nom:"ISTIDAMA — Ecotaqa Agro-industrie",organisme:"Crédit Agricole du Maroc, fonds AFD",nature:"Prime sur le prêt",
+  taux:.10,base:"dette",plafond:1e6,caMax:175e6,secteurs:["agro"],
+  texte:"10 % du prêt éligible, plafond 1 MDH ; photovoltaïque éligible (hors pompage) ; versée après l’investissement, dans la limite des fonds AFD",
+  reserve:"Investissement à réaliser dans les 6 mois suivant le décaissement du prêt",
+  statut:"Reel",source:"creditagricole.ma, programme ISTIDAMA"}];
+// hypotheses propres au diagnostic (le reste vient des curseurs du tableau de bord)
+const DIAG={m2ParKwc:6.5, prixKwhFacture:0.8418, kwcPas:50};
+AIDES.forEach(a=>HYPO.push([a.nom+" ("+a.organisme+")",a.texte,a.statut,a.source,"10/11/2026"]));
+HYPO.push(["Surface par kWc (diagnostic)","6,5 m² par kWc, toiture ou ombrière","Hypothese","Ratio du cas d’étude, à remplacer par un calepinage","—"],
+  ["Prix moyen du kWh pour convertir une facture (diagnostic)","0,8418 DH HT, tarif heures pleines du cas d’étude","Hypothese","Approximation : le prix moyen réel dépend des postes horaires","—"]);
 
 
 const PROD=[[0,0,0,0,0,0,0,0.00135488,0.00433041,0.00687088,0.00872106,0.00969508,0.00969508,0.00872106,0.00687088,0.00433041,0.00135488,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0.00237777,0.00493038,0.00706324,0.00859477,0.00939458,0.00939458,0.00859477,0.00706324,0.00493038,0.00237777,0,0,0,0,0,0,0],[0,0,0,0,0,0,0.00110487,0.0039002,0.00641921,0.00848341,0.00994657,0.010705,0.010705,0.00994657,0.00848341,0.00641921,0.0039002,0.00110487,0,0,0,0,0,0],[0,0,0,0,0,0,0.00254907,0.005063,0.00727879,0.00906596,0.0103193,0.010965,0.010965,0.0103193,0.00906596,0.00727879,0.005063,0.00254907,0,0,0,0,0,0],[0,0,0,0,0,0.00114851,0.00366584,0.00599648,0.00802172,0.00963843,0.0107643,0.0113419,0.0113419,0.0107643,0.00963843,0.00802172,0.00599648,0.00366584,0.00114851,0,0,0,0,0],[0,0,0,0,0,0.00177356,0.00425552,0.00653527,0.0085045,0.0100696,0.0111563,0.0117128,0.0117128,0.0111563,0.0100696,0.0085045,0.00653527,0.00425552,0.00177356,0,0,0,0,0],[0,0,0,0,0,0.00152883,0.00408936,0.00644945,0.0084934,0.010121,0.0112526,0.0118326,0.0118326,0.0112526,0.010121,0.0084934,0.00644945,0.00408936,0.00152883,0,0,0,0,0],[0,0,0,0,0,0.00044841,0.00318682,0.00574885,0.0079927,0.00979418,0.0110536,0.0117012,0.0117012,0.0110536,0.00979418,0.0079927,0.00574885,0.00318682,0.00044841,0,0,0,0,0],[0,0,0,0,0,0,0.00177363,0.004584,0.00709272,0.0091347,0.0105756,0.0113205,0.0113205,0.0105756,0.0091347,0.00709272,0.004584,0.00177363,0,0,0,0,0,0],[0,0,0,0,0,0,0.00010187,0.00308832,0.00582758,0.00810041,0.00972488,0.010571,0.010571,0.00972488,0.00810041,0.00582758,0.00308832,0.00010187,0,0,0,0,0,0],[0,0,0,0,0,0,0,0.00166551,0.0045485,0.00699456,0.00876872,0.00970056,0.00970056,0.00876872,0.00699456,0.0045485,0.00166551,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0.00095629,0.00392178,0.00647279,0.00833972,0.00932527,0.00932527,0.00833972,0.00647279,0.00392178,0.00095629,0,0,0,0,0,0,0]];
@@ -1886,7 +2090,7 @@ document.querySelectorAll("input[type=range]").forEach(i=>i.addEventListener("in
 
 
 // ---- navigation entre sections ----------------------------------------
-const VIEWS=["v0","v1","v2","v3","v7","v4","v5","v8","v9","v6","v10"];
+const VIEWS=["v0","v1","v2","v3","v7","v4","v5","v8","v9","v6","v10","v11"];
 const ORDER=VIEWS;
 // le dock (nav.tabsnav) et le rail lateral partagent data-view et aria-current
 const NAVBTN="nav.tabsnav button, nav.rail button";
@@ -1936,7 +2140,9 @@ const TOC=[
  ["v6","09","Guide de travail",
   "Mode d\u2019emploi du site, plan en douze semaines, r\u00f4les, architecture Excel, plan du rapport et checklist."],
  ["v10","10","Note m\u00e9thodologique",
-  "La note d\u2019annexe sur l\u2019usage de l\u2019outil d\u2019IA, le journal des trois corrections et ce qui reste \u00e0 confirmer."]];
+  "La note d\u2019annexe sur l\u2019usage de l\u2019outil d\u2019IA, le journal des trois corrections et ce qui reste \u00e0 confirmer."],
+ ["v11","11","Diagnostic de financement",
+  "Pour un autre site industriel\u00a0: cinq questions, un ordre de grandeur calcul\u00e9 par le mod\u00e8le, les aides v\u00e9rifi\u00e9es et la piste de montage."]];
 $("toc").innerHTML=TOC.map(([v,n,t,d])=>
   '<li><button data-go="'+v+'"><span class="n">'+n+'</span>'+
   '<span><span class="t" style="display:block">'+t+'</span>'+
@@ -2216,7 +2422,7 @@ renderRisks();
 // ---- lien profond et clavier -------------------------------------------
 const SLUG={v0:"sommaire",v1:"problematique",v2:"motscles",v3:"hypotheses",
   v7:"methode",v4:"tableaudebord",v5:"comparaison",v8:"risques",
-  v9:"soutenance",v6:"guide",v10:"methodologie"};
+  v9:"soutenance",v6:"guide",v10:"methodologie",v11:"diagnostic"};
 const UNSLUG=Object.fromEntries(Object.entries(SLUG).map(([k,v])=>[v,k]));
 function syncHash(id){try{history.replaceState(null,"","#"+SLUG[id]);}catch(e){}}
 function fromHash(){const h=(location.hash||"").replace("#","");
@@ -2276,6 +2482,180 @@ function renderSoutenance(){
 
 // ---- premier rendu, une fois TOUT le script defini --------------------
 render();
+
+
+// ---- section 11 : diagnostic de financement ------------------------------
+// Meme moteur que le tableau de bord : seules la puissance et la consommation changent.
+// Aucune aide dans le calcul de base ; AIDES (01-data.js) donne une valeur « si obtenue ».
+// Ce script ne participe pas a render() : il peut se charger apres 05-views.js.
+let diagObj="facture", diagLast=null;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const SECTEURS={agro:"Agro-industrie",manuf:"Manufacturier",logis:"Logistique",autre:"Autre industrie"};
+
+$("d_objectif").addEventListener("click",e=>{
+  const b=e.target.closest("[data-obj]"); if(!b)return;
+  diagObj=b.dataset.obj;
+  $("d_objectif").querySelectorAll("[data-obj]").forEach(x=>{
+    x.setAttribute("aria-checked",String(x===b)); x.setAttribute("aria-pressed",String(x===b));});});
+
+function diagStep(n){
+  document.querySelectorAll(".diagsteps li").forEach(li=>{
+    if(+li.dataset.step===n)li.setAttribute("aria-current","step");
+    else li.removeAttribute("aria-current");});}
+
+function diagInputs(){
+  const num=id=>{const v=$(id).value.trim(); return v===""?null:+v;};
+  return {secteur:$("d_secteur").value, ville:$("d_ville").value.trim(),
+    facture:num("d_facture"), kwc:num("d_kwc"), surface:num("d_surface"), type:$("d_type").value,
+    ca:+$("d_ca").value, eff:+$("d_eff").value, objectif:diagObj};}
+
+// eligibilite a priori, sur les seuls criteres publies
+function eligible(a,d){
+  if(a.secteurs&&!a.secteurs.includes(d.secteur))return [false,"réservé à l’agro-industrie"];
+  if(a.caMax&&d.ca>a.caMax)return [false,"chiffre d’affaires au-delà de "+nf.format(a.caMax/1e6)+" MDH"];
+  if(a.effMax&&d.eff>a.effMax)return [false,"effectif au-delà de "+nf.format(a.effMax)+" salariés"];
+  return [true,a.reserve];}
+
+function valeurAide(a,r){
+  if(a.base==="etude")return pct(a.taux,0)+" du coût de l’étude, plafond "+mMAD(a.plafond)+
+    " DH (coût de l’étude non renseigné)";
+  const assiette=a.base==="dette"?r.dette:r.capexHT;
+  let v=assiette*a.taux; const cap=a.plafond&&v>a.plafond; if(cap)v=a.plafond;
+  return mad(v)+" ("+pct(v/r.capexHT,1)+" du CAPEX"+(cap?", plafonnée":"")+")"+
+    (a.base==="dette"?" sur un prêt de "+mMAD(r.dette)+" DH":"");}
+
+function diagRun(d){
+  const p=Object.assign(params(),{chocp:0,choct:0,chocc:0,choci:0});
+  p.conso=12*d.facture/DIAG.prixKwhFacture;
+  const cap=Math.floor(d.surface/DIAG.m2ParKwc);
+  // au-dela d'une production de 1,3 fois la consommation, chaque kWc part au reseau
+  const kwhParKwc=p.prodspec*p.pr*(1-PERTE1);
+  const haut=Math.min(cap,Math.ceil(1.3*p.conso/kwhParKwc));
+  let kwc,mode;
+  if(d.kwc){kwc=Math.min(d.kwc,cap); mode=d.kwc>cap?"limitée par la surface":"puissance visée";}
+  else{let best=null;
+    for(let k=DIAG.kwcPas;k<=haut;k+=DIAG.kwcPas){
+      const v=engine(Object.assign({},p,{kwc:k}),SCEN[0]).van; if(!best||v>best[1])best=[k,v];}
+    kwc=best?best[0]:0;
+    mode=best&&best[0]+DIAG.kwcPas>cap?"limitée par la surface":"optimum de VAN";}
+  if(kwc<DIAG.kwcPas)return null;
+  p.kwc=kwc;
+  return {p:p,r:engine(p,SCEN[0]),mode:mode,cap:cap};}
+
+function kpi(k,v,n,c){return '<div class="kpi"><div class="k">'+k+'</div><div class="v '+(c||"")+'">'+v+
+  '</div><div class="n">'+n+'</div></div>';}
+
+function diagRender(d,res){
+  const {p,r,mode}=res, facAn=12*d.facture;
+  const ville=d.ville?esc(d.ville):"votre site";
+  $("d_resume").innerHTML=SECTEURS[d.secteur]+(d.ville?" à "+esc(d.ville):"")+
+    " · consommation estimée à "+nf.format(Math.round(p.conso/1000))+" MWh/an d’après la facture (prix moyen supposé "+
+    dec(DIAG.prixKwhFacture,4)+" DH/kWh HT) · productible de Tanger"+(/tanger/i.test(d.ville)?"":", à remplacer par une simulation PVGIS pour "+ville)+
+    " · profil de charge de l’usine du cas d’étude (2×8, arrêt en août).";
+  $("d_kpis").innerHTML=[
+    kpi("Puissance retenue",nf.format(p.kwc)+" kWc",mode+" · ≈ "+nf.format(p.kwc*DIAG.m2ParKwc)+" m²"),
+    kpi("Production année 1",nf.format(Math.round(r.prodAn1/1000))+" MWh","autoconsommée à "+pct(r.tauxAuto)),
+    kpi("Économie année 1",mMAD(r.ecoAn1)+" DH","soit "+pct(r.ecoAn1/facAn)+" de la facture annuelle",r.ecoAn1>0?"pos":""),
+    kpi("CAPEX HT",mMAD(r.capexHT)+" DH",nf.format(p.capex)+" DH/kWc, études incluses"),
+    kpi("TRI du projet",pct(r.tri),"sans dette ni aide",r.tri>R?"pos":"neg"),
+    kpi("VAN du projet",mMAD(r.van)+" DH","actualisée à "+pct(R,0),r.van>0?"pos":"neg"),
+    kpi("LCOE",dec(r.lcoe,3)+" DH","contre "+dec(r.tarifMoyen,3)+" DH évités",r.lcoe<r.tarifMoyen?"pos":"neg"),
+    kpi("Payback actualisé",r.payback+" ans","sur 25 ans de durée de vie")].join("");
+
+  const el=AIDES.map(a=>[a,eligible(a,d)]);
+  $("d_aides").querySelector("tbody").innerHTML=el.map(([a,[ok,why]])=>{
+    const [cls,lab]=BADGE[a.statut];
+    return "<tr><td><b>"+a.nom+"</b><br><span class='tnote'>"+a.organisme+"</span></td>"+
+      "<td>"+a.texte+"</td>"+
+      "<td>"+(ok?"<span class='el el-oui'>✓ Éligible a priori</span>":"<span class='el el-non'>✕ Non éligible</span>")+
+        (why?"<br><span class='tnote'>"+why+"</span>":"")+"</td>"+
+      "<td>"+(ok?valeurAide(a,r):"—")+"</td>"+
+      "<td><span class='badge "+cls+"'>"+(a.statut==="Reel"?"✓ ":"? ")+lab+"</span></td></tr>";}).join("");
+
+  // piste de montage selon l'objectif ; les chiffres viennent du montage A (credit classique)
+  const bd=dscrBand(r.dette>0?r.dscrMin:null), ok=el.filter(([,e])=>e[0]).map(([a])=>a.nom);
+  let piste;
+  if(d.objectif==="zerocapex")piste=
+    "<h3>Piste prioritaire : PPA ou tiers-investissement</h3>"+
+    "<p class='tnote'>Un investisseur finance, possède et exploite la centrale ; vous achetez le kWh produit, sans CAPEX. "+
+    "L’économie dépend de l’écart entre votre tarif évité ("+dec(r.tarifMoyen,3)+" DH HT) et le prix proposé.</p>"+
+    "<label class='field' style='margin-top:10px'>Prix du kWh proposé par l’investisseur (DH HT)"+
+    "<input id='d_ppa' type='number' min='0' step='0.01' inputmode='decimal' placeholder='à demander à l’investisseur'></label>"+
+    "<p class='tnote' id='d_ppaout'></p>"+
+    "<p class='tnote'>GEFF III : une ESCO doit reverser intégralement la prime au bénéficiaire final. "+
+    "À vérifier : le régime de la loi 82-21 applicable à une centrale exploitée par un tiers.</p>";
+  else if(d.objectif==="primes")piste=
+    "<h3>Piste prioritaire : crédit vert via une banque partenaire</h3>"+
+    "<p class='tnote'>Dispositifs a priori ouverts : "+(ok.length?ok.join(", "):"aucun selon vos critères")+
+    ". Les primes GEFF III et ISTIDAMA sont calculées sur le prêt et versées après vérification du projet : "+
+    "le dossier s’ouvre avec la banque <b>avant</b> la commande des équipements.</p>"+
+    "<p class='tnote'>Sans aucune prime, le projet affiche déjà un TRI de "+pct(r.tri)+" : une prime améliore la rentabilité, elle ne la crée pas.</p>";
+  else piste=
+    "<h3>Piste prioritaire : crédit vert bancaire</h3>"+
+    "<p class='tnote'>Avec "+pct(SCEN[0].quotite,0)+" de dette à "+pct(SCEN[0].taux,2)+" sur "+SCEN[0].mat+
+    " ans (montage A du cas d’étude), l’annuité est de "+mMAD(r.annuite)+" DH pour une économie de "+mMAD(r.ecoAn1)+
+    " DH l’année 1. TRI actionnaire : "+pct(r.triAct)+".</p>"+
+    (bd?"<p class='tnote'>DSCR min "+dec(r.dscrMin)+"x ("+DSCR_BASE_COURT+") : <b>"+bandPhrase(bd)+"</b>."+
+      (bd.cls==="ok"?"":" Pour le remonter : allonger la maturité ou réduire la quotité (curseurs du tableau de bord).")+"</p>":"");
+  $("d_montage").innerHTML="<div class='block'>"+piste+"</div>"+
+    "<div class='block'><h3>Les quatre options</h3><div class='tscroll'><table class='txt'>"+
+    "<thead><tr><th>Option</th><th>CAPEX pour vous</th><th>Propriétaire</th><th>Primes perçues par</th></tr></thead><tbody>"+
+    "<tr><td>Fonds propres</td><td>100 %</td><td>Vous</td><td>Vous (Tatwir si éligible)</td></tr>"+
+    "<tr><td>Crédit vert</td><td>"+pct(1-SCEN[0].quotite,0)+" d’apport</td><td>Vous</td><td>Vous (GEFF III, ISTIDAMA)</td></tr>"+
+    "<tr><td>Leasing</td><td>Faible</td><td>Le bailleur</td><td>Vous (GEFF III couvre le leasing)</td></tr>"+
+    "<tr><td>PPA / tiers-investissement</td><td>Aucun</td><td>L’investisseur</td><td>L’investisseur ou l’ESCO</td></tr>"+
+    "</tbody></table></div></div>";
+  const ppa=$("d_ppa");
+  if(ppa)ppa.addEventListener("input",()=>{
+    const v=ppa.value.trim()===""?null:+ppa.value;
+    $("d_ppaout").textContent=v===null?"Indisponible — entrée manquante : prix du kWh PPA.":
+      "Économie année 1 ≈ "+mMAD((r.tarifMoyen-v)*r.autoT)+" DH sur "+nf.format(Math.round(r.autoT/1000))+
+      " MWh autoconsommés ("+(v<r.tarifMoyen?"écart de ":"surcoût de ")+dec(Math.abs(r.tarifMoyen-v),3)+" DH/kWh).";});
+  if(ppa)ppa.dispatchEvent(new Event("input"));
+
+  const pact=el.find(([a])=>a.id==="pact")[1][0], ist=el.find(([a])=>a.id==="istidama")[1][0];
+  $("d_etapes").innerHTML=[
+    "<b>Douze mois de factures</b> et si possible la courbe de charge : le profil utilisé ici est celui du cas d’étude.",
+    "<b>Une simulation PVGIS</b> de "+ville+" : le productible utilisé est celui de Tanger.",
+    pact?"<b>Le diagnostic énergétique</b> peut être pris en charge à 80 % par PACT’Décarbonation (à confirmer auprès de Maroc PME).":null,
+    "<b>Le dossier de financement</b> s’ouvre avec la banque partenaire avant la commande des équipements.",
+    ist?"<b>ISTIDAMA</b> : l’investissement doit être réalisé dans les 6 mois suivant le décaissement du prêt.":null,
+    "<b>Le raccordement</b> : faire confirmer par le distributeur le régime applicable à "+nf.format(p.kwc)+" kWc (loi 82-21, section 01)."
+  ].filter(Boolean).map(t=>"<li><span>"+t+"</span></li>").join("");
+
+  // le tableau de bord n'accepte que ses plages de curseurs
+  const kOk=p.kwc>=+$("kwc").min&&p.kwc<=+$("kwc").max, cOk=p.conso/1e6>=+$("conso").min&&p.conso/1e6<=+$("conso").max;
+  $("d_dash").disabled=!(kOk&&cOk);
+  $("d_dashnote").textContent=kOk&&cOk?
+    "Le tableau de bord reprend votre puissance et votre consommation, arrondies au pas de ses curseurs : dette, DSCR, sensibilités et stress test y sont détaillés.":
+    "Hors des plages du tableau de bord ("+$("kwc").min+" à "+nf.format(+$("kwc").max)+" kWc, "+$("conso").min+" à "+$("conso").max+" GWh/an).";
+}
+
+$("diagform").addEventListener("submit",e=>{
+  e.preventDefault();
+  const d=diagInputs(), err=$("d_err");
+  if(!(d.facture>0)){err.textContent="Indiquez la facture mensuelle : elle fixe la consommation à couvrir.";$("d_facture").focus();return;}
+  if(!(d.surface>0)){err.textContent="Indiquez la surface disponible : elle plafonne la puissance.";$("d_surface").focus();return;}
+  const res=diagRun(d);
+  if(!res){err.textContent="Surface insuffisante pour "+DIAG.kwcPas+" kWc (≈ "+nf.format(DIAG.kwcPas*DIAG.m2ParKwc)+" m²).";return;}
+  err.textContent=""; diagLast={d:d,res:res};
+  diagRender(d,res);
+  $("diagform").hidden=true; $("diagout").hidden=false; diagStep(2);
+  $("d_titre").focus();
+});
+$("d_reset").addEventListener("click",()=>{
+  $("diagout").hidden=true; $("diagform").hidden=false; diagStep(1); $("d_facture").focus();});
+$("d_print").addEventListener("click",()=>{
+  diagStep(3);
+  document.documentElement.classList.add("print-diag");
+  window.print();});
+window.addEventListener("afterprint",()=>document.documentElement.classList.remove("print-diag"));
+$("d_dash").addEventListener("click",()=>{
+  if(!diagLast)return;
+  const {p}=diagLast.res;
+  $("kwc").value=Math.round(p.kwc/100)*100;
+  $("conso").value=Math.round(p.conso/1e6*2)/2;
+  goTo("v4");});
 
 </script>
 </body>

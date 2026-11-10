@@ -17,8 +17,10 @@ JS_DIR = ROOT / "assets" / "js"
 # L'ordre des fragments de corps, et celui des scripts, sont significatifs :
 # 05-views.js appelle render() en dernier et a besoin des donnees des scripts precedents.
 BODY = ["10-intro.html", "20-chaine.html", "30-dashboard.html", "40-risques.html",
-        "50-soutenance.html", "60-guide.html", "70-methodologie.html", "90-footer.html"]
-SCRIPTS = ["01-data.js", "02-engine.js", "03-ui.js", "04-nav.js", "05-views.js"]
+        "50-soutenance.html", "60-guide.html", "70-methodologie.html", "80-diagnostic.html",
+        "90-footer.html"]
+# 06-diag.js ne participe pas a render() : il peut suivre 05-views.js.
+SCRIPTS = ["01-data.js", "02-engine.js", "03-ui.js", "04-nav.js", "05-views.js", "06-diag.js"]
 # Outils de developpement : charges dans index.html seulement, jamais dans dist/site.html.
 DEV_SCRIPTS = ["dev-edit.js"]
 

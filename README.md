@@ -1,10 +1,11 @@
 # Projet 5 — Financement d'une centrale photovoltaïque industrielle
 
 Site de restitution du projet de semestre du module *Montage financier II*
-(5e année Génie financier, EMSI Tanger). Onze sections : la problématique,
+(5e année Génie financier, EMSI Tanger). Douze sections : la problématique,
 le lexique, les hypothèses sourcées, la chaîne de calcul, un tableau de bord
 interactif, la comparaison des trois montages, les risques, la préparation de
-la soutenance, le guide de travail et la note méthodologique.
+la soutenance, le guide de travail, la note méthodologique et un diagnostic
+de financement pour un autre site industriel (aides vérifiées, piste de montage).
 
 ## Lancer le site
 
@@ -26,6 +27,7 @@ assets/js/02-engine.js  le moteur de calcul : matrices horaires, scénarios, fon
 assets/js/03-ui.js      lecture des curseurs, graphiques SVG, tableaux
 assets/js/04-nav.js     navigation entre sections, sommaire, filtres
 assets/js/05-views.js   chaîne de calcul, tornade, risques, liens profonds, appel final à render()
+assets/js/06-diag.js    section 11 : diagnostic de financement (hors render(), chargé après)
 src/*.html              fragments de corps, un par bloc de sections
 build.py                assemble index.html et dist/site.html
 dist/site.html          le site en un seul fichier autonome (partage, remise)
@@ -36,12 +38,13 @@ test.mjs                test de bout en bout (Playwright) : sections, liens, dé
 
 ```bash
 python3 build.py     # régénère index.html et dist/site.html depuis src/ et assets/
-node test.mjs        # vérifie les onze sections, les liens profonds et la console
+node test.mjs        # vérifie les douze sections, les liens profonds et la console
 ```
 
 L'ordre des scripts est significatif : `05-views.js` appelle `render()` en
 dernier et dépend des données définies par les scripts précédents. Si vous
-ajoutez un script, ajoutez-le **avant** celui-là dans `SCRIPTS` (`build.py`).
+ajoutez un script, ajoutez-le **avant** celui-là dans `SCRIPTS` (`build.py`),
+sauf s'il ne participe pas à `render()`, comme `06-diag.js`.
 
 ## Ajouter une section
 
