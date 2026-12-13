@@ -157,6 +157,23 @@ function renderSoutenance(){
     "aucun montage ne garde une VAN actionnaire positive (le moins touché : "+nom(bestS)+", "+M(sH[bestS])+")");
   if(aide>=0){const vA=engine(st,SCEN[aide]).vanAct;
     stress+=" ; avec le prêt vert, s’il est accordé, "+nom(aide)+" serait à "+(vA>0?"+":"")+M(vA);}
+  // le stress doit etre lu sur la VAN du projet (identique pour les trois montages) ET sur le DSCR
+  const vS=engine(st,SCEN[0]);
+  const stressLecture=vS.van<0?
+    "Sous ce stress, la VAN du projet elle-même est négative ("+M(vS.van)+", quel que soit le montage) et le DSCR du montage "+
+      nom(0)+" tombe à "+dec(vS.dscrMin)+"x : ne dites pas que le risque n’est que bancaire, il est aussi économique":
+    "Sous ce stress, la VAN du projet reste positive ("+M(vS.van)+") mais le DSCR du montage "+nom(0)+" tombe à "+
+      dec(vS.dscrMin)+"x : le risque y est d’abord bancaire";
+  // lecture du DSCR du montage A : bande sourcee, tarif qui fait franchir le plancher, annee suivante, dette recalee
+  const bA=dscrBand(A.dscrMin), plancher=DSCR_BANDS[1].max;
+  const fD=tr=>engine(Object.assign({},p,{tarif:tr}),SCEN[0]).dscrMin;
+  let seuilD="";
+  if(A.dscrMin>=plancher&&fD(0.15)<plancher){let lo=0.15,hi=p.tarif;
+    for(let i=0;i<48;i++){const m=(lo+hi)/2; fD(m)>=plancher?hi=m:lo=m;}
+    seuilD="Une baisse de "+pct(1-hi/p.tarif,1)+" du tarif (à "+dec(hi,3)+" DH) suffit à passer sous le plancher de "+
+      dec(plancher)+"x.";}
+  const dN=A.y.dscr[anA+1];
+  const rc=engine(p,Object.assign({},SCEN[0],{quotite:.75,mat:12}));
   const tp=seuil(p,SCEN[0],"tarif",0.15,p.tarif,false);
   const reco="le montage "+SCEN[best].name+(aide>=0&&res[aide].apv.total>rang[0].apv?
     " ; le prêt vert ("+nom(aide)+"), s’il est accordé, y ajouterait "+M(res[aide].apv.total-rang[0].apv):"");
@@ -170,6 +187,11 @@ function renderSoutenance(){
       (aide>=0?" ; "+nom(aide)+" n’atteint "+M(res[aide].apv.total)+" que si le prêt vert est accordé":""),
     dscrB:dec(res[1].dscrMin)+"x", van:dec(A.van/1e6,3)+" M DH",
     dscrA:dec(A.dscrMin)+"x", anA:"année "+anA,
+    stressLecture:stressLecture,
+    bandeA:bA?bandPhrase(bA):"hors bandes", seuilD:seuilD,
+    dscrSuiv:dN!=null&&isFinite(dN)?"l’année suivante, il est déjà à "+dec(dN)+"x":"le service de la dette s’arrête ensuite",
+    recal:"75 % de dette sur 12 ans, au taux du montage "+nom(0)+", qui donne un DSCR minimal de "+dec(rc.dscrMin)+
+      "x et une VAN actionnaire de "+M(rc.vanAct)+" (contre "+M(A.vanAct)+")",
     dscrC:dec(res[2].dscrMin)+"x", dscrCsans:dec(hors[2].dscrMin)+"x",
     stress:stress,
     seuilT:tp!==null?dec(tp,4)+" DH":"—", seuilP:tp!==null?pct(1-tp/p.tarif,1):"—"};
