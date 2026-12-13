@@ -7,6 +7,24 @@ interactif, la comparaison des trois montages, les risques, la préparation de
 la soutenance, le guide de travail, la note méthodologique et un diagnostic
 de financement pour un autre site industriel (aides vérifiées, piste de montage).
 
+## Livrables : rapport, présentation et validation
+
+Le dossier [`livrables/`](livrables/Photovoltaic_Project_Finance/) regroupe
+les documents produits à partir de ce site, sans en modifier le code :
+
+| Livrable | Fichiers |
+|---|---|
+| Rapport (88 pages) | [PDF](livrables/Photovoltaic_Project_Finance/01_Rapport/01_Rapport_Montage_Financier_Photovoltaique.pdf) · [Word](livrables/Photovoltaic_Project_Finance/01_Rapport/01_Rapport_Montage_Financier_Photovoltaique.docx) |
+| Présentation (39 diapositives) | [PDF](livrables/Photovoltaic_Project_Finance/02_Presentation/02_Presentation_Montage_Financier_Photovoltaique.pdf) · [PowerPoint](livrables/Photovoltaic_Project_Finance/02_Presentation/02_Presentation_Montage_Financier_Photovoltaique.pptx) |
+| Audit de l'application (9 pages) | [PDF](livrables/Photovoltaic_Project_Finance/05_Validation/Rapport_Audit.pdf) |
+| Visualisations (53 figures PNG et SVG, 6 pages HTML) | [dossier](livrables/Photovoltaic_Project_Finance/03_Visualisations/) |
+| Captures de l'application (18) | [dossier](livrables/Photovoltaic_Project_Finance/04_Application_Screenshots/) |
+| Validation des calculs | [dossier](livrables/Photovoltaic_Project_Finance/05_Validation/Validation_Calculs/) |
+
+Le guide du dossier, [LISEZ-MOI.md](livrables/Photovoltaic_Project_Finance/LISEZ-MOI.md),
+explique comment lire et régénérer ces pièces. Les scripts qui recalculent
+chaque chiffre à partir du moteur du site sont dans [`livrables/_build/`](livrables/_build/).
+
 ## Lancer le site
 
 Aucune dépendance, aucun outil de compilation. Ouvrir `index.html` dans un
@@ -32,6 +50,7 @@ src/*.html              fragments de corps, un par bloc de sections
 build.py                assemble index.html et dist/site.html
 dist/site.html          le site en un seul fichier autonome (partage, remise)
 test.mjs                test de bout en bout (Playwright) : sections, liens, débordement, erreurs
+livrables/              rapport, présentation, figures, captures, audit et validation des calculs
 ```
 
 ## Reconstruire
