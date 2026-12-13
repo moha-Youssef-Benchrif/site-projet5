@@ -11,11 +11,11 @@ VAL_DIR = HERE.parent / "Photovoltaic_Project_Finance" / "05_Validation"
 (VAL_DIR / "Validation_Calculs").mkdir(parents=True, exist_ok=True)
 
 d = Doc("Rapport d’audit de l’application et validation des calculs", "Montage financier d’un projet photovoltaïque : application « Montage PV Tanger »",
-        dict(tag="Annexe de contrôle · décembre 2026", lines=[("Périmètre", "Dépôt site-projet5, branche refonte-verre, moteur 02-engine.js"), ("Date", "13 décembre 2026"), ("Règle", "L’application n’a pas été modifiée")]))
+        dict(tag="Annexe de contrôle · décembre 2026", lines=[("Périmètre", "Dépôt site-projet5, branche refonte-verre, moteur 02-engine.js"), ("Date", "13 décembre 2026"), ("Règle", "L’application n’a pas été modifiée pendant l’audit"), ("Mise à jour", "13 décembre 2026 : anomalie A12 corrigée dans l’application (commit 7a9d904)")]))
 d.raw("marker")
 d.h(1, "Objet et méthode", numbered=False)
 d.p("Ce document consigne l’audit de l’application et la validation indépendante de ses calculs, menés avant la rédaction du rapport et de la présentation. **Aucun fichier de l’application n’a été modifié** pour ce travail ; "
-    "les anomalies sont documentées, non corrigées.")
+    "les anomalies sont documentées, non corrigées. **Seule A12 a été corrigée ensuite**, à la demande de l’auteur du projet (commit `7a9d904`) : voir le tableau des anomalies.")
 d.ul(["**Lecture du code** : moteur (`02-engine.js`), données (`01-data.js`), interface et vues (`03` à `06`), assemblage (`build.py`), test (`test.mjs`).",
       "**Exécution** : le moteur est chargé tel quel dans Node.js et appelé sur des jeux de paramètres (pont en lecture seule) ; l’interface est exécutée dans Chromium pour les captures.",
       "**Ré-implémentation indépendante** en Python (`pyengine.py`), écrite à partir de la lecture du code, comparée au moteur sur 8 cas nommés et 400 configurations aléatoires (graine 20261213).",
@@ -40,7 +40,8 @@ d.h(1, "Matrice d’audit", numbered=False)
 d.table(["Module", "Fonctionnalité", "Méthode de calcul", "Résultat attendu", "Résultat obtenu", "Statut"], audit_rows(), caption="Matrice d’audit de l’application", widths=[9, 14, 25, 20, 20, 12], small=True,
         note="Statuts : Validé ; Validé avec réserve ; Anomalie ; Testé (non vérifiable exactement) ; Non testé.")
 d.h(1, "Anomalies et observations", numbered=False)
-d.table(["N°", "Constat", "Effet", "Gravité", "Correction proposée"], anomalies(), caption="Anomalies et observations", widths=[5, 38, 24, 9, 24], small=True)
+d.table(["N°", "Constat", "Effet", "Gravité", "Correction proposée"], anomalies(), caption="Anomalies et observations", widths=[5, 38, 24, 9, 24], small=True,
+        note="Constats établis à la date de l’audit. A1 à A11 restent ouvertes ; A12 a été corrigée après l’audit (commit 7a9d904, vérifié par une relecture du site reconstruit).")
 d.h(1, "Fonctionnalités testées, non testées et perspectives", numbered=False)
 d.table(["Catégorie", "Contenu"], [["Existantes et testées", "Curseurs, verdict par bandes, indicateurs, comparaison hors aide, stress test, seuils, tornade, diagnostic de financement, thème clair et sombre, impression de la fiche"],
                                    ["Existante, non reproductible", "Simulation de Monte Carlo intégrée (Math.random, 2 000 tirages) : exécutée, non vérifiable à l’identique"],

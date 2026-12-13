@@ -1,7 +1,7 @@
 # Montage financier d'un projet photovoltaïque : dossier de livraison
 
 Produit le 13 décembre 2026 à partir de l'application du dépôt `site-projet5` (branche `refonte-verre`).
-**L'application n'a pas été modifiée** (vérifié par `git status` sur `assets/`, `src/`, `build.py`, `index.html`, `dist/`, `test.mjs`).
+**L'application n'a pas été modifiée pendant l'audit** (vérifié par `git status` sur `assets/`, `src/`, `build.py`, `index.html`, `dist/`, `test.mjs`). Une seule correction a été apportée ensuite, à la demande de l'auteur : l'anomalie A12 (textes de la section Soutenance), commit `7a9d904`.
 
 ## Contenu
 
@@ -34,7 +34,7 @@ Les analyses suivantes sont **calculées pour ce travail et ne figurent pas dans
 - **Notation des risques et matrice de décision** : jugements qualitatifs de l'auteur, à valider.
 - **Fichiers Word et PowerPoint** : structure vérifiée par lecture programmatique ; **non ouverts dans Word ni PowerPoint** (logiciels absents de la machine de production). Le PDF du rapport et celui de la présentation ont été contrôlés visuellement.
 - **Non réalisé** : transitions Morph et Zoom et animations progressives (seul un fondu enchaîné est appliqué) ; D3.js, ECharts, Vega-Lite, Altair, Cytoscape.js, Three.js (graphiques réalisés avec matplotlib et Plotly) ; graphiques Word natifs (images insérées) ; bilan prévisionnel (non modélisé par l'application).
-- **Texte de la section Soutenance du site** : deux affirmations statiques contredisent les calculs (« le risque est bancaire, pas économique » ; covenant à 1,15x). Elles ne sont pas reprises dans ces documents et n'ont pas été modifiées dans l'application.
+- **Texte de la section Soutenance du site** : deux affirmations statiques contredisaient les calculs (« le risque est bancaire, pas économique » ; covenant à 1,15x). Elles ne sont pas reprises dans ces documents. Elles ont été corrigées dans l'application le 13 décembre 2026 (commit `7a9d904`, anomalie A12 du rapport d'audit).
 
 ## Reproduire les chiffres
 

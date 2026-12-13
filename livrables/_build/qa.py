@@ -21,9 +21,16 @@ deck_pdf = D / "02_Presentation" / "02_Presentation_Montage_Financier_Photovolta
 deck_pptx = D / "02_Presentation" / "02_Presentation_Montage_Financier_Photovoltaique.pptx"
 stats = json.loads((HERE / "out" / "rapport_stats.json").read_text())
 
-# 0. application inchangee
-r = subprocess.run(["git", "status", "--porcelain", "--", "assets", "src", "build.py", "index.html", "dist", "test.mjs", "README.md"], capture_output=True, text=True, cwd=str(ROOT))
-t("Application non modifiée (git)", r.stdout.strip() == "", "aucun fichier de l’application modifié depuis le dernier commit" if not r.stdout.strip() else r.stdout.strip()[:120])
+# 0. application inchangee pendant l'audit : etat audite 47ec94a ; seules modifications admises ensuite =
+#    pointeur dans le README (a1ab043) et correctif A12 de la Soutenance (7a9d904)
+AUDITE = "47ec94a"
+APRES_AUDIT = {"README.md", "assets/js/05-views.js", "src/50-soutenance.html", "index.html", "dist/site.html"}
+PERIM = ["assets", "src", "build.py", "index.html", "dist", "test.mjs", "README.md"]
+r = subprocess.run(["git", "status", "--porcelain", "--"] + PERIM, capture_output=True, text=True, cwd=str(ROOT))
+df = subprocess.run(["git", "diff", "--name-only", AUDITE, "HEAD", "--"] + PERIM, capture_output=True, text=True, cwd=str(ROOT))
+modifies = set(df.stdout.split())
+t("Application inchangée pendant l’audit (git)", r.stdout.strip() == "" and df.returncode == 0 and modifies <= APRES_AUDIT,
+  f"état audité {AUDITE} ; modifié depuis : {', '.join(sorted(modifies)) or 'rien'} (pointeur README, correctif A12) ; arbre propre" if r.stdout.strip() == "" else r.stdout.strip()[:120])
 
 # 1. rapport PDF
 d1 = fitz.open(str(rap_pdf)); txt1 = norm(" ".join(p.get_text() for p in d1))

@@ -1,9 +1,9 @@
 {
  "tests": [
   {
-   "test": "Application non modifiée (git)",
+   "test": "Application inchangée pendant l’audit (git)",
    "ok": true,
-   "detail": "aucun fichier de l’application modifié depuis le dernier commit"
+   "detail": "état audité 47ec94a ; modifié depuis : README.md, assets/js/05-views.js, dist/site.html, index.html, src/50-soutenance.html (pointeur README, correctif A12) ; arbre propre"
   },
   {
    "test": "Rapport PDF : ouverture, format, pagination",
@@ -93,7 +93,7 @@
   {
    "test": "Arborescence de livraison",
    "ok": true,
-   "detail": "01_Rapport, 02_Presentation, 03_Visualisations, 04_Application_Screenshots, 05_Validation"
+   "detail": "01_Rapport, 02_Presentation, 03_Visualisations, 04_Application_Screenshots, 05_Validation, LISEZ-MOI.md"
   }
  ]
 }
