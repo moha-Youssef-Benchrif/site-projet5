@@ -1,0 +1,356 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="889.61875pt" height="356.8396pt" viewBox="0 0 889.61875 356.8396" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-13T12:03:56.112209</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 356.8396 
+L 889.61875 356.8396 
+L 889.61875 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 237.11875 302.206 
+L 878.81875 302.206 
+L 878.81875 30.55 
+L 237.11875 30.55 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 237.11875 302.206 
+L 237.11875 30.55 
+" clip-path="url(#p5db72fd749)" style="fill: none; stroke: #e2e8f0; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2">
+      <defs>
+       <path id="m552bc37902" d="M 0 0 
+L 0 3.5 
+" style="stroke: #334155; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m552bc37902" x="237.11875" y="302.206" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 10.5px; font-family: 'Calibri'; text-anchor: middle; fill: #334155" x="237.11875" y="317.081" transform="rotate(-0 237.11875 317.081)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 335.841827 302.206 
+L 335.841827 30.55 
+" clip-path="url(#p5db72fd749)" style="fill: none; stroke: #e2e8f0; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m552bc37902" x="335.841827" y="302.206" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 10.5px; font-family: 'Calibri'; text-anchor: middle; fill: #334155" x="335.841827" y="317.081" transform="rotate(-0 335.841827 317.081)">2</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 434.564904 302.206 
+L 434.564904 30.55 
+" clip-path="url(#p5db72fd749)" style="fill: none; stroke: #e2e8f0; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m552bc37902" x="434.564904" y="302.206" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 10.5px; font-family: 'Calibri'; text-anchor: middle; fill: #334155" x="434.564904" y="317.081" transform="rotate(-0 434.564904 317.081)">4</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 533.287981 302.206 
+L 533.287981 30.55 
+" clip-path="url(#p5db72fd749)" style="fill: none; stroke: #e2e8f0; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m552bc37902" x="533.287981" y="302.206" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 10.5px; font-family: 'Calibri'; text-anchor: middle; fill: #334155" x="533.287981" y="317.081" transform="rotate(-0 533.287981 317.081)">6</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 632.011058 302.206 
+L 632.011058 30.55 
+" clip-path="url(#p5db72fd749)" style="fill: none; stroke: #e2e8f0; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m552bc37902" x="632.011058" y="302.206" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 10.5px; font-family: 'Calibri'; text-anchor: middle; fill: #334155" x="632.011058" y="317.081" transform="rotate(-0 632.011058 317.081)">8</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_11">
+      <path d="M 730.734135 302.206 
+L 730.734135 30.55 
+" clip-path="url(#p5db72fd749)" style="fill: none; stroke: #e2e8f0; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m552bc37902" x="730.734135" y="302.206" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 10.5px; font-family: 'Calibri'; text-anchor: middle; fill: #334155" x="730.734135" y="317.081" transform="rotate(-0 730.734135 317.081)">10</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_13">
+      <path d="M 829.457212 302.206 
+L 829.457212 30.55 
+" clip-path="url(#p5db72fd749)" style="fill: none; stroke: #e2e8f0; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#m552bc37902" x="829.457212" y="302.206" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 10.5px; font-family: 'Calibri'; text-anchor: middle; fill: #334155" x="829.457212" y="317.081" transform="rotate(-0 829.457212 317.081)">12</text>
+     </g>
+    </g>
+    <g id="text_8">
+     <text style="font-size: 10.5px; font-family: 'Calibri'; text-anchor: middle; fill: #334155" x="557.96875" y="331.581" transform="rotate(-0 557.96875 331.581)">Mois à partir de la décision d’investir (durées indicatives)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_15">
+      <defs>
+       <path id="m9d790ab898" d="M 0 0 
+L -3.5 0 
+" style="stroke: #334155; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m9d790ab898" x="237.11875" y="281.914842" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 9px; font-family: 'Calibri'; text-anchor: end; fill: #334155" x="230.11875" y="285.289842" transform="rotate(-0 230.11875 285.289842)">Exploitation (25 ans)</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#m9d790ab898" x="237.11875" y="253.030632" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 9px; font-family: 'Calibri'; text-anchor: end; fill: #334155" x="230.11875" y="256.405632" transform="rotate(-0 230.11875 256.405632)">Vérification du projet et versement des primes</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_17">
+      <g>
+       <use xlink:href="#m9d790ab898" x="237.11875" y="224.146421" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 9px; font-family: 'Calibri'; text-anchor: end; fill: #334155" x="230.11875" y="227.521421" transform="rotate(-0 230.11875 227.521421)">Mise en service et réception</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_18">
+      <g>
+       <use xlink:href="#m9d790ab898" x="237.11875" y="195.262211" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 9px; font-family: 'Calibri'; text-anchor: end; fill: #334155" x="230.11875" y="198.637211" transform="rotate(-0 230.11875 198.637211)">Construction et installation</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_19">
+      <g>
+       <use xlink:href="#m9d790ab898" x="237.11875" y="166.378" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <text style="font-size: 9px; font-family: 'Calibri'; text-anchor: end; fill: #334155" x="230.11875" y="169.753" transform="rotate(-0 230.11875 169.753)">Contrats EPC et O&amp;M</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_20">
+      <g>
+       <use xlink:href="#m9d790ab898" x="237.11875" y="137.493789" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_14">
+      <text style="font-size: 9px; font-family: 'Calibri'; text-anchor: end; fill: #334155" x="230.11875" y="140.868789" transform="rotate(-0 230.11875 140.868789)">Demande d’accord de raccordement (SRM)</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_21">
+      <g>
+       <use xlink:href="#m9d790ab898" x="237.11875" y="108.609579" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_15">
+      <text style="font-size: 9px; font-family: 'Calibri'; text-anchor: end; fill: #334155" x="230.11875" y="111.984579" transform="rotate(-0 230.11875 111.984579)">Dossier de financement (banque partenaire, aides)</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_22">
+      <g>
+       <use xlink:href="#m9d790ab898" x="237.11875" y="79.725368" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_16">
+      <text style="font-size: 9px; font-family: 'Calibri'; text-anchor: end; fill: #334155" x="230.11875" y="83.100368" transform="rotate(-0 230.11875 83.100368)">Diagnostic énergétique (PACT’Décarbonation, si éligible)</text>
+     </g>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_23">
+      <g>
+       <use xlink:href="#m9d790ab898" x="237.11875" y="50.841158" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_17">
+      <text style="font-size: 9px; font-family: 'Calibri'; text-anchor: end; fill: #334155" x="230.11875" y="54.216158" transform="rotate(-0 230.11875 54.216158)">Simulation PVGIS, devis EPC (2 à 3)</text>
+     </g>
+    </g>
+   </g>
+   <g id="line2d_24">
+    <path d="M 483.926442 302.206 
+L 483.926442 30.55 
+" clip-path="url(#p5db72fd749)" style="fill: none; stroke-dasharray: 5.18,2.24; stroke-dashoffset: 0; stroke: #ef4444; stroke-width: 1.4"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 237.11875 302.206 
+L 237.11875 30.55 
+" style="fill: none; stroke: #cbd5e1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 237.11875 302.206 
+L 878.81875 302.206 
+" style="fill: none; stroke: #cbd5e1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 237.11875 58.784316 
+L 360.522596 58.784316 
+L 360.522596 42.898 
+L 237.11875 42.898 
+z
+" clip-path="url(#p5db72fd749)" style="fill: #06b6d4"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 237.11875 87.668526 
+L 385.203365 87.668526 
+L 385.203365 71.782211 
+L 237.11875 71.782211 
+z
+" clip-path="url(#p5db72fd749)" style="fill: #06b6d4"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 286.480288 116.552737 
+L 434.564904 116.552737 
+L 434.564904 100.666421 
+L 286.480288 100.666421 
+z
+" clip-path="url(#p5db72fd749)" style="fill: #fbbf24"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 286.480288 145.436947 
+L 483.926442 145.436947 
+L 483.926442 129.550632 
+L 286.480288 129.550632 
+z
+" clip-path="url(#p5db72fd749)" style="fill: #fbbf24"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 385.203365 174.321158 
+L 483.926442 174.321158 
+L 483.926442 158.434842 
+L 385.203365 158.434842 
+z
+" clip-path="url(#p5db72fd749)" style="fill: #0f4c5c"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 483.926442 203.205368 
+L 681.372596 203.205368 
+L 681.372596 187.319053 
+L 483.926442 187.319053 
+z
+" clip-path="url(#p5db72fd749)" style="fill: #10b981"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 681.372596 232.089579 
+L 730.734135 232.089579 
+L 730.734135 216.203263 
+L 681.372596 216.203263 
+z
+" clip-path="url(#p5db72fd749)" style="fill: #10b981"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 730.734135 260.973789 
+L 829.457212 260.973789 
+L 829.457212 245.087474 
+L 730.734135 245.087474 
+z
+" clip-path="url(#p5db72fd749)" style="fill: #fbbf24"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 730.734135 289.858 
+L 854.137981 289.858 
+L 854.137981 273.971684 
+L 730.734135 273.971684 
+z
+" clip-path="url(#p5db72fd749)" style="fill: #0b1220"/>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 8.3px; font-family: 'Calibri'; fill: #ef4444" transform="translate(488.862596 39.207339)">commande des équipements :</text>
+    <text style="font-size: 8.3px; font-family: 'Calibri'; fill: #ef4444" transform="translate(488.862596 49.339175)">dossier bancaire ouvert avant</text>
+   </g>
+   <g id="text_19">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'Calibri'; text-anchor: start; fill: #0b1220" x="237.11875" y="20.55" transform="rotate(-0 237.11875 20.55)">Feuille de route d’implémentation du projet réel</text>
+   </g>
+  </g>
+  <g id="text_20">
+   <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: start; fill: #64748b" x="10.8" y="344.1396" transform="rotate(-0 10.8 344.1396)">Source : Conception de l’auteur du rapport ; durées non sourcées (hypothèses)</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p5db72fd749">
+   <rect x="237.11875" y="30.55" width="641.7" height="271.656"/>
+  </clipPath>
+ </defs>
+</svg>

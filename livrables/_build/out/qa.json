@@ -1,0 +1,99 @@
+{
+ "tests": [
+  {
+   "test": "Application non modifiée (git)",
+   "ok": true,
+   "detail": "aucun fichier de l’application modifié depuis le dernier commit"
+  },
+  {
+   "test": "Rapport PDF : ouverture, format, pagination",
+   "ok": true,
+   "detail": "88 pages A4 ; 78 signets"
+  },
+  {
+   "test": "Rapport PDF : images intégrées",
+   "ok": true,
+   "detail": "64 images distinctes pour 64 figures"
+  },
+  {
+   "test": "Word et PDF : mêmes titres",
+   "ok": true,
+   "detail": "78 titres Word, 78 signets PDF"
+  },
+  {
+   "test": "Word : images, équations, légendes, champs",
+   "ok": true,
+   "detail": "64 images, 8 équations OMML, 109 champs de légende"
+  },
+  {
+   "test": "Word : texte alternatif des images",
+   "ok": true,
+   "detail": "64 images sur 64 avec texte alternatif"
+  },
+  {
+   "test": "Rapport : aucun marqueur non résolu",
+   "ok": true,
+   "detail": "recherche de {F[…}, None, nan, @@, undefined dans le PDF et le Word"
+  },
+  {
+   "test": "Rapport : répétitions de mots dans la prose",
+   "ok": true,
+   "detail": "0 répétition(s) dans les paragraphes ; correcteur orthographique non disponible : contrôle limité aux répétitions de mots"
+  },
+  {
+   "test": "Présentation : PDF et PPTX concordent",
+   "ok": true,
+   "detail": "39 diapositives PPTX, 39 pages PDF 16:9"
+  },
+  {
+   "test": "Présentation : notes du présentateur",
+   "ok": true,
+   "detail": "39/39 diapositives avec notes"
+  },
+  {
+   "test": "Présentation : graphiques natifs modifiables",
+   "ok": true,
+   "detail": "5 graphiques natifs, 22 images"
+  },
+  {
+   "test": "Présentation : aucune forme hors de la diapositive (hors décor de couverture)",
+   "ok": true,
+   "detail": "2 forme(s) débordante(s), toutes sur la couverture et la conclusion (décor)"
+  },
+  {
+   "test": "Cohérence rapport / présentation : chiffres clés identiques",
+   "ok": true,
+   "detail": "10 chiffres clés présents dans les deux documents"
+  },
+  {
+   "test": "Cohérence avec le moteur : VAN, DSCR du cas de base",
+   "ok": true,
+   "detail": "VAN 7746856.28 DH ; DSCR 1.219272"
+  },
+  {
+   "test": "Figures : PNG 200 dpi et SVG valides",
+   "ok": true,
+   "detail": "53 figures, SVG bien formés ; titre, légende et source renseignés : True"
+  },
+  {
+   "test": "Captures authentiques de l’application",
+   "ok": true,
+   "detail": "18 captures avec titre, légende, description, paramètres et résultats"
+  },
+  {
+   "test": "Visualisations HTML interactives",
+   "ok": true,
+   "detail": "6 pages + bibliothèque locale ; chargées hors ligne sans erreur"
+  },
+  {
+   "test": "Rapport d’audit PDF et dossier de validation",
+   "ok": true,
+   "detail": "9 pages ; fichiers de preuve : validation.json, results.json, qa.json, scripts, CSV"
+  },
+  {
+   "test": "Arborescence de livraison",
+   "ok": true,
+   "detail": "01_Rapport, 02_Presentation, 03_Visualisations, 04_Application_Screenshots, 05_Validation"
+  }
+ ]
+}

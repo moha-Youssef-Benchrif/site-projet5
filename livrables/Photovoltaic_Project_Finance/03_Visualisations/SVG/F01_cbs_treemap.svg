@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1049.458235pt" height="416.662723pt" viewBox="0 0 1049.458235 416.662723" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-13T11:40:05.089410</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 416.662723 
+L 1049.458235 416.662723 
+L 1049.458235 -0 
+L 0 -0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 11.34 78.201 
+L 244.688811 78.201 
+L 244.688811 359.373065 
+L 11.34 359.373065 
+z
+" clip-path="url(#p91a4f998b0)" style="fill: #0f4c5c; stroke: #ffffff; stroke-width: 3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 244.688811 78.201 
+L 306.217059 78.201 
+L 306.217059 302.136275 
+L 244.688811 302.136275 
+z
+" clip-path="url(#p91a4f998b0)" style="fill: #06b6d4; stroke: #ffffff; stroke-width: 3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 244.688811 302.136275 
+L 302.004366 302.136275 
+L 302.004366 359.373065 
+L 244.688811 359.373065 
+z
+" clip-path="url(#p91a4f998b0)" style="fill: #fbbf24; stroke: #ffffff; stroke-width: 3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 302.004366 302.136275 
+L 306.217059 302.136275 
+L 306.217059 359.373065 
+L 302.004366 359.373065 
+z
+" clip-path="url(#p91a4f998b0)" style="fill: #10b981; stroke: #ffffff; stroke-width: 3; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Calibri'; fill: #ffffff" transform="translate(93.449484 210.050704)">CAPEX clé en main</text>
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Calibri'; fill: #ffffff" transform="translate(112.779796 221.037033)">16,00 M</text>
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Calibri'; fill: #ffffff" transform="translate(115.713234 232.023361)">79,1 %</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Calibri'; fill: #0b1220" transform="translate(244.905669 181.432309)">TVA préfinancée</text>
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Calibri'; fill: #0b1220" transform="translate(262.499263 192.418638)">3,36 M</text>
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Calibri'; fill: #0b1220" transform="translate(263.151763 203.404966)">16,6 %</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 8.8px; font-family: 'Calibri'; fill: #334155" transform="translate(113.796779 378.191041)">Total à t = 0 : 20,22 M DH</text>
+    <text style="font-size: 8.8px; font-family: 'Calibri'; fill: #334155" transform="translate(78.856654 389.590479)">Études (5 %) 0,80 M · Frais de dossier 0,06 M</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'Calibri'; text-anchor: start; fill: #0b1220" x="11.34" y="68.201" transform="rotate(-0 11.34 68.201)">A · Corporate</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_6">
+    <path d="M 377.560588 78.201 
+L 598.179407 78.201 
+L 598.179407 359.373065 
+L 377.560588 359.373065 
+z
+" clip-path="url(#p11004f5b0b)" style="fill: #0f4c5c; stroke: #ffffff; stroke-width: 3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 598.179407 78.201 
+L 672.437647 78.201 
+L 672.437647 253.625145 
+L 598.179407 253.625145 
+z
+" clip-path="url(#p11004f5b0b)" style="fill: #06b6d4; stroke: #ffffff; stroke-width: 3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 598.179407 253.625145 
+L 627.509463 253.625145 
+L 627.509463 359.373065 
+L 598.179407 359.373065 
+z
+" clip-path="url(#p11004f5b0b)" style="fill: #fbbf24; stroke: #ffffff; stroke-width: 3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 627.509463 253.625145 
+L 672.437647 253.625145 
+L 672.437647 308.546451 
+L 627.509463 308.546451 
+z
+" clip-path="url(#p11004f5b0b)" style="fill: #10b981; stroke: #ffffff; stroke-width: 3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 627.509463 308.546451 
+L 658.020963 308.546451 
+L 658.020963 359.373065 
+L 627.509463 359.373065 
+z
+" clip-path="url(#p11004f5b0b)" style="fill: #64748b; stroke: #ffffff; stroke-width: 3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 658.020963 308.546451 
+L 672.437647 308.546451 
+L 672.437647 359.373065 
+L 658.020963 359.373065 
+z
+" clip-path="url(#p11004f5b0b)" style="fill: #ef4444; stroke: #ffffff; stroke-width: 3; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Calibri'; fill: #ffffff" transform="translate(453.305076 210.050704)">CAPEX clé en main</text>
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Calibri'; fill: #ffffff" transform="translate(472.635388 221.037033)">16,00 M</text>
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Calibri'; fill: #ffffff" transform="translate(475.568826 232.023361)">74,8 %</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Calibri'; fill: #0b1220" transform="translate(604.761261 157.176744)">TVA préfinancée</text>
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Calibri'; fill: #0b1220" transform="translate(622.354855 168.163072)">3,36 M</text>
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Calibri'; fill: #0b1220" transform="translate(623.007355 179.149401)">15,7 %</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 8.8px; font-family: 'Calibri'; fill: #334155" transform="translate(480.017368 378.191041)">Total à t = 0 : 21,39 M DH</text>
+    <text style="font-size: 8.8px; font-family: 'Calibri'; fill: #334155" transform="translate(378.547868 389.590479)">Études (5 %) 0,80 M · DSRA 0,64 M · Structuration 0,40 M · Frais de dossier 0,19 M</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'Calibri'; text-anchor: start; fill: #0b1220" x="377.560588" y="68.201" transform="rotate(-0 377.560588 68.201)">B · SPV</text>
+   </g>
+  </g>
+  <g id="axes_3">
+   <g id="patch_12">
+    <path d="M 743.781176 78.201 
+L 967.005054 78.201 
+L 967.005054 359.373065 
+L 743.781176 359.373065 
+z
+" clip-path="url(#p679f883a6b)" style="fill: #0f4c5c; stroke: #ffffff; stroke-width: 3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 967.005054 78.201 
+L 1038.658235 78.201 
+L 1038.658235 262.149661 
+L 967.005054 262.149661 
+z
+" clip-path="url(#p679f883a6b)" style="fill: #06b6d4; stroke: #ffffff; stroke-width: 3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 967.005054 262.149661 
+L 999.283454 262.149661 
+L 999.283454 359.373065 
+L 967.005054 359.373065 
+z
+" clip-path="url(#p679f883a6b)" style="fill: #fbbf24; stroke: #ffffff; stroke-width: 3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 999.283454 262.149661 
+L 1038.658235 262.149661 
+L 1038.658235 331.876163 
+L 999.283454 331.876163 
+z
+" clip-path="url(#p679f883a6b)" style="fill: #10b981; stroke: #ffffff; stroke-width: 3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 999.283454 331.876163 
+L 1020.682792 331.876163 
+L 1020.682792 359.373065 
+L 999.283454 359.373065 
+z
+" clip-path="url(#p679f883a6b)" style="fill: #64748b; stroke: #ffffff; stroke-width: 3; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 1020.682792 331.876163 
+L 1038.658235 331.876163 
+L 1038.658235 359.373065 
+L 1020.682792 359.373065 
+z
+" clip-path="url(#p679f883a6b)" style="fill: #ef4444; stroke: #ffffff; stroke-width: 3; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Calibri'; fill: #ffffff" transform="translate(820.828193 210.050704)">CAPEX clé en main</text>
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Calibri'; fill: #ffffff" transform="translate(840.158506 221.037033)">16,00 M</text>
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Calibri'; fill: #ffffff" transform="translate(843.091943 232.023361)">75,7 %</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Calibri'; fill: #0b1220" transform="translate(972.284379 161.439003)">TVA préfinancée</text>
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Calibri'; fill: #0b1220" transform="translate(989.877973 172.425331)">3,36 M</text>
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Calibri'; fill: #0b1220" transform="translate(990.530473 183.411659)">15,9 %</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 8.8px; font-family: 'Calibri'; fill: #334155" transform="translate(846.237956 378.191041)">Total à t = 0 : 21,14 M DH</text>
+    <text style="font-size: 8.8px; font-family: 'Calibri'; fill: #334155" transform="translate(744.768456 389.590479)">Études (5 %) 0,80 M · DSRA 0,70 M · Structuration 0,15 M · Frais de dossier 0,13 M</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'Calibri'; text-anchor: start; fill: #0b1220" x="743.781176" y="68.201" transform="rotate(-0 743.781176 68.201)">C · Prêt vert</text>
+   </g>
+  </g>
+  <g id="text_13">
+   <text style="font-weight: 700; font-size: 14px; font-family: 'Calibri'; text-anchor: start; fill: #0b1220" x="10.8" y="21.3" transform="rotate(-0 10.8 21.3)">Structure des coûts (CBS) construite à partir des postes du modèle</text>
+  </g>
+  <g id="text_14">
+   <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: start; fill: #64748b" x="10.8" y="403.962723" transform="rotate(-0 10.8 403.962723)">Source : Moteur de l’application (assets/js/02-engine.js), cas de base</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p91a4f998b0">
+   <rect x="11.34" y="78.201" width="294.877059" height="281.172065"/>
+  </clipPath>
+  <clipPath id="p11004f5b0b">
+   <rect x="377.560588" y="78.201" width="294.877059" height="281.172065"/>
+  </clipPath>
+  <clipPath id="p679f883a6b">
+   <rect x="743.781176" y="78.201" width="294.877059" height="281.172065"/>
+  </clipPath>
+ </defs>
+</svg>

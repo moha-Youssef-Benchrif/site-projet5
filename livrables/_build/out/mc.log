@@ -1,0 +1,8 @@
+A · Corporate P(VAN<0)=0.009  P50 VAN=6.02 M  P(DSCR<1,2)=0.719
+B · SPV P(VAN<0)=0.009  P50 VAN=6.02 M  P(DSCR<1,2)=1.000
+C · Prêt vert P(VAN<0)=0.009  P50 VAN=6.02 M  P(DSCR<1,2)=0.249
+plan central P50 VAN=6.02  P5=1.65  P(VAN<0)=0.009  P(DSCR<1,2)=0.719  P(DSCR<1)=0.189
+plan prudent P50 VAN=3.95  P5=-1.55  P(VAN<0)=0.120  P(DSCR<1,2)=0.878  P(DSCR<1)=0.442
+plan central_sans_correlation P50 VAN=6.03  P5=1.68  P(VAN<0)=0.009  P(DSCR<1,2)=0.733  P(DSCR<1)=0.166
+plan application P50 VAN=7.66  P5=2.99  P(VAN<0)=0.000  P(DSCR<1,2)=0.459  P(DSCR<1)=0.067
+mc ecrit dans results.json

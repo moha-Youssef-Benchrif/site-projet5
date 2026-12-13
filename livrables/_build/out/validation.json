@@ -1,0 +1,446 @@
+{
+ "cas_nommes": [
+  {
+   "cas": "A base",
+   "max_err": 3.6168272877096634e-16,
+   "van_js": 7746856.279772039,
+   "van_py": 7746856.279772039,
+   "dscr_js": 1.2192716011602995,
+   "dscr_py": 1.2192716011602995
+  },
+  {
+   "cas": "B base",
+   "max_err": 3.7006631860515665e-16,
+   "van_js": 7746856.279772039,
+   "van_py": 7746856.279772039,
+   "dscr_js": 0.5057284596845407,
+   "dscr_py": 0.5057284596845406
+  },
+  {
+   "cas": "C base",
+   "max_err": 3.6168272877096634e-16,
+   "van_js": 7746856.279772039,
+   "van_py": 7746856.279772039,
+   "dscr_js": 1.4257634569028783,
+   "dscr_py": 1.4257634569028783
+  },
+  {
+   "cas": "A stress -15% prod / -20% tarif",
+   "max_err": 7.275933923457467e-16,
+   "van_js": -929096.6829941182,
+   "van_py": -929096.6829941182,
+   "dscr_js": 0.8076009668620845,
+   "dscr_py": 0.8076009668620845
+  },
+  {
+   "cas": "B stress",
+   "max_err": 7.275933923457467e-16,
+   "van_js": -929096.6829941182,
+   "van_py": -929096.6829941182,
+   "dscr_js": -0.2513948741702196,
+   "dscr_py": -0.2513948741702198
+  },
+  {
+   "cas": "C stress",
+   "max_err": 7.275933923457467e-16,
+   "van_js": -929096.6829941182,
+   "van_py": -929096.6829941182,
+   "dscr_js": 0.9673675409475962,
+   "dscr_py": 0.9673675409475962
+  },
+  {
+   "cas": "A CAPEX +25 %",
+   "max_err": 3.0610316563128077e-16,
+   "van_js": 2758306.9410819914,
+   "van_py": 2758306.9410819914,
+   "dscr_js": 0.9621449951390563,
+   "dscr_py": 0.9621449951390563
+  },
+  {
+   "cas": "A taux +300 pb",
+   "max_err": 3.6168272877096634e-16,
+   "van_js": 7746856.279772039,
+   "van_py": 7746856.279772039,
+   "dscr_js": 1.0650440128335537,
+   "dscr_py": 1.0650440128335537
+  }
+ ],
+ "aleatoire": {
+  "n": 400,
+  "graine": 20261213,
+  "erreur_relative_max": 2.029377945686007e-09,
+  "par_champ": {
+   "prodAn1": 0.0,
+   "autoT": 0.0,
+   "excT": 0.0,
+   "inject": 0.0,
+   "tauxAuto": 0.0,
+   "ecoAn1": 0.0,
+   "tarifMoyen": 0.0,
+   "capexHT": 0.0,
+   "dette": 0.0,
+   "fp": 5.743220695990945e-16,
+   "taux": 0.0,
+   "annuite": 8.721840798074149e-16,
+   "van": 1.1782689609896504e-14,
+   "vanAct": 3.2612654302172735e-14,
+   "tri": 2.220446049250313e-16,
+   "triAct": 2.220446049250313e-16,
+   "dscrMin": 4.590276118190313e-15,
+   "dscrSansRempl": 8.178118361294661e-16,
+   "lcoe": 4.1792217741676516e-16,
+   "payback": 0.0,
+   "apv.base": 1.1782689609896504e-14,
+   "apv.bouclier": 2.8676992257144455e-15,
+   "apv.bonif": 6.804462280176022e-16,
+   "apv.prime": 0.0,
+   "apv.frais": 0.0,
+   "apv.total": 1.811014719843844e-14,
+   "y.prod": 0.0,
+   "y.cfads": 1.3934972981872956e-14,
+   "y.service": 2.029377945686007e-09,
+   "y.dscr": 8.849816158916095e-15,
+   "y.ebitda": 1.3934972981872956e-14,
+   "y.fcff": 1.3934972981872956e-14,
+   "y.fa": 3.698759182454751e-14,
+   "y.interets": 2.029377945686007e-09,
+   "y.df": 1.1102230246251565e-16,
+   "y.couts": 4.3614373916978626e-16
+  },
+  "pire_cas": {
+   "p": {
+    "kwc": 3700.0,
+    "prodspec": 1776.6888228698767,
+    "pr": 0.9398889685086471,
+    "capex": 9976.513780241447,
+    "conso": 9456631.55259743,
+    "tarif": 0.8132759201303428,
+    "chocp": 0.06386018306997474,
+    "choct": 0.39443378736402646,
+    "chocc": 0.200849944466619,
+    "choci": 0.02015292020322467,
+    "chocom": 0.16038205774689457
+   },
+   "sc": {
+    "index": 2,
+    "over": {
+     "quotite": 0.8648057264960373,
+     "taux": 0.06365584814240095,
+     "mat": 5
+    }
+   }
+  }
+ },
+ "independants": [
+  {
+   "scenario": "A",
+   "van": [
+    7746856.279772039,
+    7746856.2797720395
+   ],
+   "vanAct": [
+    6909406.866232335,
+    6909406.866232335
+   ],
+   "tri": [
+    0.11259515090008099,
+    0.11259515090007947
+   ],
+   "triAct": [
+    0.18126054404116732,
+    0.18126054404116726
+   ],
+   "dscrMin": [
+    1.2192716011602995,
+    1.2192716011602995
+   ],
+   "lcoe": [
+    0.6282117504571297,
+    0.6282117504571295
+   ],
+   "payback": [
+    14,
+    14
+   ],
+   "ecarts": {
+    "van": 9.313225746154785e-10,
+    "vanAct": 0.0,
+    "tri": 1.5126788710517758e-15,
+    "triAct": 5.551115123125783e-17,
+    "dscrMin": 0.0,
+    "lcoe": 2.220446049250313e-16,
+    "payback": 0
+   }
+  },
+  {
+   "scenario": "B",
+   "van": [
+    7746856.279772039,
+    7746856.2797720395
+   ],
+   "vanAct": [
+    6830178.868175484,
+    6830178.868175482
+   ],
+   "tri": [
+    0.11259515090008099,
+    0.11259515090007947
+   ],
+   "triAct": [
+    0.19355650381002254,
+    0.19355650381002254
+   ],
+   "dscrMin": [
+    0.5057284596845407,
+    0.5057284596845407
+   ],
+   "lcoe": [
+    0.6282117504571297,
+    0.6282117504571295
+   ],
+   "payback": [
+    14,
+    14
+   ],
+   "ecarts": {
+    "van": 9.313225746154785e-10,
+    "vanAct": 1.862645149230957e-09,
+    "tri": 1.5126788710517758e-15,
+    "triAct": 0.0,
+    "dscrMin": 0.0,
+    "lcoe": 2.220446049250313e-16,
+    "payback": 0
+   }
+  },
+  {
+   "scenario": "C",
+   "van": [
+    7746856.279772039,
+    7746856.2797720395
+   ],
+   "vanAct": [
+    7416279.045957592,
+    7416279.045957592
+   ],
+   "tri": [
+    0.11259515090008099,
+    0.11259515090007947
+   ],
+   "triAct": [
+    0.19759769920574677,
+    0.19759769920574685
+   ],
+   "dscrMin": [
+    1.4257634569028783,
+    1.4257634569028783
+   ],
+   "lcoe": [
+    0.6282117504571297,
+    0.6282117504571295
+   ],
+   "payback": [
+    14,
+    14
+   ],
+   "ecarts": {
+    "van": 9.313225746154785e-10,
+    "vanAct": 0.0,
+    "tri": 1.5126788710517758e-15,
+    "triAct": 8.326672684688674e-17,
+    "dscrMin": 0.0,
+    "lcoe": 2.220446049250313e-16,
+    "payback": 0
+   }
+  }
+ ],
+ "identites": [
+  {
+   "scenario": "A",
+   "tests": {
+    "somme des remboursements = dette": {
+     "valeur": 11760000.0,
+     "attendu": 11760000.0,
+     "ecart": 0.0
+    },
+    "capital restant dû final = 0": {
+     "valeur": 0.0,
+     "attendu": 0.0,
+     "ecart": 0.0
+    },
+    "capex HT = puissance x CAPEX x (1+études)": {
+     "valeur": 16800000.0,
+     "attendu": 16800000.0,
+     "ecart": 0.0
+    },
+    "besoin = dette + fonds propres + prime": {
+     "valeur": 16858800.0,
+     "attendu": 16858800.0,
+     "ecart": 0.0
+    },
+    "autoconsommée + excédent = production (énergie)": {
+     "valeur": 3150030.4410042004,
+     "attendu": 3150030.0,
+     "ecart": 0.44100420037284493
+    },
+    "max |CFADS − service − ΔDSRA − FCFE|": {
+     "valeur": 0.0,
+     "attendu": 0.0,
+     "ecart": 0.0
+    },
+    "max |capital début − remboursement − capital fin|": {
+     "valeur": 0.0,
+     "attendu": 0.0,
+     "ecart": 0.0
+    },
+    "service = intérêts + remboursement": {
+     "valeur": 0.0,
+     "attendu": 0.0,
+     "ecart": 0.0
+    },
+    "Σ dotations = capex HT (20 ans)": {
+     "valeur": 16800000.0,
+     "attendu": 16800000.0,
+     "ecart": 0.0
+    }
+   }
+  },
+  {
+   "scenario": "B",
+   "tests": {
+    "somme des remboursements = dette": {
+     "valeur": 12599999.999999987,
+     "attendu": 12600000.0,
+     "ecart": 1.30385160446167e-08
+    },
+    "capital restant dû final = 0": {
+     "valeur": 9.080395102500916e-09,
+     "attendu": 0.0,
+     "ecart": 9.080395102500916e-09
+    },
+    "capex HT = puissance x CAPEX x (1+études)": {
+     "valeur": 16800000.0,
+     "attendu": 16800000.0,
+     "ecart": 0.0
+    },
+    "besoin = dette + fonds propres + prime": {
+     "valeur": 18025451.00758074,
+     "attendu": 18025451.00758074,
+     "ecart": 0.0
+    },
+    "autoconsommée + excédent = production (énergie)": {
+     "valeur": 3150030.4410042004,
+     "attendu": 3150030.0,
+     "ecart": 0.44100420037284493
+    },
+    "max |CFADS − service − ΔDSRA − FCFE|": {
+     "valeur": 0.0,
+     "attendu": 0.0,
+     "ecart": 0.0
+    },
+    "max |capital début − remboursement − capital fin|": {
+     "valeur": 0.0,
+     "attendu": 0.0,
+     "ecart": 0.0
+    },
+    "service = intérêts + remboursement": {
+     "valeur": 0.0,
+     "attendu": 0.0,
+     "ecart": 0.0
+    },
+    "Σ dotations = capex HT (20 ans)": {
+     "valeur": 16800000.0,
+     "attendu": 16800000.0,
+     "ecart": 0.0
+    }
+   }
+  },
+  {
+   "scenario": "C",
+   "tests": {
+    "somme des remboursements = dette": {
+     "valeur": 12600000.0,
+     "attendu": 12600000.0,
+     "ecart": 0.0
+    },
+    "capital restant dû final = 0": {
+     "valeur": 0.0,
+     "attendu": 0.0,
+     "ecart": 0.0
+    },
+    "capex HT = puissance x CAPEX x (1+études)": {
+     "valeur": 16800000.0,
+     "attendu": 16800000.0,
+     "ecart": 0.0
+    },
+    "besoin = dette + fonds propres + prime": {
+     "valeur": 17775879.38462931,
+     "attendu": 17775879.38462931,
+     "ecart": 0.0
+    },
+    "autoconsommée + excédent = production (énergie)": {
+     "valeur": 3150030.4410042004,
+     "attendu": 3150030.0,
+     "ecart": 0.44100420037284493
+    },
+    "max |CFADS − service − ΔDSRA − FCFE|": {
+     "valeur": 0.0,
+     "attendu": 0.0,
+     "ecart": 0.0
+    },
+    "max |capital début − remboursement − capital fin|": {
+     "valeur": 0.0,
+     "attendu": 0.0,
+     "ecart": 0.0
+    },
+    "service = intérêts + remboursement": {
+     "valeur": 0.0,
+     "attendu": 0.0,
+     "ecart": 0.0
+    },
+    "Σ dotations = capex HT (20 ans)": {
+     "valeur": 16800000.0,
+     "attendu": 16800000.0,
+     "ecart": 0.0
+    }
+   }
+  }
+ ],
+ "anomalies": [
+  {
+   "id": "A1",
+   "prime": 0,
+   "fa0_moteur": -5098800,
+   "fp": 5098800,
+   "fa0_attendu": -5098800,
+   "ecart_fa0": 0
+  },
+  {
+   "id": "A1",
+   "prime": 500000,
+   "fa0_moteur": -4098800,
+   "fp": 4598800,
+   "fa0_attendu": -4598800,
+   "ecart_fa0": 500000
+  },
+  {
+   "id": "A2",
+   "entree": "tarif 0,05 DH/kWh, productible 1500",
+   "tri": 0,
+   "triAct": 0,
+   "van": -20899826.029041197,
+   "tri_brent": null
+  },
+  {
+   "id": "A3",
+   "annee_min": 13,
+   "dscr_min": 0.5057284596845406,
+   "dscr_an12": 1.8240452111653285,
+   "dscr_an14": 1.912156157500692
+  },
+  {
+   "id": "A4",
+   "resultat": "valeur non finie renvoyee si chocom est omis",
+   "detail": "valeur non finie renvoyee par le moteur"
+  }
+ ]
+}

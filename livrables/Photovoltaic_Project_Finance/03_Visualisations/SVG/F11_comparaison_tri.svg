@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="563.917812pt" height="340.583166pt" viewBox="0 0 563.917812 340.583166" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-13T11:40:12.089206</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 340.583166 
+L 563.917812 340.583166 
+L 563.917812 -0 
+L 0 -0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 50.917813 285.574 
+L 553.117813 285.574 
+L 553.117813 30.55 
+L 50.917813 30.55 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 111.79054 285.574 
+L 111.79054 30.55 
+" clip-path="url(#pe27f3ccfb1)" style="fill: none; stroke: #e2e8f0; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2">
+      <defs>
+       <path id="m8a9ee44bf3" d="M 0 0 
+L 0 3.5 
+" style="stroke: #334155; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m8a9ee44bf3" x="111.79054" y="285.574" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 10.5px; font-family: 'Calibri'; fill: #334155" transform="translate(90.999719 301.607691)">TRI projet</text>
+      <text style="font-size: 10.5px; font-family: 'Calibri'; fill: #334155" transform="translate(88.265618 314.425074)">(identique)</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 238.608722 285.574 
+L 238.608722 30.55 
+" clip-path="url(#pe27f3ccfb1)" style="fill: none; stroke: #e2e8f0; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m8a9ee44bf3" x="238.608722" y="285.574" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 10.5px; font-family: 'Calibri'; fill: #334155" transform="translate(235.571104 301.607691)">A</text>
+      <text style="font-size: 10.5px; font-family: 'Calibri'; fill: #334155" transform="translate(206.650167 314.425074)">TRI actionnaire</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 365.426903 285.574 
+L 365.426903 30.55 
+" clip-path="url(#pe27f3ccfb1)" style="fill: none; stroke: #e2e8f0; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m8a9ee44bf3" x="365.426903" y="285.574" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 10.5px; font-family: 'Calibri'; fill: #334155" transform="translate(362.571396 301.607691)">B</text>
+      <text style="font-size: 10.5px; font-family: 'Calibri'; fill: #334155" transform="translate(333.468349 314.425074)">TRI actionnaire</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 492.245085 285.574 
+L 492.245085 30.55 
+" clip-path="url(#pe27f3ccfb1)" style="fill: none; stroke: #e2e8f0; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m8a9ee44bf3" x="492.245085" y="285.574" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 10.5px; font-family: 'Calibri'; fill: #334155" transform="translate(489.445359 301.607691)">C</text>
+      <text style="font-size: 10.5px; font-family: 'Calibri'; fill: #334155" transform="translate(460.286531 314.425074)">TRI actionnaire</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_9">
+      <path d="M 50.917813 285.574 
+L 553.117813 285.574 
+" clip-path="url(#pe27f3ccfb1)" style="fill: none; stroke: #e2e8f0; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
+      <defs>
+       <path id="m1b91c6158e" d="M 0 0 
+L -3.5 0 
+" style="stroke: #334155; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m1b91c6158e" x="50.917813" y="285.574" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 10.5px; font-family: 'Calibri'; text-anchor: end; fill: #334155" x="43.917813" y="289.5115" transform="rotate(-0 43.917813 289.5115)">0.0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_11">
+      <path d="M 50.917813 254.844897 
+L 553.117813 254.844897 
+" clip-path="url(#pe27f3ccfb1)" style="fill: none; stroke: #e2e8f0; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m1b91c6158e" x="50.917813" y="254.844897" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 10.5px; font-family: 'Calibri'; text-anchor: end; fill: #334155" x="43.917813" y="258.782397" transform="rotate(-0 43.917813 258.782397)">2.5</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_13">
+      <path d="M 50.917813 224.115795 
+L 553.117813 224.115795 
+" clip-path="url(#pe27f3ccfb1)" style="fill: none; stroke: #e2e8f0; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#m1b91c6158e" x="50.917813" y="224.115795" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 10.5px; font-family: 'Calibri'; text-anchor: end; fill: #334155" x="43.917813" y="228.053295" transform="rotate(-0 43.917813 228.053295)">5.0</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_15">
+      <path d="M 50.917813 193.386692 
+L 553.117813 193.386692 
+" clip-path="url(#pe27f3ccfb1)" style="fill: none; stroke: #e2e8f0; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#m1b91c6158e" x="50.917813" y="193.386692" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 10.5px; font-family: 'Calibri'; text-anchor: end; fill: #334155" x="43.917813" y="197.324192" transform="rotate(-0 43.917813 197.324192)">7.5</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_17">
+      <path d="M 50.917813 162.657589 
+L 553.117813 162.657589 
+" clip-path="url(#pe27f3ccfb1)" style="fill: none; stroke: #e2e8f0; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_18">
+      <g>
+       <use xlink:href="#m1b91c6158e" x="50.917813" y="162.657589" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 10.5px; font-family: 'Calibri'; text-anchor: end; fill: #334155" x="43.917813" y="166.595089" transform="rotate(-0 43.917813 166.595089)">10.0</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_19">
+      <path d="M 50.917813 131.928486 
+L 553.117813 131.928486 
+" clip-path="url(#pe27f3ccfb1)" style="fill: none; stroke: #e2e8f0; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_20">
+      <g>
+       <use xlink:href="#m1b91c6158e" x="50.917813" y="131.928486" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 10.5px; font-family: 'Calibri'; text-anchor: end; fill: #334155" x="43.917813" y="135.865986" transform="rotate(-0 43.917813 135.865986)">12.5</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_21">
+      <path d="M 50.917813 101.199384 
+L 553.117813 101.199384 
+" clip-path="url(#pe27f3ccfb1)" style="fill: none; stroke: #e2e8f0; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_22">
+      <g>
+       <use xlink:href="#m1b91c6158e" x="50.917813" y="101.199384" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 10.5px; font-family: 'Calibri'; text-anchor: end; fill: #334155" x="43.917813" y="105.136884" transform="rotate(-0 43.917813 105.136884)">15.0</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_23">
+      <path d="M 50.917813 70.470281 
+L 553.117813 70.470281 
+" clip-path="url(#pe27f3ccfb1)" style="fill: none; stroke: #e2e8f0; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_24">
+      <g>
+       <use xlink:href="#m1b91c6158e" x="50.917813" y="70.470281" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 10.5px; font-family: 'Calibri'; text-anchor: end; fill: #334155" x="43.917813" y="74.407781" transform="rotate(-0 43.917813 74.407781)">17.5</text>
+     </g>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_25">
+      <path d="M 50.917813 39.741178 
+L 553.117813 39.741178 
+" clip-path="url(#pe27f3ccfb1)" style="fill: none; stroke: #e2e8f0; stroke-width: 0.7; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_26">
+      <g>
+       <use xlink:href="#m1b91c6158e" x="50.917813" y="39.741178" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <text style="font-size: 10.5px; font-family: 'Calibri'; text-anchor: end; fill: #334155" x="43.917813" y="43.678678" transform="rotate(-0 43.917813 43.678678)">20.0</text>
+     </g>
+    </g>
+    <g id="text_14">
+     <text style="font-size: 10.5px; font-family: 'Calibri'; text-anchor: middle; fill: #334155" x="18.675" y="158.062" transform="rotate(-90 18.675 158.062)">Taux de rentabilité interne (%)</text>
+    </g>
+   </g>
+   <g id="line2d_27">
+    <path d="M 50.917813 177.542766 
+L 553.117813 177.542766 
+" clip-path="url(#pe27f3ccfb1)" style="fill: none; stroke-dasharray: 5.92,2.56; stroke-dashoffset: 0; stroke: #ef4444; stroke-width: 1.6"/>
+   </g>
+   <g id="line2d_28">
+    <path d="M 50.917813 199.532512 
+L 553.117813 199.532512 
+" clip-path="url(#pe27f3ccfb1)" style="fill: none; stroke-dasharray: 1.4,2.31; stroke-dashoffset: 0; stroke: #94a3b8; stroke-width: 1.4"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 50.917813 285.574 
+L 50.917813 30.55 
+" style="fill: none; stroke: #cbd5e1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 50.917813 285.574 
+L 553.117813 285.574 
+" style="fill: none; stroke: #cbd5e1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 73.745085 285.574 
+L 149.835994 285.574 
+L 149.835994 147.176082 
+L 73.745085 147.176082 
+z
+" clip-path="url(#pe27f3ccfb1)" style="fill: #0f4c5c"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 200.563267 285.574 
+L 276.654176 285.574 
+L 276.654176 62.775045 
+L 200.563267 62.775045 
+z
+" clip-path="url(#pe27f3ccfb1)" style="fill: #0f4c5c"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 327.381449 285.574 
+L 403.472358 285.574 
+L 403.472358 47.661292 
+L 327.381449 47.661292 
+z
+" clip-path="url(#pe27f3ccfb1)" style="fill: #fbbf24"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 454.199631 285.574 
+L 530.29054 285.574 
+L 530.29054 42.694 
+L 454.199631 42.694 
+z
+" clip-path="url(#pe27f3ccfb1)" style="fill: #10b981"/>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="111.79054" y="142.259425" transform="rotate(-0 111.79054 142.259425)">11,3 %</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="238.608722" y="57.858388" transform="rotate(-0 238.608722 57.858388)">18,1 %</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="365.426903" y="42.744636" transform="rotate(-0 365.426903 42.744636)">19,4 %</text>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="492.245085" y="37.777344" transform="rotate(-0 492.245085 37.777344)">19,8 %</text>
+   </g>
+   <g id="text_19">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'Calibri'; text-anchor: start; fill: #ef4444" x="54.722358" y="173.240692" transform="rotate(-0 54.722358 173.240692)">Ke = 8,79 %</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 9px; font-family: 'Calibri'; text-anchor: start; fill: #334155" x="54.722358" y="211.209571" transform="rotate(-0 54.722358 211.209571)">Taux du projet 7 %</text>
+   </g>
+   <g id="text_21">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'Calibri'; text-anchor: start; fill: #0b1220" x="50.917813" y="20.55" transform="rotate(-0 50.917813 20.55)">Comparaison des TRI : projet et actionnaire</text>
+   </g>
+  </g>
+  <g id="text_22">
+   <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: start; fill: #64748b" x="11.417812" y="327.883166" transform="rotate(-0 11.417812 327.883166)">Source : Moteur de l’application (assets/js/02-engine.js), cas de base</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pe27f3ccfb1">
+   <rect x="50.917813" y="30.55" width="502.2" height="255.024"/>
+  </clipPath>
+ </defs>
+</svg>

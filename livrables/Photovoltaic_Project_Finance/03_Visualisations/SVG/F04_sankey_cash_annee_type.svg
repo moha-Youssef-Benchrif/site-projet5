@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="691.2pt" height="319.2092pt" viewBox="0 0 691.2 319.2092" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-13T11:40:07.289145</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 319.2092 
+L 691.2 319.2092 
+L 691.2 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 150.9975 67.325778 
+C 210.9825 67.325778 210.9825 59.649471 270.9675 59.649471 
+L 270.9675 35.667538 
+C 210.9825 35.667538 210.9825 43.343846 150.9975 43.343846 
+z
+" clip-path="url(#pdc811c5101)" style="fill: #64748b; opacity: 0.55"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 150.9975 73.72096 
+C 210.9825 73.72096 210.9825 73.72096 270.9675 73.72096 
+L 270.9675 67.325778 
+C 210.9825 67.325778 210.9825 67.325778 150.9975 67.325778 
+z
+" clip-path="url(#pdc811c5101)" style="fill: #94a3b8; opacity: 0.55"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 150.9975 283.868154 
+C 210.9825 283.868154 210.9825 291.544462 270.9675 291.544462 
+L 270.9675 81.397268 
+C 210.9825 81.397268 210.9825 73.72096 150.9975 73.72096 
+z
+" clip-path="url(#pdc811c5101)" style="fill: #06b6d4; opacity: 0.55"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 285.615 101.820151 
+C 345.6 101.820151 345.6 75.117133 405.585 75.117133 
+L 405.585 54.694249 
+C 345.6 54.694249 345.6 81.397268 285.615 81.397268 
+z
+" clip-path="url(#pdc811c5101)" style="fill: #ef4444; opacity: 0.55"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 285.615 291.544462 
+C 345.6 291.544462 345.6 272.517751 405.585 272.517751 
+L 405.585 82.793441 
+C 345.6 82.793441 345.6 101.820151 285.615 101.820151 
+z
+" clip-path="url(#pdc811c5101)" style="fill: #10b981; opacity: 0.55"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 420.2325 116.974222 
+C 480.2175 116.974222 480.2175 95.248319 540.2025 95.248319 
+L 540.2025 61.067537 
+C 480.2175 61.067537 480.2175 82.793441 420.2325 82.793441 
+z
+" clip-path="url(#pdc811c5101)" style="fill: #fbbf24; opacity: 0.55"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 420.2325 225.998233 
+C 480.2175 225.998233 480.2175 211.948637 540.2025 211.948637 
+L 540.2025 102.924626 
+C 480.2175 102.924626 480.2175 116.974222 420.2325 116.974222 
+z
+" clip-path="url(#pdc811c5101)" style="fill: #0f4c5c; opacity: 0.55"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 420.2325 272.517751 
+C 480.2175 272.517751 480.2175 266.144463 540.2025 266.144463 
+L 540.2025 219.624945 
+C 480.2175 219.624945 480.2175 225.998233 420.2325 225.998233 
+z
+" clip-path="url(#pdc811c5101)" style="fill: #10b981; opacity: 0.55"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 9px; font-family: 'Calibri'; fill: #0b1220" transform="translate(102.555281 154.869672)">Produits</text>
+    <text style="font-size: 9px; font-family: 'Calibri'; fill: #0b1220" transform="translate(55.289813 165.856)">(économies + ventes)</text>
+    <text style="font-size: 9px; font-family: 'Calibri'; fill: #0b1220" transform="translate(94.159969 176.842328)">2,74 M DH</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 9px; font-family: 'Calibri'; fill: #0b1220" transform="translate(288.963 44.41534)">O&amp;M</text>
+    <text style="font-size: 9px; font-family: 'Calibri'; fill: #0b1220" transform="translate(288.963 55.401669)">0,27 M DH</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 9px; font-family: 'Calibri'; fill: #0b1220" transform="translate(288.963 67.280205)">Assurance</text>
+    <text style="font-size: 9px; font-family: 'Calibri'; fill: #0b1220" transform="translate(288.963 78.266533)">0,07 M DH</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 9px; font-family: 'Calibri'; fill: #0b1220" transform="translate(288.963 183.227701)">EBITDA</text>
+    <text style="font-size: 9px; font-family: 'Calibri'; fill: #0b1220" transform="translate(288.963 194.214029)">2,39 M DH</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 9px; font-family: 'Calibri'; fill: #0b1220" transform="translate(423.5805 61.662527)">Impôt (IS)</text>
+    <text style="font-size: 9px; font-family: 'Calibri'; fill: #0b1220" transform="translate(423.5805 72.648855)">0,23 M DH</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 9px; font-family: 'Calibri'; fill: #0b1220" transform="translate(423.5805 174.412432)">CFADS</text>
+    <text style="font-size: 9px; font-family: 'Calibri'; fill: #0b1220" transform="translate(423.5805 185.39876)">2,16 M DH</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 9px; font-family: 'Calibri'; fill: #0b1220" transform="translate(558.198 74.914764)">Intérêts</text>
+    <text style="font-size: 9px; font-family: 'Calibri'; fill: #0b1220" transform="translate(558.198 85.901092)">0,39 M DH</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 9px; font-family: 'Calibri'; fill: #0b1220" transform="translate(558.198 148.700304)">Remboursement</text>
+    <text style="font-size: 9px; font-family: 'Calibri'; fill: #0b1220" transform="translate(558.198 159.686632)">du capital</text>
+    <text style="font-size: 9px; font-family: 'Calibri'; fill: #0b1220" transform="translate(558.198 170.67296)">1,24 M DH</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 9px; font-family: 'Calibri'; fill: #0b1220" transform="translate(558.198 234.148376)">Flux disponible</text>
+    <text style="font-size: 9px; font-family: 'Calibri'; fill: #0b1220" transform="translate(558.198 245.134704)">pour l’actionnaire</text>
+    <text style="font-size: 9px; font-family: 'Calibri'; fill: #0b1220" transform="translate(558.198 256.121032)">0,53 M DH</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'Calibri'; text-anchor: start; fill: #0b1220" x="10.8" y="20.55" transform="rotate(-0 10.8 20.55)">Affectation des produits d’une année type (année 5, montage A)</text>
+   </g>
+   <g id="patch_10">
+    <path d="M 136.35 283.868154 
+L 150.9975 283.868154 
+L 150.9975 43.343846 
+L 136.35 43.343846 
+z
+" clip-path="url(#pdc811c5101)" style="fill: #0b1220; stroke: #0b1220; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 270.9675 59.649471 
+L 285.615 59.649471 
+L 285.615 35.667538 
+L 270.9675 35.667538 
+z
+" clip-path="url(#pdc811c5101)" style="fill: #0b1220; stroke: #0b1220; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 270.9675 73.72096 
+L 285.615 73.72096 
+L 285.615 67.325778 
+L 270.9675 67.325778 
+z
+" clip-path="url(#pdc811c5101)" style="fill: #0b1220; stroke: #0b1220; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 270.9675 291.544462 
+L 285.615 291.544462 
+L 285.615 81.397268 
+L 270.9675 81.397268 
+z
+" clip-path="url(#pdc811c5101)" style="fill: #0b1220; stroke: #0b1220; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 405.585 75.117133 
+L 420.2325 75.117133 
+L 420.2325 54.694249 
+L 405.585 54.694249 
+z
+" clip-path="url(#pdc811c5101)" style="fill: #0b1220; stroke: #0b1220; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 405.585 272.517751 
+L 420.2325 272.517751 
+L 420.2325 82.793441 
+L 405.585 82.793441 
+z
+" clip-path="url(#pdc811c5101)" style="fill: #0b1220; stroke: #0b1220; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 540.2025 95.248319 
+L 554.85 95.248319 
+L 554.85 61.067537 
+L 540.2025 61.067537 
+z
+" clip-path="url(#pdc811c5101)" style="fill: #0b1220; stroke: #0b1220; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 540.2025 211.948637 
+L 554.85 211.948637 
+L 554.85 102.924626 
+L 540.2025 102.924626 
+z
+" clip-path="url(#pdc811c5101)" style="fill: #0b1220; stroke: #0b1220; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 540.2025 266.144463 
+L 554.85 266.144463 
+L 554.85 219.624945 
+L 540.2025 219.624945 
+z
+" clip-path="url(#pdc811c5101)" style="fill: #0b1220; stroke: #0b1220; stroke-linejoin: miter"/>
+   </g>
+  </g>
+  <g id="text_11">
+   <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: start; fill: #64748b" x="10.8" y="306.5092" transform="rotate(-0 10.8 306.5092)">Source : Moteur de l’application ; séries intermédiaires : ré-implémentation Python validée (écart &lt; 1e-8)</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pdc811c5101">
+   <rect x="10.8" y="30.55" width="669.6" height="266.112"/>
+  </clipPath>
+ </defs>
+</svg>

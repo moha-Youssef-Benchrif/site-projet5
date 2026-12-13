@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="560.62pt" height="423.7956pt" viewBox="0 0 560.62 423.7956" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-13T12:03:54.766830</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 423.7956 
+L 560.62 423.7956 
+L 560.62 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 25.3 385.366 
+L 549.82 385.366 
+L 549.82 30.55 
+L 25.3 30.55 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="text_1">
+     <text style="font-size: 10.5px; font-family: 'Calibri'; text-anchor: middle; fill: #334155" x="287.56" y="397.241" transform="rotate(-0 287.56 397.241)">Intérêt pour le projet</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="text_2">
+     <text style="font-size: 10.5px; font-family: 'Calibri'; text-anchor: middle; fill: #334155" x="18.675" y="207.958" transform="rotate(-90 18.675 207.958)">Influence sur la décision</text>
+    </g>
+   </g>
+   <g id="line2d_1">
+    <path d="M 25.3 214.781385 
+L 549.82 214.781385 
+" clip-path="url(#p9e68078767)" style="fill: none; stroke: #cbd5e1; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 287.56 385.366 
+L 287.56 30.55 
+" clip-path="url(#p9e68078767)" style="fill: none; stroke: #cbd5e1; stroke-linecap: square"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 25.3 385.366 
+L 25.3 30.55 
+" style="fill: none; stroke: #cbd5e1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 25.3 385.366 
+L 549.82 385.366 
+" style="fill: none; stroke: #cbd5e1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 8.6px; font-family: 'Calibri'; fill: #0b1220" transform="translate(474.267338 84.00687)">Direction de l’usine</text>
+    <text style="font-size: 8.6px; font-family: 'Calibri'; fill: #0b1220" transform="translate(480.066291 94.504916)">(sponsor, client)</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 8.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="444.916" y="106.939692" transform="rotate(-0 444.916 106.939692)">Banque partenaire</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 8.6px; font-family: 'Calibri'; fill: #0b1220" transform="translate(281.189984 162.475793)">Distributeur / SRM</text>
+    <text style="font-size: 8.6px; font-family: 'Calibri'; fill: #0b1220" transform="translate(286.764531 172.97384)">(raccordement)</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 8.6px; font-family: 'Calibri'; fill: #0b1220" transform="translate(154.495703 118.123793)">ANRE, ministère</text>
+    <text style="font-size: 8.6px; font-family: 'Calibri'; fill: #0b1220" transform="translate(153.189578 128.62184)">(réglementation)</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 8.6px; font-family: 'Calibri'; fill: #0b1220" transform="translate(298.402109 237.533023)">BERD, Tamwilcom, CAM</text>
+    <text style="font-size: 8.6px; font-family: 'Calibri'; fill: #0b1220" transform="translate(300.970016 248.03107)">(aides et lignes vertes)</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 8.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="434.4256" y="253.642462" transform="rotate(-0 434.4256 253.642462)">EPC et O&amp;M</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 8.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="224.6176" y="287.759385" transform="rotate(-0 224.6176 287.759385)">Assureurs</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 8.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="486.8776" y="322.51862" transform="rotate(-0 486.8776 322.51862)">Équipe projet, jury</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Calibri'; text-anchor: end; fill: #64748b" x="534.0844" y="52.0313" transform="rotate(-0 534.0844 52.0313)">À gérer de près</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Calibri'; text-anchor: start; fill: #64748b" x="41.0356" y="52.0313" transform="rotate(-0 41.0356 52.0313)">À tenir satisfaits</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Calibri'; text-anchor: end; fill: #64748b" x="534.0844" y="376.167615" transform="rotate(-0 534.0844 376.167615)">À informer</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'Calibri'; text-anchor: start; fill: #64748b" x="41.0356" y="376.167615" transform="rotate(-0 41.0356 376.167615)">À surveiller</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'Calibri'; text-anchor: start; fill: #0b1220" x="25.3" y="20.55" transform="rotate(-0 25.3 20.55)">Cartographie des parties prenantes (influence × intérêt)</text>
+   </g>
+   <g id="PathCollection_1">
+    <defs>
+     <path id="m03f775b10a" d="M 0 7.245688 
+C 1.921579 7.245688 3.764714 6.482237 5.123475 5.123475 
+C 6.482237 3.764714 7.245688 1.921579 7.245688 0 
+C 7.245688 -1.921579 6.482237 -3.764714 5.123475 -5.123475 
+C 3.764714 -6.482237 1.921579 -7.245688 0 -7.245688 
+C -1.921579 -7.245688 -3.764714 -6.482237 -5.123475 -5.123475 
+C -6.482237 -3.764714 -7.245688 -1.921579 -7.245688 0 
+C -7.245688 1.921579 -6.482237 3.764714 -5.123475 5.123475 
+C -3.764714 6.482237 -1.921579 7.245688 0 7.245688 
+z
+" style="stroke: #ffffff; stroke-width: 1.5"/>
+    </defs>
+    <g clip-path="url(#p9e68078767)">
+     <use xlink:href="#m03f775b10a" x="507.8584" y="61.255231" style="fill: #0f4c5c; stroke: #ffffff; stroke-width: 1.5"/>
+    </g>
+   </g>
+   <g id="PathCollection_2">
+    <g clip-path="url(#p9e68078767)">
+     <use xlink:href="#m03f775b10a" x="444.916" y="85.137077" style="fill: #0f4c5c; stroke: #ffffff; stroke-width: 1.5"/>
+    </g>
+   </g>
+   <g id="PathCollection_3">
+    <g clip-path="url(#p9e68078767)">
+     <use xlink:href="#m03f775b10a" x="313.786" y="139.724154" style="fill: #0f4c5c; stroke: #ffffff; stroke-width: 1.5"/>
+    </g>
+   </g>
+   <g id="PathCollection_4">
+    <defs>
+     <path id="mab62c82128" d="M 0 7.245688 
+C 1.921579 7.245688 3.764714 6.482237 5.123475 5.123475 
+C 6.482237 3.764714 7.245688 1.921579 7.245688 0 
+C 7.245688 -1.921579 6.482237 -3.764714 5.123475 -5.123475 
+C 3.764714 -6.482237 1.921579 -7.245688 0 -7.245688 
+C -1.921579 -7.245688 -3.764714 -6.482237 -5.123475 -5.123475 
+C -6.482237 -3.764714 -7.245688 -1.921579 -7.245688 0 
+C -7.245688 1.921579 -6.482237 3.764714 -5.123475 5.123475 
+C -3.764714 6.482237 -1.921579 7.245688 0 7.245688 
+z
+" style="stroke: #ffffff; stroke-width: 1.5"/>
+    </defs>
+    <g clip-path="url(#p9e68078767)">
+     <use xlink:href="#mab62c82128" x="182.656" y="95.372154" style="fill: #06b6d4; stroke: #ffffff; stroke-width: 1.5"/>
+    </g>
+   </g>
+   <g id="PathCollection_5">
+    <g clip-path="url(#p9e68078767)">
+     <use xlink:href="#mab62c82128" x="340.012" y="214.781385" style="fill: #06b6d4; stroke: #ffffff; stroke-width: 1.5"/>
+    </g>
+   </g>
+   <g id="PathCollection_6">
+    <g clip-path="url(#p9e68078767)">
+     <use xlink:href="#mab62c82128" x="434.4256" y="231.839846" style="fill: #06b6d4; stroke: #ffffff; stroke-width: 1.5"/>
+    </g>
+   </g>
+   <g id="PathCollection_7">
+    <g clip-path="url(#p9e68078767)">
+     <use xlink:href="#mab62c82128" x="224.6176" y="265.956769" style="fill: #06b6d4; stroke: #ffffff; stroke-width: 1.5"/>
+    </g>
+   </g>
+   <g id="PathCollection_8">
+    <g clip-path="url(#p9e68078767)">
+     <use xlink:href="#mab62c82128" x="486.8776" y="300.073692" style="fill: #06b6d4; stroke: #ffffff; stroke-width: 1.5"/>
+    </g>
+   </g>
+  </g>
+  <g id="text_16">
+   <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: start; fill: #64748b" x="10.8" y="411.0956" transform="rotate(-0 10.8 411.0956)">Source : Conception de l’auteur du rapport</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p9e68078767">
+   <rect x="25.3" y="30.55" width="524.52" height="354.816"/>
+  </clipPath>
+ </defs>
+</svg>

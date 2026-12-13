@@ -1,0 +1,83 @@
+{
+ "opts": {
+  "A · Corporate (70 %, 10 ans)": {
+   "scores": [
+    1.7,
+    3.0,
+    2.0,
+    5.0,
+    5.0
+   ],
+   "total": 3.11,
+   "vanAct": 6909406.866232335,
+   "dscrMin": 1.2192716011602995,
+   "triAct": 0.18126054404116732
+  },
+  "A recalibré (75 %, 12 ans)": {
+   "scores": [
+    5.0,
+    4.0,
+    2.0,
+    5.0,
+    5.0
+   ],
+   "total": 4.4,
+   "vanAct": 7455976.603691735,
+   "dscrMin": 1.338884983036136,
+   "triAct": 0.2139004040610798
+  },
+  "B · SPV (75 %, 15 ans)": {
+   "scores": [
+    1.3,
+    1.0,
+    4.0,
+    2.0,
+    5.0
+   ],
+   "total": 2.14,
+   "vanAct": 6830178.868175484,
+   "dscrMin": 0.5057284596845407,
+   "triAct": 0.19355650381002254
+  },
+  "C · Prêt vert, chiffré hors aide": {
+   "scores": [
+    1.0,
+    4.0,
+    2.0,
+    4.0,
+    1.0
+   ],
+   "total": 2.45,
+   "vanAct": 6786621.689003186,
+   "dscrMin": 1.338884983036136,
+   "triAct": 0.1839699603718673
+  }
+ },
+ "criteres": [
+  [
+   "Valeur actionnaire (VAN actionnaire)",
+   30,
+   "calculé"
+  ],
+  [
+   "Bancabilité (bande du DSCR min)",
+   30,
+   "calculé"
+  ],
+  [
+   "Capacité d’endettement préservée",
+   10,
+   "qualitatif"
+  ],
+  [
+   "Simplicité de mise en œuvre",
+   15,
+   "qualitatif"
+  ],
+  [
+   "Indépendance vis-à-vis d’une aide",
+   15,
+   "qualitatif"
+  ]
+ ]
+}

@@ -1,0 +1,1185 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="971.605281pt" height="395.7736pt" viewBox="0 0 971.605281 395.7736" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-13T11:40:30.912912</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 395.7736 
+L 971.605281 395.7736 
+L 971.605281 -0 
+L 0 -0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 55.16 342.708 
+L 417.640063 342.708 
+L 417.640063 81.657 
+L 55.16 81.657 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g clip-path="url(#pc87c06e205)">
+    <image xlink:href="data:image/png;base64,
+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" id="imageb0ebcfd229" transform="scale(1 -1) translate(0 -260.64)" x="55.44" y="-81.8536" width="362.16" height="260.64"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m570edc43c7" d="M 0 0 
+L 0 3.5 
+" style="stroke: #334155; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m570edc43c7" x="75.297781" y="342.708" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 8.5px; font-family: 'Calibri'; text-anchor: middle; fill: #334155" x="75.297781" y="356.083" transform="rotate(-0 75.297781 356.083)">−30 %</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m570edc43c7" x="115.573344" y="342.708" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 8.5px; font-family: 'Calibri'; text-anchor: middle; fill: #334155" x="115.573344" y="356.083" transform="rotate(-0 115.573344 356.083)">−22 %</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#m570edc43c7" x="155.848906" y="342.708" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 8.5px; font-family: 'Calibri'; text-anchor: middle; fill: #334155" x="155.848906" y="356.083" transform="rotate(-0 155.848906 356.083)">−15 %</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m570edc43c7" x="196.124469" y="342.708" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 8.5px; font-family: 'Calibri'; text-anchor: middle; fill: #334155" x="196.124469" y="356.083" transform="rotate(-0 196.124469 356.083)">−8 %</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#m570edc43c7" x="236.400031" y="342.708" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 8.5px; font-family: 'Calibri'; text-anchor: middle; fill: #334155" x="236.400031" y="356.083" transform="rotate(-0 236.400031 356.083)">+0 %</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m570edc43c7" x="276.675594" y="342.708" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 8.5px; font-family: 'Calibri'; text-anchor: middle; fill: #334155" x="276.675594" y="356.083" transform="rotate(-0 276.675594 356.083)">+8 %</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#m570edc43c7" x="316.951156" y="342.708" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 8.5px; font-family: 'Calibri'; text-anchor: middle; fill: #334155" x="316.951156" y="356.083" transform="rotate(-0 316.951156 356.083)">+15 %</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m570edc43c7" x="357.226719" y="342.708" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 8.5px; font-family: 'Calibri'; text-anchor: middle; fill: #334155" x="357.226719" y="356.083" transform="rotate(-0 357.226719 356.083)">+23 %</text>
+     </g>
+    </g>
+    <g id="xtick_9">
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#m570edc43c7" x="397.502281" y="342.708" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 8.5px; font-family: 'Calibri'; text-anchor: middle; fill: #334155" x="397.502281" y="356.083" transform="rotate(-0 397.502281 356.083)">+30 %</text>
+     </g>
+    </g>
+    <g id="text_10">
+     <text style="font-size: 10.5px; font-family: 'Calibri'; text-anchor: middle; fill: #334155" x="236.400031" y="370.083" transform="rotate(-0 236.400031 370.083)">Variation du tarif de l’électricité</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_10">
+      <defs>
+       <path id="m0636210b38" d="M 0 0 
+L -3.5 0 
+" style="stroke: #334155; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m0636210b38" x="55.16" y="328.205167" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 8.5px; font-family: 'Calibri'; text-anchor: end; fill: #334155" x="48.16" y="331.392667" transform="rotate(-0 48.16 331.392667)">−20 %</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#m0636210b38" x="55.16" y="299.1995" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 8.5px; font-family: 'Calibri'; text-anchor: end; fill: #334155" x="48.16" y="302.387" transform="rotate(-0 48.16 302.387)">−15 %</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#m0636210b38" x="55.16" y="270.193833" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <text style="font-size: 8.5px; font-family: 'Calibri'; text-anchor: end; fill: #334155" x="48.16" y="273.381333" transform="rotate(-0 48.16 273.381333)">−10 %</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_13">
+      <g>
+       <use xlink:href="#m0636210b38" x="55.16" y="241.188167" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_14">
+      <text style="font-size: 8.5px; font-family: 'Calibri'; text-anchor: end; fill: #334155" x="48.16" y="244.375667" transform="rotate(-0 48.16 244.375667)">−5 %</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#m0636210b38" x="55.16" y="212.1825" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_15">
+      <text style="font-size: 8.5px; font-family: 'Calibri'; text-anchor: end; fill: #334155" x="48.16" y="215.37" transform="rotate(-0 48.16 215.37)">+0 %</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_15">
+      <g>
+       <use xlink:href="#m0636210b38" x="55.16" y="183.176833" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_16">
+      <text style="font-size: 8.5px; font-family: 'Calibri'; text-anchor: end; fill: #334155" x="48.16" y="186.364333" transform="rotate(-0 48.16 186.364333)">+5 %</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#m0636210b38" x="55.16" y="154.171167" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_17">
+      <text style="font-size: 8.5px; font-family: 'Calibri'; text-anchor: end; fill: #334155" x="48.16" y="157.358667" transform="rotate(-0 48.16 157.358667)">+10 %</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_17">
+      <g>
+       <use xlink:href="#m0636210b38" x="55.16" y="125.1655" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_18">
+      <text style="font-size: 8.5px; font-family: 'Calibri'; text-anchor: end; fill: #334155" x="48.16" y="128.353" transform="rotate(-0 48.16 128.353)">+15 %</text>
+     </g>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_18">
+      <g>
+       <use xlink:href="#m0636210b38" x="55.16" y="96.159833" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_19">
+      <text style="font-size: 8.5px; font-family: 'Calibri'; text-anchor: end; fill: #334155" x="48.16" y="99.347333" transform="rotate(-0 48.16 99.347333)">+20 %</text>
+     </g>
+    </g>
+    <g id="text_20">
+     <text style="font-size: 10.5px; font-family: 'Calibri'; text-anchor: middle; fill: #334155" x="20.686094" y="212.1825" transform="rotate(-90 20.686094 212.1825)">Variation de la production</text>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 55.16 342.708 
+L 55.16 81.657 
+" style="fill: none; stroke: #cbd5e1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 55.16 342.708 
+L 417.640063 342.708 
+" style="fill: none; stroke: #cbd5e1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="75.297781" y="330.105167" transform="rotate(-0 75.297781 330.105167)">−3,3</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="115.573344" y="330.105167" transform="rotate(-0 115.573344 330.105167)">−1,8</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="155.848906" y="330.105167" transform="rotate(-0 155.848906 330.105167)">−0,3</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="196.124469" y="330.105167" transform="rotate(-0 196.124469 330.105167)">1,1</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="236.400031" y="330.105167" transform="rotate(-0 236.400031 330.105167)">2,5</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="276.675594" y="330.105167" transform="rotate(-0 276.675594 330.105167)">3,9</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="316.951156" y="330.105167" transform="rotate(-0 316.951156 330.105167)">5,3</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="357.226719" y="330.105167" transform="rotate(-0 357.226719 330.105167)">6,7</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="397.502281" y="330.105167" transform="rotate(-0 397.502281 330.105167)">8,2</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="75.297781" y="301.0995" transform="rotate(-0 75.297781 301.0995)">−2,4</text>
+   </g>
+   <g id="text_31">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="115.573344" y="301.0995" transform="rotate(-0 115.573344 301.0995)">−0,9</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="155.848906" y="301.0995" transform="rotate(-0 155.848906 301.0995)">0,6</text>
+   </g>
+   <g id="text_33">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="196.124469" y="301.0995" transform="rotate(-0 196.124469 301.0995)">2,1</text>
+   </g>
+   <g id="text_34">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="236.400031" y="301.0995" transform="rotate(-0 236.400031 301.0995)">3,6</text>
+   </g>
+   <g id="text_35">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="276.675594" y="301.0995" transform="rotate(-0 276.675594 301.0995)">5,1</text>
+   </g>
+   <g id="text_36">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="316.951156" y="301.0995" transform="rotate(-0 316.951156 301.0995)">6,6</text>
+   </g>
+   <g id="text_37">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="357.226719" y="301.0995" transform="rotate(-0 357.226719 301.0995)">8,1</text>
+   </g>
+   <g id="text_38">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="397.502281" y="301.0995" transform="rotate(-0 397.502281 301.0995)">9,6</text>
+   </g>
+   <g id="text_39">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="75.297781" y="272.093833" transform="rotate(-0 75.297781 272.093833)">−1,6</text>
+   </g>
+   <g id="text_40">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="115.573344" y="272.093833" transform="rotate(-0 115.573344 272.093833)">−0,0</text>
+   </g>
+   <g id="text_41">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="155.848906" y="272.093833" transform="rotate(-0 155.848906 272.093833)">1,6</text>
+   </g>
+   <g id="text_42">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="196.124469" y="272.093833" transform="rotate(-0 196.124469 272.093833)">3,1</text>
+   </g>
+   <g id="text_43">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="236.400031" y="272.093833" transform="rotate(-0 236.400031 272.093833)">4,7</text>
+   </g>
+   <g id="text_44">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="276.675594" y="272.093833" transform="rotate(-0 276.675594 272.093833)">6,3</text>
+   </g>
+   <g id="text_45">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="316.951156" y="272.093833" transform="rotate(-0 316.951156 272.093833)">7,9</text>
+   </g>
+   <g id="text_46">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="357.226719" y="272.093833" transform="rotate(-0 357.226719 272.093833)">9,5</text>
+   </g>
+   <g id="text_47">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="397.502281" y="272.093833" transform="rotate(-0 397.502281 272.093833)">11,1</text>
+   </g>
+   <g id="text_48">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="75.297781" y="243.088167" transform="rotate(-0 75.297781 243.088167)">−0,8</text>
+   </g>
+   <g id="text_49">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="115.573344" y="243.088167" transform="rotate(-0 115.573344 243.088167)">0,8</text>
+   </g>
+   <g id="text_50">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="155.848906" y="243.088167" transform="rotate(-0 155.848906 243.088167)">2,5</text>
+   </g>
+   <g id="text_51">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="196.124469" y="243.088167" transform="rotate(-0 196.124469 243.088167)">4,2</text>
+   </g>
+   <g id="text_52">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="236.400031" y="243.088167" transform="rotate(-0 236.400031 243.088167)">5,8</text>
+   </g>
+   <g id="text_53">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="276.675594" y="243.088167" transform="rotate(-0 276.675594 243.088167)">7,5</text>
+   </g>
+   <g id="text_54">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="316.951156" y="243.088167" transform="rotate(-0 316.951156 243.088167)">9,2</text>
+   </g>
+   <g id="text_55">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="357.226719" y="243.088167" transform="rotate(-0 357.226719 243.088167)">10,8</text>
+   </g>
+   <g id="text_56">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="397.502281" y="243.088167" transform="rotate(-0 397.502281 243.088167)">12,5</text>
+   </g>
+   <g id="text_57">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="75.297781" y="214.0825" transform="rotate(-0 75.297781 214.0825)">−0,1</text>
+   </g>
+   <g id="text_58">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="115.573344" y="214.0825" transform="rotate(-0 115.573344 214.0825)">1,7</text>
+   </g>
+   <g id="text_59">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="155.848906" y="214.0825" transform="rotate(-0 155.848906 214.0825)">3,4</text>
+   </g>
+   <g id="text_60">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="196.124469" y="214.0825" transform="rotate(-0 196.124469 214.0825)">5,2</text>
+   </g>
+   <g id="text_61">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="236.400031" y="214.0825" transform="rotate(-0 236.400031 214.0825)">6,9</text>
+   </g>
+   <g id="text_62">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="276.675594" y="214.0825" transform="rotate(-0 276.675594 214.0825)">8,7</text>
+   </g>
+   <g id="text_63">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="316.951156" y="214.0825" transform="rotate(-0 316.951156 214.0825)">10,4</text>
+   </g>
+   <g id="text_64">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="357.226719" y="214.0825" transform="rotate(-0 357.226719 214.0825)">12,2</text>
+   </g>
+   <g id="text_65">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="397.502281" y="214.0825" transform="rotate(-0 397.502281 214.0825)">13,9</text>
+   </g>
+   <g id="text_66">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="75.297781" y="185.076833" transform="rotate(-0 75.297781 185.076833)">0,6</text>
+   </g>
+   <g id="text_67">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="115.573344" y="185.076833" transform="rotate(-0 115.573344 185.076833)">2,4</text>
+   </g>
+   <g id="text_68">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="155.848906" y="185.076833" transform="rotate(-0 155.848906 185.076833)">4,3</text>
+   </g>
+   <g id="text_69">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="196.124469" y="185.076833" transform="rotate(-0 196.124469 185.076833)">6,1</text>
+   </g>
+   <g id="text_70">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="236.400031" y="185.076833" transform="rotate(-0 236.400031 185.076833)">7,9</text>
+   </g>
+   <g id="text_71">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="276.675594" y="185.076833" transform="rotate(-0 276.675594 185.076833)">9,7</text>
+   </g>
+   <g id="text_72">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="316.951156" y="185.076833" transform="rotate(-0 316.951156 185.076833)">11,6</text>
+   </g>
+   <g id="text_73">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="357.226719" y="185.076833" transform="rotate(-0 357.226719 185.076833)">13,4</text>
+   </g>
+   <g id="text_74">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="397.502281" y="185.076833" transform="rotate(-0 397.502281 185.076833)">15,2</text>
+   </g>
+   <g id="text_75">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="75.297781" y="156.071167" transform="rotate(-0 75.297781 156.071167)">1,3</text>
+   </g>
+   <g id="text_76">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="115.573344" y="156.071167" transform="rotate(-0 115.573344 156.071167)">3,2</text>
+   </g>
+   <g id="text_77">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="155.848906" y="156.071167" transform="rotate(-0 155.848906 156.071167)">5,1</text>
+   </g>
+   <g id="text_78">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="196.124469" y="156.071167" transform="rotate(-0 196.124469 156.071167)">7,0</text>
+   </g>
+   <g id="text_79">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="236.400031" y="156.071167" transform="rotate(-0 236.400031 156.071167)">8,9</text>
+   </g>
+   <g id="text_80">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="276.675594" y="156.071167" transform="rotate(-0 276.675594 156.071167)">10,8</text>
+   </g>
+   <g id="text_81">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="316.951156" y="156.071167" transform="rotate(-0 316.951156 156.071167)">12,7</text>
+   </g>
+   <g id="text_82">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="357.226719" y="156.071167" transform="rotate(-0 357.226719 156.071167)">14,6</text>
+   </g>
+   <g id="text_83">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="397.502281" y="156.071167" transform="rotate(-0 397.502281 156.071167)">16,5</text>
+   </g>
+   <g id="text_84">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="75.297781" y="127.0655" transform="rotate(-0 75.297781 127.0655)">1,9</text>
+   </g>
+   <g id="text_85">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="115.573344" y="127.0655" transform="rotate(-0 115.573344 127.0655)">3,8</text>
+   </g>
+   <g id="text_86">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="155.848906" y="127.0655" transform="rotate(-0 155.848906 127.0655)">5,8</text>
+   </g>
+   <g id="text_87">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="196.124469" y="127.0655" transform="rotate(-0 196.124469 127.0655)">7,8</text>
+   </g>
+   <g id="text_88">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="236.400031" y="127.0655" transform="rotate(-0 236.400031 127.0655)">9,7</text>
+   </g>
+   <g id="text_89">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="276.675594" y="127.0655" transform="rotate(-0 276.675594 127.0655)">11,7</text>
+   </g>
+   <g id="text_90">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="316.951156" y="127.0655" transform="rotate(-0 316.951156 127.0655)">13,7</text>
+   </g>
+   <g id="text_91">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="357.226719" y="127.0655" transform="rotate(-0 357.226719 127.0655)">15,6</text>
+   </g>
+   <g id="text_92">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="397.502281" y="127.0655" transform="rotate(-0 397.502281 127.0655)">17,6</text>
+   </g>
+   <g id="text_93">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="75.297781" y="98.059833" transform="rotate(-0 75.297781 98.059833)">2,4</text>
+   </g>
+   <g id="text_94">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="115.573344" y="98.059833" transform="rotate(-0 115.573344 98.059833)">4,4</text>
+   </g>
+   <g id="text_95">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="155.848906" y="98.059833" transform="rotate(-0 155.848906 98.059833)">6,4</text>
+   </g>
+   <g id="text_96">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="196.124469" y="98.059833" transform="rotate(-0 196.124469 98.059833)">8,5</text>
+   </g>
+   <g id="text_97">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="236.400031" y="98.059833" transform="rotate(-0 236.400031 98.059833)">10,5</text>
+   </g>
+   <g id="text_98">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="276.675594" y="98.059833" transform="rotate(-0 276.675594 98.059833)">12,5</text>
+   </g>
+   <g id="text_99">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="316.951156" y="98.059833" transform="rotate(-0 316.951156 98.059833)">14,5</text>
+   </g>
+   <g id="text_100">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="357.226719" y="98.059833" transform="rotate(-0 357.226719 98.059833)">16,6</text>
+   </g>
+   <g id="text_101">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="397.502281" y="98.059833" transform="rotate(-0 397.502281 98.059833)">18,6</text>
+   </g>
+   <g id="text_102">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'Calibri'; text-anchor: start; fill: #0b1220" x="55.16" y="71.657" transform="rotate(-0 55.16 71.657)">VAN actionnaire (M DH)</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_5">
+    <path d="M 544.279922 342.708 
+L 906.759984 342.708 
+L 906.759984 81.657 
+L 544.279922 81.657 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g clip-path="url(#p22fcdc43bd)">
+    <image xlink:href="data:image/png;base64,
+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" id="imageb19893420a" transform="scale(1 -1) translate(0 -260.64)" x="544.32" y="-81.8536" width="362.16" height="260.64"/>
+   </g>
+   <g id="matplotlib.axis_3">
+    <g id="xtick_10">
+     <g id="line2d_19">
+      <g>
+       <use xlink:href="#m570edc43c7" x="564.417703" y="342.708" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_103">
+      <text style="font-size: 8.5px; font-family: 'Calibri'; text-anchor: middle; fill: #334155" x="564.417703" y="356.083" transform="rotate(-0 564.417703 356.083)">−30 %</text>
+     </g>
+    </g>
+    <g id="xtick_11">
+     <g id="line2d_20">
+      <g>
+       <use xlink:href="#m570edc43c7" x="604.693266" y="342.708" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_104">
+      <text style="font-size: 8.5px; font-family: 'Calibri'; text-anchor: middle; fill: #334155" x="604.693266" y="356.083" transform="rotate(-0 604.693266 356.083)">−22 %</text>
+     </g>
+    </g>
+    <g id="xtick_12">
+     <g id="line2d_21">
+      <g>
+       <use xlink:href="#m570edc43c7" x="644.968828" y="342.708" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_105">
+      <text style="font-size: 8.5px; font-family: 'Calibri'; text-anchor: middle; fill: #334155" x="644.968828" y="356.083" transform="rotate(-0 644.968828 356.083)">−15 %</text>
+     </g>
+    </g>
+    <g id="xtick_13">
+     <g id="line2d_22">
+      <g>
+       <use xlink:href="#m570edc43c7" x="685.244391" y="342.708" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_106">
+      <text style="font-size: 8.5px; font-family: 'Calibri'; text-anchor: middle; fill: #334155" x="685.244391" y="356.083" transform="rotate(-0 685.244391 356.083)">−8 %</text>
+     </g>
+    </g>
+    <g id="xtick_14">
+     <g id="line2d_23">
+      <g>
+       <use xlink:href="#m570edc43c7" x="725.519953" y="342.708" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_107">
+      <text style="font-size: 8.5px; font-family: 'Calibri'; text-anchor: middle; fill: #334155" x="725.519953" y="356.083" transform="rotate(-0 725.519953 356.083)">+0 %</text>
+     </g>
+    </g>
+    <g id="xtick_15">
+     <g id="line2d_24">
+      <g>
+       <use xlink:href="#m570edc43c7" x="765.795516" y="342.708" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_108">
+      <text style="font-size: 8.5px; font-family: 'Calibri'; text-anchor: middle; fill: #334155" x="765.795516" y="356.083" transform="rotate(-0 765.795516 356.083)">+8 %</text>
+     </g>
+    </g>
+    <g id="xtick_16">
+     <g id="line2d_25">
+      <g>
+       <use xlink:href="#m570edc43c7" x="806.071078" y="342.708" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_109">
+      <text style="font-size: 8.5px; font-family: 'Calibri'; text-anchor: middle; fill: #334155" x="806.071078" y="356.083" transform="rotate(-0 806.071078 356.083)">+15 %</text>
+     </g>
+    </g>
+    <g id="xtick_17">
+     <g id="line2d_26">
+      <g>
+       <use xlink:href="#m570edc43c7" x="846.346641" y="342.708" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_110">
+      <text style="font-size: 8.5px; font-family: 'Calibri'; text-anchor: middle; fill: #334155" x="846.346641" y="356.083" transform="rotate(-0 846.346641 356.083)">+23 %</text>
+     </g>
+    </g>
+    <g id="xtick_18">
+     <g id="line2d_27">
+      <g>
+       <use xlink:href="#m570edc43c7" x="886.622203" y="342.708" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_111">
+      <text style="font-size: 8.5px; font-family: 'Calibri'; text-anchor: middle; fill: #334155" x="886.622203" y="356.083" transform="rotate(-0 886.622203 356.083)">+30 %</text>
+     </g>
+    </g>
+    <g id="text_112">
+     <text style="font-size: 10.5px; font-family: 'Calibri'; text-anchor: middle; fill: #334155" x="725.519953" y="370.083" transform="rotate(-0 725.519953 370.083)">Variation du tarif de l’électricité</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_10">
+     <g id="line2d_28">
+      <g>
+       <use xlink:href="#m0636210b38" x="544.279922" y="328.205167" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_113">
+      <text style="font-size: 8.5px; font-family: 'Calibri'; text-anchor: end; fill: #334155" x="537.279922" y="331.392667" transform="rotate(-0 537.279922 331.392667)">−20 %</text>
+     </g>
+    </g>
+    <g id="ytick_11">
+     <g id="line2d_29">
+      <g>
+       <use xlink:href="#m0636210b38" x="544.279922" y="299.1995" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_114">
+      <text style="font-size: 8.5px; font-family: 'Calibri'; text-anchor: end; fill: #334155" x="537.279922" y="302.387" transform="rotate(-0 537.279922 302.387)">−15 %</text>
+     </g>
+    </g>
+    <g id="ytick_12">
+     <g id="line2d_30">
+      <g>
+       <use xlink:href="#m0636210b38" x="544.279922" y="270.193833" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_115">
+      <text style="font-size: 8.5px; font-family: 'Calibri'; text-anchor: end; fill: #334155" x="537.279922" y="273.381333" transform="rotate(-0 537.279922 273.381333)">−10 %</text>
+     </g>
+    </g>
+    <g id="ytick_13">
+     <g id="line2d_31">
+      <g>
+       <use xlink:href="#m0636210b38" x="544.279922" y="241.188167" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_116">
+      <text style="font-size: 8.5px; font-family: 'Calibri'; text-anchor: end; fill: #334155" x="537.279922" y="244.375667" transform="rotate(-0 537.279922 244.375667)">−5 %</text>
+     </g>
+    </g>
+    <g id="ytick_14">
+     <g id="line2d_32">
+      <g>
+       <use xlink:href="#m0636210b38" x="544.279922" y="212.1825" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_117">
+      <text style="font-size: 8.5px; font-family: 'Calibri'; text-anchor: end; fill: #334155" x="537.279922" y="215.37" transform="rotate(-0 537.279922 215.37)">+0 %</text>
+     </g>
+    </g>
+    <g id="ytick_15">
+     <g id="line2d_33">
+      <g>
+       <use xlink:href="#m0636210b38" x="544.279922" y="183.176833" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_118">
+      <text style="font-size: 8.5px; font-family: 'Calibri'; text-anchor: end; fill: #334155" x="537.279922" y="186.364333" transform="rotate(-0 537.279922 186.364333)">+5 %</text>
+     </g>
+    </g>
+    <g id="ytick_16">
+     <g id="line2d_34">
+      <g>
+       <use xlink:href="#m0636210b38" x="544.279922" y="154.171167" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_119">
+      <text style="font-size: 8.5px; font-family: 'Calibri'; text-anchor: end; fill: #334155" x="537.279922" y="157.358667" transform="rotate(-0 537.279922 157.358667)">+10 %</text>
+     </g>
+    </g>
+    <g id="ytick_17">
+     <g id="line2d_35">
+      <g>
+       <use xlink:href="#m0636210b38" x="544.279922" y="125.1655" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_120">
+      <text style="font-size: 8.5px; font-family: 'Calibri'; text-anchor: end; fill: #334155" x="537.279922" y="128.353" transform="rotate(-0 537.279922 128.353)">+15 %</text>
+     </g>
+    </g>
+    <g id="ytick_18">
+     <g id="line2d_36">
+      <g>
+       <use xlink:href="#m0636210b38" x="544.279922" y="96.159833" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_121">
+      <text style="font-size: 8.5px; font-family: 'Calibri'; text-anchor: end; fill: #334155" x="537.279922" y="99.347333" transform="rotate(-0 537.279922 99.347333)">+20 %</text>
+     </g>
+    </g>
+    <g id="text_122">
+     <text style="font-size: 10.5px; font-family: 'Calibri'; text-anchor: middle; fill: #334155" x="509.806016" y="212.1825" transform="rotate(-90 509.806016 212.1825)">Variation de la production</text>
+    </g>
+   </g>
+   <g id="patch_6">
+    <path d="M 544.279922 342.708 
+L 544.279922 81.657 
+" style="fill: none; stroke: #cbd5e1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 544.279922 342.708 
+L 906.759984 342.708 
+" style="fill: none; stroke: #cbd5e1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_123">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="564.417703" y="330.105167" transform="rotate(-0 564.417703 330.105167)">0,62</text>
+   </g>
+   <g id="text_124">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="604.693266" y="330.105167" transform="rotate(-0 604.693266 330.105167)">0,71</text>
+   </g>
+   <g id="text_125">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="644.968828" y="330.105167" transform="rotate(-0 644.968828 330.105167)">0,81</text>
+   </g>
+   <g id="text_126">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="685.244391" y="330.105167" transform="rotate(-0 685.244391 330.105167)">0,90</text>
+   </g>
+   <g id="text_127">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="725.519953" y="330.105167" transform="rotate(-0 725.519953 330.105167)">0,98</text>
+   </g>
+   <g id="text_128">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="765.795516" y="330.105167" transform="rotate(-0 765.795516 330.105167)">1,05</text>
+   </g>
+   <g id="text_129">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="806.071078" y="330.105167" transform="rotate(-0 806.071078 330.105167)">1,13</text>
+   </g>
+   <g id="text_130">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="846.346641" y="330.105167" transform="rotate(-0 846.346641 330.105167)">1,21</text>
+   </g>
+   <g id="text_131">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="886.622203" y="330.105167" transform="rotate(-0 886.622203 330.105167)">1,29</text>
+   </g>
+   <g id="text_132">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="564.417703" y="301.0995" transform="rotate(-0 564.417703 301.0995)">0,67</text>
+   </g>
+   <g id="text_133">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="604.693266" y="301.0995" transform="rotate(-0 604.693266 301.0995)">0,77</text>
+   </g>
+   <g id="text_134">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="644.968828" y="301.0995" transform="rotate(-0 644.968828 301.0995)">0,88</text>
+   </g>
+   <g id="text_135">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="685.244391" y="301.0995" transform="rotate(-0 685.244391 301.0995)">0,95</text>
+   </g>
+   <g id="text_136">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="725.519953" y="301.0995" transform="rotate(-0 725.519953 301.0995)">1,04</text>
+   </g>
+   <g id="text_137">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="765.795516" y="301.0995" transform="rotate(-0 765.795516 301.0995)">1,12</text>
+   </g>
+   <g id="text_138">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="806.071078" y="301.0995" transform="rotate(-0 806.071078 301.0995)">1,20</text>
+   </g>
+   <g id="text_139">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="846.346641" y="301.0995" transform="rotate(-0 846.346641 301.0995)">1,29</text>
+   </g>
+   <g id="text_140">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="886.622203" y="301.0995" transform="rotate(-0 886.622203 301.0995)">1,37</text>
+   </g>
+   <g id="text_141">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="564.417703" y="272.093833" transform="rotate(-0 564.417703 272.093833)">0,72</text>
+   </g>
+   <g id="text_142">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="604.693266" y="272.093833" transform="rotate(-0 604.693266 272.093833)">0,83</text>
+   </g>
+   <g id="text_143">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="644.968828" y="272.093833" transform="rotate(-0 644.968828 272.093833)">0,92</text>
+   </g>
+   <g id="text_144">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="685.244391" y="272.093833" transform="rotate(-0 685.244391 272.093833)">1,01</text>
+   </g>
+   <g id="text_145">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="725.519953" y="272.093833" transform="rotate(-0 725.519953 272.093833)">1,10</text>
+   </g>
+   <g id="text_146">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="765.795516" y="272.093833" transform="rotate(-0 765.795516 272.093833)">1,19</text>
+   </g>
+   <g id="text_147">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="806.071078" y="272.093833" transform="rotate(-0 806.071078 272.093833)">1,27</text>
+   </g>
+   <g id="text_148">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="846.346641" y="272.093833" transform="rotate(-0 846.346641 272.093833)">1,36</text>
+   </g>
+   <g id="text_149">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="886.622203" y="272.093833" transform="rotate(-0 886.622203 272.093833)">1,45</text>
+   </g>
+   <g id="text_150">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="564.417703" y="243.088167" transform="rotate(-0 564.417703 243.088167)">0,78</text>
+   </g>
+   <g id="text_151">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="604.693266" y="243.088167" transform="rotate(-0 604.693266 243.088167)">0,89</text>
+   </g>
+   <g id="text_152">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="644.968828" y="243.088167" transform="rotate(-0 644.968828 243.088167)">0,98</text>
+   </g>
+   <g id="text_153">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="685.244391" y="243.088167" transform="rotate(-0 685.244391 243.088167)">1,07</text>
+   </g>
+   <g id="text_154">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="725.519953" y="243.088167" transform="rotate(-0 725.519953 243.088167)">1,16</text>
+   </g>
+   <g id="text_155">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="765.795516" y="243.088167" transform="rotate(-0 765.795516 243.088167)">1,25</text>
+   </g>
+   <g id="text_156">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="806.071078" y="243.088167" transform="rotate(-0 806.071078 243.088167)">1,34</text>
+   </g>
+   <g id="text_157">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="846.346641" y="243.088167" transform="rotate(-0 846.346641 243.088167)">1,44</text>
+   </g>
+   <g id="text_158">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="886.622203" y="243.088167" transform="rotate(-0 886.622203 243.088167)">1,53</text>
+   </g>
+   <g id="text_159">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="564.417703" y="214.0825" transform="rotate(-0 564.417703 214.0825)">0,83</text>
+   </g>
+   <g id="text_160">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="604.693266" y="214.0825" transform="rotate(-0 604.693266 214.0825)">0,93</text>
+   </g>
+   <g id="text_161">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="644.968828" y="214.0825" transform="rotate(-0 644.968828 214.0825)">1,03</text>
+   </g>
+   <g id="text_162">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="685.244391" y="214.0825" transform="rotate(-0 685.244391 214.0825)">1,12</text>
+   </g>
+   <g id="text_163">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="725.519953" y="214.0825" transform="rotate(-0 725.519953 214.0825)">1,22</text>
+   </g>
+   <g id="text_164">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="765.795516" y="214.0825" transform="rotate(-0 765.795516 214.0825)">1,32</text>
+   </g>
+   <g id="text_165">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="806.071078" y="214.0825" transform="rotate(-0 806.071078 214.0825)">1,41</text>
+   </g>
+   <g id="text_166">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="846.346641" y="214.0825" transform="rotate(-0 846.346641 214.0825)">1,51</text>
+   </g>
+   <g id="text_167">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="886.622203" y="214.0825" transform="rotate(-0 886.622203 214.0825)">1,61</text>
+   </g>
+   <g id="text_168">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="564.417703" y="185.076833" transform="rotate(-0 564.417703 185.076833)">0,88</text>
+   </g>
+   <g id="text_169">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="604.693266" y="185.076833" transform="rotate(-0 604.693266 185.076833)">0,97</text>
+   </g>
+   <g id="text_170">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="644.968828" y="185.076833" transform="rotate(-0 644.968828 185.076833)">1,07</text>
+   </g>
+   <g id="text_171">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="685.244391" y="185.076833" transform="rotate(-0 685.244391 185.076833)">1,17</text>
+   </g>
+   <g id="text_172">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="725.519953" y="185.076833" transform="rotate(-0 725.519953 185.076833)">1,28</text>
+   </g>
+   <g id="text_173">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="765.795516" y="185.076833" transform="rotate(-0 765.795516 185.076833)">1,38</text>
+   </g>
+   <g id="text_174">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="806.071078" y="185.076833" transform="rotate(-0 806.071078 185.076833)">1,48</text>
+   </g>
+   <g id="text_175">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="846.346641" y="185.076833" transform="rotate(-0 846.346641 185.076833)">1,58</text>
+   </g>
+   <g id="text_176">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="886.622203" y="185.076833" transform="rotate(-0 886.622203 185.076833)">1,68</text>
+   </g>
+   <g id="text_177">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="564.417703" y="156.071167" transform="rotate(-0 564.417703 156.071167)">0,91</text>
+   </g>
+   <g id="text_178">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="604.693266" y="156.071167" transform="rotate(-0 604.693266 156.071167)">1,01</text>
+   </g>
+   <g id="text_179">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="644.968828" y="156.071167" transform="rotate(-0 644.968828 156.071167)">1,12</text>
+   </g>
+   <g id="text_180">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="685.244391" y="156.071167" transform="rotate(-0 685.244391 156.071167)">1,22</text>
+   </g>
+   <g id="text_181">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="725.519953" y="156.071167" transform="rotate(-0 725.519953 156.071167)">1,33</text>
+   </g>
+   <g id="text_182">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="765.795516" y="156.071167" transform="rotate(-0 765.795516 156.071167)">1,43</text>
+   </g>
+   <g id="text_183">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="806.071078" y="156.071167" transform="rotate(-0 806.071078 156.071167)">1,54</text>
+   </g>
+   <g id="text_184">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="846.346641" y="156.071167" transform="rotate(-0 846.346641 156.071167)">1,64</text>
+   </g>
+   <g id="text_185">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="886.622203" y="156.071167" transform="rotate(-0 886.622203 156.071167)">1,75</text>
+   </g>
+   <g id="text_186">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="564.417703" y="127.0655" transform="rotate(-0 564.417703 127.0655)">0,94</text>
+   </g>
+   <g id="text_187">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="604.693266" y="127.0655" transform="rotate(-0 604.693266 127.0655)">1,05</text>
+   </g>
+   <g id="text_188">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="644.968828" y="127.0655" transform="rotate(-0 644.968828 127.0655)">1,16</text>
+   </g>
+   <g id="text_189">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="685.244391" y="127.0655" transform="rotate(-0 685.244391 127.0655)">1,27</text>
+   </g>
+   <g id="text_190">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="725.519953" y="127.0655" transform="rotate(-0 725.519953 127.0655)">1,38</text>
+   </g>
+   <g id="text_191">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="765.795516" y="127.0655" transform="rotate(-0 765.795516 127.0655)">1,49</text>
+   </g>
+   <g id="text_192">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="806.071078" y="127.0655" transform="rotate(-0 806.071078 127.0655)">1,59</text>
+   </g>
+   <g id="text_193">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="846.346641" y="127.0655" transform="rotate(-0 846.346641 127.0655)">1,70</text>
+   </g>
+   <g id="text_194">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="886.622203" y="127.0655" transform="rotate(-0 886.622203 127.0655)">1,81</text>
+   </g>
+   <g id="text_195">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="564.417703" y="98.059833" transform="rotate(-0 564.417703 98.059833)">0,97</text>
+   </g>
+   <g id="text_196">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="604.693266" y="98.059833" transform="rotate(-0 604.693266 98.059833)">1,08</text>
+   </g>
+   <g id="text_197">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="644.968828" y="98.059833" transform="rotate(-0 644.968828 98.059833)">1,19</text>
+   </g>
+   <g id="text_198">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="685.244391" y="98.059833" transform="rotate(-0 685.244391 98.059833)">1,31</text>
+   </g>
+   <g id="text_199">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="725.519953" y="98.059833" transform="rotate(-0 725.519953 98.059833)">1,42</text>
+   </g>
+   <g id="text_200">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="765.795516" y="98.059833" transform="rotate(-0 765.795516 98.059833)">1,53</text>
+   </g>
+   <g id="text_201">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="806.071078" y="98.059833" transform="rotate(-0 806.071078 98.059833)">1,64</text>
+   </g>
+   <g id="text_202">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="846.346641" y="98.059833" transform="rotate(-0 846.346641 98.059833)">1,75</text>
+   </g>
+   <g id="text_203">
+    <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: middle; fill: #0b1220" x="886.622203" y="98.059833" transform="rotate(-0 886.622203 98.059833)">1,87</text>
+   </g>
+   <g id="text_204">
+    <text style="font-weight: 700; font-size: 11.5px; font-family: 'Calibri'; text-anchor: start; fill: #0b1220" x="544.279922" y="71.657" transform="rotate(-0 544.279922 71.657)">DSCR minimum (x)</text>
+   </g>
+  </g>
+  <g id="axes_3">
+   <g id="patch_8">
+    <path d="M 440.295066 323.129175 
+L 451.389734 323.129175 
+L 451.389734 101.235825 
+L 440.295066 101.235825 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_5"/>
+   <g id="matplotlib.axis_6">
+    <g id="ytick_19">
+     <g id="line2d_37">
+      <defs>
+       <path id="m590f2e95c9" d="M 0 0 
+L 3.5 0 
+" style="stroke: #334155; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m590f2e95c9" x="451.389734" y="301.701952" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_205">
+      <text style="font-size: 10.5px; font-family: 'Calibri'; text-anchor: start; fill: #334155" x="458.389734" y="305.639452" transform="rotate(-0 458.389734 305.639452)">−15</text>
+     </g>
+    </g>
+    <g id="ytick_20">
+     <g id="line2d_38">
+      <g>
+       <use xlink:href="#m590f2e95c9" x="451.389734" y="271.862135" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_206">
+      <text style="font-size: 10.5px; font-family: 'Calibri'; text-anchor: start; fill: #334155" x="458.389734" y="275.799635" transform="rotate(-0 458.389734 275.799635)">−10</text>
+     </g>
+    </g>
+    <g id="ytick_21">
+     <g id="line2d_39">
+      <g>
+       <use xlink:href="#m590f2e95c9" x="451.389734" y="242.022317" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_207">
+      <text style="font-size: 10.5px; font-family: 'Calibri'; text-anchor: start; fill: #334155" x="458.389734" y="245.959817" transform="rotate(-0 458.389734 245.959817)">−5</text>
+     </g>
+    </g>
+    <g id="ytick_22">
+     <g id="line2d_40">
+      <g>
+       <use xlink:href="#m590f2e95c9" x="451.389734" y="212.1825" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_208">
+      <text style="font-size: 10.5px; font-family: 'Calibri'; text-anchor: start; fill: #334155" x="458.389734" y="216.12" transform="rotate(-0 458.389734 216.12)">0</text>
+     </g>
+    </g>
+    <g id="ytick_23">
+     <g id="line2d_41">
+      <g>
+       <use xlink:href="#m590f2e95c9" x="451.389734" y="182.342683" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_209">
+      <text style="font-size: 10.5px; font-family: 'Calibri'; text-anchor: start; fill: #334155" x="458.389734" y="186.280183" transform="rotate(-0 458.389734 186.280183)">5</text>
+     </g>
+    </g>
+    <g id="ytick_24">
+     <g id="line2d_42">
+      <g>
+       <use xlink:href="#m590f2e95c9" x="451.389734" y="152.502865" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_210">
+      <text style="font-size: 10.5px; font-family: 'Calibri'; text-anchor: start; fill: #334155" x="458.389734" y="156.440365" transform="rotate(-0 458.389734 156.440365)">10</text>
+     </g>
+    </g>
+    <g id="ytick_25">
+     <g id="line2d_43">
+      <g>
+       <use xlink:href="#m590f2e95c9" x="451.389734" y="122.663048" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_211">
+      <text style="font-size: 10.5px; font-family: 'Calibri'; text-anchor: start; fill: #334155" x="458.389734" y="126.600548" transform="rotate(-0 458.389734 126.600548)">15</text>
+     </g>
+    </g>
+   </g>
+   <image xlink:href="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAAA8AAAE0CAYAAADzHGmQAAABVElEQVR4nO2a0Q3DQAhDDfJo3X+VbnB0BkAqQsb/VtCLY05J7Pv5BIoizKpeEO5ls5ed6I5tjbE5BoydK3vZicmxOXdl25ltzN0q02sSdGjbyvvsZSdEmwRj2balwGwlbeykbdckKVGxSbAyYVSkjZXxZGdXedmJvcBwwP55GrKLZ0ZUrF67JkmJgtXLW3Q5UbFJcC+WUqJik2DsTGKKtF2vSbDyNORlJ9YmjIPA7BZdRo6GKBhP3heUnHhNkhNv0f0TWHTML8p/O4EPMdTbrzN2NMZmD1jo0X5ztNEJSYzRhlw8+QRpx8oHw8tOrE0Yl9KOpbRx8ZRYdCEXT96i29LbXnZCM568RSfSJLEynrGUNjY+z1Ts7VhKG9ckGfHO2xI15GUnNi86yAF7F8+UeIsuJwrGk50a8rITe4G9W3QKNeRlJzTjya0vluJoKwCLaxJk9AO8CEq+GkIW2QAAAABJRU5ErkJggg==" id="image90ad67e86a" transform="scale(1 -1) translate(0 -221.76)" x="440.64" y="-100.8" width="10.8" height="221.76"/>
+   <g id="LineCollection_1"/>
+   <g id="patch_9">
+    <path d="M 440.295066 323.129175 
+L 445.8424 323.129175 
+L 451.389734 323.129175 
+L 451.389734 101.235825 
+L 445.8424 101.235825 
+L 440.295066 101.235825 
+L 440.295066 323.129175 
+z
+" style="fill: none; stroke: #cbd5e1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+  </g>
+  <g id="axes_4">
+   <g id="patch_10">
+    <path d="M 929.414988 323.129175 
+L 940.509656 323.129175 
+L 940.509656 101.235825 
+L 929.414988 101.235825 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_7"/>
+   <g id="matplotlib.axis_8">
+    <g id="ytick_26">
+     <g id="line2d_44">
+      <g>
+       <use xlink:href="#m590f2e95c9" x="940.509656" y="308.336285" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_212">
+      <text style="font-size: 10.5px; font-family: 'Calibri'; text-anchor: start; fill: #334155" x="947.509656" y="312.273785" transform="rotate(-0 947.509656 312.273785)">0.6</text>
+     </g>
+    </g>
+    <g id="ytick_27">
+     <g id="line2d_45">
+      <g>
+       <use xlink:href="#m590f2e95c9" x="940.509656" y="278.750505" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_213">
+      <text style="font-size: 10.5px; font-family: 'Calibri'; text-anchor: start; fill: #334155" x="947.509656" y="282.688005" transform="rotate(-0 947.509656 282.688005)">0.8</text>
+     </g>
+    </g>
+    <g id="ytick_28">
+     <g id="line2d_46">
+      <g>
+       <use xlink:href="#m590f2e95c9" x="940.509656" y="249.164725" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_214">
+      <text style="font-size: 10.5px; font-family: 'Calibri'; text-anchor: start; fill: #334155" x="947.509656" y="253.102225" transform="rotate(-0 947.509656 253.102225)">1.0</text>
+     </g>
+    </g>
+    <g id="ytick_29">
+     <g id="line2d_47">
+      <g>
+       <use xlink:href="#m590f2e95c9" x="940.509656" y="219.578945" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_215">
+      <text style="font-size: 10.5px; font-family: 'Calibri'; text-anchor: start; fill: #334155" x="947.509656" y="223.516445" transform="rotate(-0 947.509656 223.516445)">1.2</text>
+     </g>
+    </g>
+    <g id="ytick_30">
+     <g id="line2d_48">
+      <g>
+       <use xlink:href="#m590f2e95c9" x="940.509656" y="189.993165" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_216">
+      <text style="font-size: 10.5px; font-family: 'Calibri'; text-anchor: start; fill: #334155" x="947.509656" y="193.930665" transform="rotate(-0 947.509656 193.930665)">1.4</text>
+     </g>
+    </g>
+    <g id="ytick_31">
+     <g id="line2d_49">
+      <g>
+       <use xlink:href="#m590f2e95c9" x="940.509656" y="160.407385" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_217">
+      <text style="font-size: 10.5px; font-family: 'Calibri'; text-anchor: start; fill: #334155" x="947.509656" y="164.344885" transform="rotate(-0 947.509656 164.344885)">1.6</text>
+     </g>
+    </g>
+    <g id="ytick_32">
+     <g id="line2d_50">
+      <g>
+       <use xlink:href="#m590f2e95c9" x="940.509656" y="130.821605" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_218">
+      <text style="font-size: 10.5px; font-family: 'Calibri'; text-anchor: start; fill: #334155" x="947.509656" y="134.759105" transform="rotate(-0 947.509656 134.759105)">1.8</text>
+     </g>
+    </g>
+    <g id="ytick_33">
+     <g id="line2d_51">
+      <g>
+       <use xlink:href="#m590f2e95c9" x="940.509656" y="101.235825" style="fill: #334155; stroke: #334155; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_219">
+      <text style="font-size: 10.5px; font-family: 'Calibri'; text-anchor: start; fill: #334155" x="947.509656" y="105.173325" transform="rotate(-0 947.509656 105.173325)">2.0</text>
+     </g>
+    </g>
+   </g>
+   <image xlink:href="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAAA8AAAE0CAYAAADzHGmQAAABcUlEQVR4nO2ZwY0DMQwDKYGlpf9W0oF1uHRg6SEQtP4DeSc25d3E9/MpNIuILop/uN0Y2e+L8bKxBMdAGCedU9Z2rXWGpu1aWnao2q4JDE24DJMES5skVJMEbqcq+ygshXHPdvgJ41pu5wSmpjBu7m24CePL7buio7CQzO3so1A9ktQcdBQVFu9m4HCqso9C9mYQqrZrAkMTrjac/b6wFMb3Yemu+HLb4hU4R53hl9vZR2EpjKKDLiSFUfbKDLdTlX0UqlcpytquCYw+XH0WPIPWnMDZJvF75tGyFYVxsuyE5jPXqHNBcW8fyR3G4ZGMNduiP1XsTIyEobADvyQpR2Gl+Mx80XtXfNFrkZ6UjV67EZttEuMdVm9K3hQN72GcjNhsk9AVdjSTpCbw8TsYOWgMx29DFLV9/F5EE37pyT1h5SeMomFQa52PaPSW4d8vcIzefvG9oNwVLZMEA7gkhVE1ScpuxGabhGf0UjRJJsv+A+4urKezs+oqAAAAAElFTkSuQmCC" id="image9b5815b012" transform="scale(1 -1) translate(0 -221.76)" x="929.52" y="-100.8" width="10.8" height="221.76"/>
+   <g id="LineCollection_2"/>
+   <g id="patch_11">
+    <path d="M 929.414988 323.129175 
+L 934.962322 323.129175 
+L 940.509656 323.129175 
+L 940.509656 101.235825 
+L 934.962322 101.235825 
+L 929.414988 101.235825 
+L 929.414988 323.129175 
+z
+" style="fill: none; stroke: #cbd5e1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+  </g>
+  <g id="text_220">
+   <text style="font-weight: 700; font-size: 14px; font-family: 'Calibri'; text-anchor: start; fill: #0b1220" x="10.8" y="21.3" transform="rotate(-0 10.8 21.3)">Matrice de sensibilité combinée : production × tarif (montage A)</text>
+  </g>
+  <g id="text_221">
+   <text style="font-size: 7.6px; font-family: 'Calibri'; text-anchor: start; fill: #64748b" x="10.8" y="383.0736" transform="rotate(-0 10.8 383.0736)">Source : Moteur de l’application (assets/js/02-engine.js)</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pc87c06e205">
+   <rect x="55.16" y="81.657" width="362.480063" height="261.051"/>
+  </clipPath>
+  <clipPath id="p22fcdc43bd">
+   <rect x="544.279922" y="81.657" width="362.480063" height="261.051"/>
+  </clipPath>
+ </defs>
+</svg>

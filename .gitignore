@@ -5,3 +5,10 @@ finance-dashboard/
 node_modules/
 __pycache__/
 .DS_Store
+
+# livrables : fichiers intermediaires de generation (reproductibles par livrables/_build)
+livrables/_build/out/sheets/
+livrables/_build/out/img/
+livrables/_build/out/*.html
+livrables/_build/out/test.*
+livrables/_build/out/_mc_block_v1.txt
