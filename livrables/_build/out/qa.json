@@ -3,7 +3,7 @@
   {
    "test": "Application inchangée pendant l’audit (git)",
    "ok": true,
-   "detail": "état audité 47ec94a ; modifié depuis : README.md, assets/js/05-views.js, dist/site.html, index.html, src/50-soutenance.html (pointeur README, correctif A12) ; arbre propre"
+   "detail": "état audité 47ec94a ; modifié depuis : README.md, assets/js/01-data.js, assets/js/05-views.js, dist/site.html, index.html, src/50-soutenance.html (pointeur README, correctif A12, lignes A5) ; arbre propre"
   },
   {
    "test": "Rapport PDF : ouverture, format, pagination",

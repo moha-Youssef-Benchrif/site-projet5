@@ -1,7 +1,7 @@
 # Montage financier d'un projet photovoltaïque : dossier de livraison
 
 Produit le 13 décembre 2026 à partir de l'application du dépôt `site-projet5` (branche `refonte-verre`).
-**L'application n'a pas été modifiée pendant l'audit** (vérifié par `git status` sur `assets/`, `src/`, `build.py`, `index.html`, `dist/`, `test.mjs`). Une seule correction a été apportée ensuite, à la demande de l'auteur : l'anomalie A12 (textes de la section Soutenance), commit `7a9d904`.
+**L'application n'a pas été modifiée pendant l'audit** (vérifié par `git status` sur `assets/`, `src/`, `build.py`, `index.html`, `dist/`, `test.mjs`). Deux interventions ont suivi, à la demande de l'auteur : l'anomalie A12 corrigée (textes de la section Soutenance, commit `7a9d904`) et l'anomalie A5 documentée (bêta et prime de risque ajoutés au tableau des hypothèses, commit `4ca26c7`).
 
 ## Contenu
 
@@ -35,6 +35,7 @@ Les analyses suivantes sont **calculées pour ce travail et ne figurent pas dans
 - **Fichiers Word et PowerPoint** : structure vérifiée par lecture programmatique ; **non ouverts dans Word ni PowerPoint** (logiciels absents de la machine de production). Le PDF du rapport et celui de la présentation ont été contrôlés visuellement.
 - **Non réalisé** : transitions Morph et Zoom et animations progressives (seul un fondu enchaîné est appliqué) ; D3.js, ECharts, Vega-Lite, Altair, Cytoscape.js, Three.js (graphiques réalisés avec matplotlib et Plotly) ; graphiques Word natifs (images insérées) ; bilan prévisionnel (non modélisé par l'application).
 - **Texte de la section Soutenance du site** : deux affirmations statiques contredisaient les calculs (« le risque est bancaire, pas économique » ; covenant à 1,15x). Elles ne sont pas reprises dans ces documents. Elles ont été corrigées dans l'application le 13 décembre 2026 (commit `7a9d904`, anomalie A12 du rapport d'audit).
+- **Bêta (0,90) et prime de risque (6,5 %)** : hypothèses du modèle, documentées depuis le 15 décembre 2026 dans le tableau des hypothèses du site (anomalie A5, commit `4ca26c7`) avec des repères Damodaran de janvier 2026, mais **non justifiées** : à 70 % de dette, le bêta est probablement sous-estimé (recalcul de Hamada : environ 1,3 à 1,6) et la VAN actionnaire en dépend fortement.
 
 ## Reproduire les chiffres
 

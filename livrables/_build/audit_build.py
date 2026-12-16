@@ -11,11 +11,11 @@ VAL_DIR = HERE.parent / "Photovoltaic_Project_Finance" / "05_Validation"
 (VAL_DIR / "Validation_Calculs").mkdir(parents=True, exist_ok=True)
 
 d = Doc("Rapport d’audit de l’application et validation des calculs", "Montage financier d’un projet photovoltaïque : application « Montage PV Tanger »",
-        dict(tag="Annexe de contrôle · décembre 2026", lines=[("Périmètre", "Dépôt site-projet5, branche refonte-verre, moteur 02-engine.js"), ("Date", "13 décembre 2026"), ("Règle", "L’application n’a pas été modifiée pendant l’audit"), ("Mise à jour", "13 décembre 2026 : anomalie A12 corrigée dans l’application (commit 7a9d904)")]))
+        dict(tag="Annexe de contrôle · décembre 2026", lines=[("Périmètre", "Dépôt site-projet5, branche refonte-verre, moteur 02-engine.js"), ("Date", "13 décembre 2026"), ("Règle", "L’application n’a pas été modifiée pendant l’audit"), ("Correction A12", "13 décembre 2026, commit 7a9d904"), ("Documentation A5", "15 décembre 2026, commit 4ca26c7")]))
 d.raw("marker")
 d.h(1, "Objet et méthode", numbered=False)
 d.p("Ce document consigne l’audit de l’application et la validation indépendante de ses calculs, menés avant la rédaction du rapport et de la présentation. **Aucun fichier de l’application n’a été modifié** pour ce travail ; "
-    "les anomalies sont documentées, non corrigées. **Seule A12 a été corrigée ensuite**, à la demande de l’auteur du projet (commit `7a9d904`) : voir le tableau des anomalies.")
+    "les anomalies sont documentées, non corrigées. **Deux anomalies ont été traitées ensuite**, à la demande de l’auteur du projet : A12 corrigée (commit `7a9d904`) et A5 documentée (commit `4ca26c7`, valeurs à justifier). Voir le tableau des anomalies.")
 d.ul(["**Lecture du code** : moteur (`02-engine.js`), données (`01-data.js`), interface et vues (`03` à `06`), assemblage (`build.py`), test (`test.mjs`).",
       "**Exécution** : le moteur est chargé tel quel dans Node.js et appelé sur des jeux de paramètres (pont en lecture seule) ; l’interface est exécutée dans Chromium pour les captures.",
       "**Ré-implémentation indépendante** en Python (`pyengine.py`), écrite à partir de la lecture du code, comparée au moteur sur 8 cas nommés et 400 configurations aléatoires (graine 20261213).",
@@ -41,13 +41,13 @@ d.table(["Module", "Fonctionnalité", "Méthode de calcul", "Résultat attendu",
         note="Statuts : Validé ; Validé avec réserve ; Anomalie ; Testé (non vérifiable exactement) ; Non testé.")
 d.h(1, "Anomalies et observations", numbered=False)
 d.table(["N°", "Constat", "Effet", "Gravité", "Correction proposée"], anomalies(), caption="Anomalies et observations", widths=[5, 38, 24, 9, 24], small=True,
-        note="Constats établis à la date de l’audit. A1 à A11 restent ouvertes ; A12 a été corrigée après l’audit (commit 7a9d904, vérifié par une relecture du site reconstruit).")
+        note="Constats établis à la date de l’audit. A1 à A4 et A6 à A11 restent ouvertes ; A12 a été corrigée après l’audit (commit 7a9d904, vérifié par une relecture du site reconstruit) ; A5 a été documentée (commit 4ca26c7) sans changer les valeurs du moteur, qui restent à justifier.")
 d.h(1, "Fonctionnalités testées, non testées et perspectives", numbered=False)
 d.table(["Catégorie", "Contenu"], [["Existantes et testées", "Curseurs, verdict par bandes, indicateurs, comparaison hors aide, stress test, seuils, tornade, diagnostic de financement, thème clair et sombre, impression de la fiche"],
                                    ["Existante, non reproductible", "Simulation de Monte Carlo intégrée (Math.random, 2 000 tirages) : exécutée, non vérifiable à l’identique"],
                                    ["Existantes, non testées", "Copie du tableau dans le presse-papiers ; navigation par les flèches du clavier ; mode édition de développement"],
                                    ["Absentes de l’application", "Entrée P90, période de construction, valeur résiduelle, bilan, export de fichier, sculpting de la dette"],
-                                   ["Améliorations recommandées", "Corriger A1, A2 ; documenter le bêta et la prime de risque (A5) ; polices embarquées (A6) ; modéliser le crédit relais de TVA (A11) ; tests multiplateformes (A10)"],
+                                   ["Améliorations recommandées", "Corriger A1, A2 ; justifier le bêta et la prime de risque (A5, documentés depuis l’audit) ; polices embarquées (A6) ; modéliser le crédit relais de TVA (A11) ; tests multiplateformes (A10)"],
                                    ["Perspectives", "Monte Carlo reproductible intégré, optimisation sous contrainte de DSCR, export, entrée P90 issue de PVGIS"]],
         caption="Statut des fonctionnalités", widths=[26, 74], small=True)
 d.h(1, "Contrôle qualité des livrables", numbered=False)
